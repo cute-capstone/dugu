@@ -213,3 +213,7 @@
   .lamp-info { min-height: 0; }
   .lamp-tabs { left: 14px; right: auto; }
 }
+
+/* 攝影棚圖已是完整 3:2 寬幅（2026-11-29）：滿版顯示，不再霧化延伸兩側 */
+.lamp-sec .lamp-bg { display: none; }
+.lamp-sec .lamp-stage > img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
