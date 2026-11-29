@@ -630,8 +630,8 @@
     B: { how: 'AI 生成', note: '用開源模型 TRELLIS 從組員手繪圖推算出立體' },
   };
   // 傘狀（單朵、左右對稱）用 A 旋轉成形；奇形、多朵叢生、歪斜的用 B AI 生成（2026-11-28 定案）
-  // B 組受 Hugging Face 免費額度限制分批做：跑 _tools/hf3d/trellis.py 產生 js/models/<key>.js 後，把 key 加進 M3D_B
-  const M3D_A = ['muscaria', 'phalloides', 'inocybe', 'verna', 'leucocoprinus', 'entoloma'];
+  // B 組受 Hugging Face 免費額度限制分批做（不登入約一天 2 個）：跑 _tools/hf3d/trellis.py 產生 js/models/<key>.js 後把 key 加進 M3D_B；B 待做：nitidum psilocybe omphalotus gymnopilus cornu mutinus chloro panaeolus pantherina virosa gyromitra
+  const M3D_A = ['muscaria', 'phalloides', 'inocybe', 'verna', 'leucocoprinus', 'entoloma', 'russula', 'pulvero'];
   const M3D_B = ['phallus', 'conocybe'];
   const M3D = {};
   M3D_A.forEach(k => { M3D[k] = { tag: 'A', how: '旋轉成形', note: '照組員手繪側面圖繞中軸轉成立體・底面貼本專題菌褶線稿' }; });
