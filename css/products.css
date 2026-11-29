@@ -176,3 +176,40 @@
   .co-list { grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: space-around; }
   .gc-covers { height: 180px; } .gc-covers .cv3 { width: 64%; } .gc-covers .cv3:nth-child(2) { top: 28px; } .gc-covers .cv3:nth-child(3) { top: 56px; left: 32%; }
 }
+
+/* 燈：攝影棚切換版（2026-11-29）——寬幅舞台，圖不夠寬時兩側用同一張圖模糊延伸 */
+.lamp-head { max-width: 760px; margin: 0 auto 34px; text-align: center; }
+.lamp-head .lead { margin-left: auto; margin-right: auto; }
+.lamp-studio { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; max-width: 1180px; margin: 0 auto; }
+.lamp-sec .lamp-stage { aspect-ratio: 4 / 3; border-radius: 16px; background: #0d0c0a; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .8); }
+.lamp-bg { position: absolute; inset: -60px; background-size: 135% auto !important; background: center / cover no-repeat; filter: blur(34px) brightness(.8) saturate(1.05); transform: scale(1.1); transition: filter .8s var(--ease), background-image .3s; }
+.lamp-sec .lamp-stage > img { position: absolute; z-index: 1; top: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -50% 0; object-fit: contain; transition: opacity .25s, filter .8s var(--ease);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+.lamp-sec .lamp-glow { z-index: 2; left: 50%; top: var(--gy, 34%); width: 56%; background: radial-gradient(circle, rgba(255, 214, 140, .3), rgba(255, 200, 120, 0) 62%); }
+.lamp-stage.off .lamp-bg { filter: blur(34px) brightness(.22) saturate(.4); }
+.lamp-sec .switch { z-index: 3; }
+.lamp-tabs { position: absolute; z-index: 3; right: 14px; top: 14px; display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(20, 19, 15, .62); backdrop-filter: blur(6px); }
+.lamp-tabs button { border: 0; border-radius: 99px; padding: 6px 13px; background: transparent; color: rgba(255, 255, 255, .75); font-size: 12.5px; letter-spacing: .06em; cursor: pointer; transition: background .25s, color .25s; }
+.lamp-tabs button.on { background: #f4eee2; color: #1d1a14; font-weight: 700; }
+.lamp-info { min-height: 380px; }
+.li-no { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: rgba(244, 238, 226, .5); }
+.lamp-info h3 { font-family: var(--serif); font-weight: 900; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: .08em; margin: 4px 0 10px; }
+.li-mush { font-size: 13.5px; color: rgba(244, 238, 226, .7); margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.li-mush b { color: var(--paper); font-weight: 700; } .li-mush i { font-family: var(--serif); opacity: .7; }
+.li-type { font-size: 11px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--c); color: var(--c); }
+.li-lead { font-size: 15px; line-height: 1.95; color: rgba(244, 238, 226, .82); margin: 0 0 18px; }
+.lamp-info .spec { margin: 0 0 22px; }
+.li-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.li-btn { border: 0; border-radius: 99px; padding: 10px 18px; background: #e7b34a; color: #1d1a14; font-weight: 700; font-size: 14px; letter-spacing: .06em; cursor: pointer; transition: transform .25s var(--ease), background .25s; }
+.li-btn:hover { transform: translateY(-2px); background: #f0c45e; }
+.li-link { font-size: 13.5px; color: rgba(244, 238, 226, .75); text-decoration: underline; text-underline-offset: 4px; }
+.li-hint { margin: 16px 0 0; font-size: 12.5px; color: rgba(244, 238, 226, .45); }
+.lc[data-lamp] { cursor: pointer; transition: border-color .25s, transform .3s var(--ease); }
+.lc[data-lamp]:hover { transform: translateY(-3px); }
+.lc[data-lamp].on { border-color: #e7b34a; }
+.lc.on .lc-tag { background: #e7b34a; }
+@media (max-width: 900px) {
+  .lamp-studio { grid-template-columns: 1fr; }
+  .lamp-info { min-height: 0; }
+  .lamp-tabs { left: 14px; right: auto; }
+}

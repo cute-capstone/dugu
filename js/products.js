@@ -10,18 +10,38 @@
     ['m', B.chloro.img, 'right:30%;bottom:4%;height:30%']
   ].map(([k, src, st], i) => `<img class="${k}" src="${src}" alt="" style="${st};--dl:-${i * 1.6}s">`).join('');
 
-  // 燈：開關
+  // 燈：兩款攝影棚圖切換＋開關＋商品說明（連到菌菇說明卡）
   const stage = $('#lampStage'), sw = $('#lampSwitch');
   sw.addEventListener('click', () => { const off = stage.classList.toggle('off'); sw.setAttribute('aria-pressed', !off); $('span', sw).textContent = off ? '關燈中' : '開燈中'; });
-  // 4 款燈：汙白絲蓋傘（有渲染與打樣）、毒蠅鵝膏菌（製作中）、另外兩款待公布
   const LAMPS = [
-    { tag: '渲染＋打樣', cls: '', name: '汙白絲蓋傘燈', no: 'No.1', html: `<img class="photo" src="img/prod/lamp-proto.webp" alt="汙白絲蓋傘燈 打樣實拍">`, lb: ['img/prod/lamp-proto.webp', '汙白絲蓋傘燈 ・ 打樣實拍'] },
-    { tag: '製作中', cls: 'wip', name: '毒蠅鵝膏菌燈', no: 'No.2', html: `<img class="gill" src="${B.muscaria.gill.replace('.webp', '-light.webp')}" alt=""><img class="mush" src="${B.muscaria.img}" alt="毒蠅鵝膏菌">`, mush: 'muscaria' },
-    { tag: '即將公開', cls: 'soon', name: '第三款', no: 'No.3', html: '<span class="q">?</span>' },
-    { tag: '即將公開', cls: 'soon', name: '第四款', no: 'No.4', html: '<span class="q">?</span>' }
+    { id: 'inocybe', no: 'No.1', tag: '攝影棚', name: '汙白絲蓋傘燈', img: 'img/prod/lamp-inocybe.webp', gy: '30%',
+      lead: '尖頂的燈罩取自汙白絲蓋傘鐘形的菌傘，摺紙的山谷線一圈圈往下展開，像菌傘邊緣細細的放射狀纖維。開燈後，暖光從摺痕間透出，紙面的纖維紋理也跟著浮現。',
+      spec: [['高度', '約 30 cm'], ['燈罩', '手工摺紙・鐘形'], ['燈座', '雷切木作・三層菇柄'], ['光源', '暖白 LED']] },
+    { id: 'muscaria', no: 'No.2', tag: '攝影棚圖製作中', wip: true, name: '毒蠅鵝膏菌燈', img: 'img/prod/lamp-muscaria.webp', gy: '38%',
+      lead: '寬闊平展的燈罩呼應毒蠅鵝膏菌成熟後攤開的菌傘，摺紙的鋸齒紋從中心向外放射，就像翻過來看到的菌褶。木作菇柄保留了菌環與基部膨大的輪廓。',
+      spec: [['高度', '約 28 cm'], ['燈罩', '手工摺紙・平展傘形'], ['燈座', '雷切木作・菌環造型'], ['光源', '暖白 LED']] }
   ];
-  $('#lampRow').innerHTML = LAMPS.map((l, i) => `<button class="lc rv" style="--rd:${i * .08}s" ${l.lb ? `data-lb="${l.lb[0]}" data-cap="${l.lb[1]}"` : l.mush ? `data-mush="${l.mush}"` : 'disabled'}>
-    <span class="lc-tag ${l.cls}">${l.tag}</span><div class="lc-art">${l.html}</div><div class="lc-txt"><small>LAMP ${l.no}</small><b>${l.name}</b></div></button>`).join('');
+  let cur = 0;
+  $('#lampTabs').innerHTML = LAMPS.map((l, i) => `<button role="tab" data-lamp="${i}" aria-selected="${!i}">${l.name}</button>`).join('');
+  function showLamp(i) {
+    cur = i; const l = LAMPS[i], m = B[l.id], img = $('#lampImg');
+    $$('[data-lamp]').forEach(b => { const on = +b.dataset.lamp === i; b.classList.toggle('on', on); if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', on); });
+    stage.style.setProperty('--gy', l.gy);
+    img.style.opacity = 0;
+    setTimeout(() => { img.src = l.img; img.alt = `${l.name} 攝影棚圖`; $('#lampBg').style.backgroundImage = `url(${l.img})`; img.style.opacity = 1; }, img.src ? 220 : 0);
+    $('#lampInfo').innerHTML = `<small class="li-no">LAMP ${l.no}</small><h3>${l.name}</h3>
+      <p class="li-mush">靈感菇種 <b>${m.name}</b> <i>${m.sci}</i><span class="li-type" style="--c:${D.TYPES[m.type].color}">${D.TYPES[m.type].name}</span></p>
+      <p class="li-lead">${l.lead}</p>
+      <dl class="spec">${l.spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <div class="li-acts"><button class="li-btn" data-mush="${l.id}">看${m.name}說明 →</button><a class="li-link" href="dugu-trail/index.html">到《毒菇山行》找牠</a></div>
+      <p class="li-hint">試試燈上的開關，看光穿過菌褶的樣子。</p>`;
+  }
+  $('#lampTabs').addEventListener('click', e => { const b = e.target.closest('[data-lamp]'); if (b) showLamp(+b.dataset.lamp); });
+  // 4 款燈：前兩款可切換到上方攝影棚，另外兩款待公布
+  $('#lampRow').innerHTML = [...LAMPS.map((l, i) => `<button class="lc rv" style="--rd:${i * .08}s" data-lamp="${i}"><span class="lc-tag${l.wip ? ' wip' : ''}">${l.tag}</span><div class="lc-art"><img class="photo" src="${l.img}" alt="${l.name}" loading="lazy"></div><div class="lc-txt"><small>LAMP ${l.no}</small><b>${l.name}</b></div></button>`),
+    ...[3, 4].map((n, i) => `<button class="lc rv" style="--rd:${(i + 2) * .08}s" disabled><span class="lc-tag soon">即將公開</span><div class="lc-art"><span class="q">?</span></div><div class="lc-txt"><small>LAMP No.${n}</small><b>第${'三四'[i]}款</b></div></button>`)].join('');
+  $('#lampRow').addEventListener('click', e => { const b = e.target.closest('[data-lamp]'); if (!b) return; showLamp(+b.dataset.lamp); $('#lampStage').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  showLamp(0);
 
   // 杯墊：主圖切換
   const SHOTS = [['img/prod/coaster-chloro.webp', '綠褶菇杯墊 ・ 渲染圖'], ['img/prod/coaster-chloro-2.webp', '綠褶菇杯墊 ・ 渲染圖（側光）'],

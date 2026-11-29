@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/home.css?v=29">
-<link rel="stylesheet" href="css/products.css?v=4">
+<link rel="stylesheet" href="css/products.css?v=5">
 <link rel="icon" href="dugu-trail/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="dugu-trail/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="dugu-trail/img/favicon-192.png">
@@ -50,26 +50,22 @@
 
 <!-- 燈 -->
 <section class="sec lamp-sec" id="lamp">
-  <div class="wrap lamp-grid">
-    <div class="lamp-stage rv" id="lampStage">
-      <div class="lamp-glow"></div>
-      <img src="img/prod/lamp-inocybe.webp" alt="汙白絲蓋傘摺紙燈 渲染圖" id="lampImg">
-      <button class="switch" id="lampSwitch" aria-pressed="true"><i></i><span>開燈中</span></button>
-    </div>
-    <div>
+  <div class="wrap">
+    <div class="lamp-head">
       <p class="kicker rv">01 ・ Lamp ・ 4 款</p>
       <h2 class="h2 rv">菌褶摺紙燈</h2>
       <p class="lead rv">以台灣野外常見的毒蘑菇為靈感，用摺紙結構重現放射狀的菌褶。光線穿透紙材時，毒菇神秘又迷人的樣子就浮現出來——一盞兼具觀賞與教育意義的生活燈飾。</p>
-      <dl class="spec rv">
-        <div><dt>高度</dt><dd>20–30 cm</dd></div>
-        <div><dt>燈罩直徑</dt><dd>15–18 cm</dd></div>
-        <div><dt>燈罩</dt><dd>摺紙菌褶結構</dd></div>
-        <div><dt>燈座</dt><dd>雷切木作菇柄</dd></div>
-      </dl>
-      <p class="rv" style="color:var(--mute);font-size:14px">試試左邊的開關，看光穿過菌褶的樣子。</p>
     </div>
-  </div>
-  <div class="wrap">
+    <div class="lamp-studio rv">
+      <div class="lamp-stage" id="lampStage">
+        <div class="lamp-bg" id="lampBg"></div>
+        <img src="img/prod/lamp-inocybe.webp" alt="汙白絲蓋傘摺紙燈" id="lampImg">
+        <div class="lamp-glow"></div>
+        <button class="switch" id="lampSwitch" aria-pressed="true"><i></i><span>開燈中</span></button>
+        <div class="lamp-tabs" id="lampTabs" role="tablist" aria-label="切換燈款"></div>
+      </div>
+      <div class="lamp-info" id="lampInfo" aria-live="polite"></div>
+    </div>
     <div class="lamp-row" id="lampRow"></div>
   </div>
 </section>
@@ -145,7 +141,7 @@
 <script src="dugu-trail/js/data.js?v=14"></script>
 <script src="js/home-data.js?v=7"></script>
 <script src="js/common.js"></script>
-<script src="js/products.js"></script>
+<script src="js/products.js?v=2"></script>
 <script src="js/ambient.js?v=1"></script>
 </body>
 </html>

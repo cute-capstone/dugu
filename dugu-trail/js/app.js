@@ -623,16 +623,20 @@
     const intro = CARD.has(m.id) ? info.intro.map(([x, y, d]) => [clamp(x, -25, 25), y, d]) : info.intro;
     setTimeout(() => { if (rot.m === m && !rot.auto && !rot.drag) tween(intro); }, kind === 'land' ? 650 : 1100);
   }
-  /* 3D 模型試作（2026-11-28）：A＝旋轉成形（_tools/lathe3d.py）、B＝AI 生成（TRELLIS 開源模型，_tools/hf3d/trellis.py）
+  /* 3D 模型（2026-11-28）：A＝旋轉成形（_tools/lathe3d.py）、B＝AI 生成（TRELLIS 開源模型，_tools/hf3d/trellis.py）
      模型是 js/models/<key>.js（glb 以 data URI 內嵌，直接開檔也讀得到）；model-viewer 從 Google CDN 載入，點了才載 */
   const M3D_KIND = {
     A: { how: '旋轉成形', note: '照組員手繪側面圖繞中軸轉成立體・底面貼本專題菌褶線稿' },
     B: { how: 'AI 生成', note: '用開源模型 TRELLIS 從組員手繪圖推算出立體' },
   };
-  const M3D = {};   // 菇 id → 試作 A／B（js/models/<id>.js 要存在）；B 待做：conocybe nitidum psilocybe omphalotus gymnopilus cornu mutinus chloro panaeolus pantherina virosa gyromitra（TRELLIS 額度）
-  'muscaria phalloides inocybe verna leucocoprinus entoloma russula pulvero'.split(' ').forEach(k => M3D[k] = { tag: 'A', ...M3D_KIND.A });
-  'phallus'.split(' ').forEach(k => M3D[k] = { tag: 'B', ...M3D_KIND.B });
-  M3D.phallus.note += '・網狀菌裙是真的鏤空';
+  // 傘狀（單朵、左右對稱）用 A 旋轉成形；奇形、多朵叢生、歪斜的用 B AI 生成（2026-11-28 定案）
+  // B 組受 Hugging Face 免費額度限制分批做：跑 _tools/hf3d/trellis.py 產生 js/models/<key>.js 後，把 key 加進 M3D_B
+  const M3D_A = ['muscaria', 'phalloides', 'inocybe', 'verna', 'leucocoprinus', 'entoloma'];
+  const M3D_B = ['phallus', 'conocybe'];
+  const M3D = {};
+  M3D_A.forEach(k => { M3D[k] = { tag: 'A', how: '旋轉成形', note: '照組員手繪側面圖繞中軸轉成立體・底面貼本專題菌褶線稿' }; });
+  M3D_B.forEach(k => { M3D[k] = { tag: 'B', how: 'AI 生成', note: '用開源模型 TRELLIS 從組員手繪圖推算出立體・背面細節是推測' }; });
+  if (M3D.phallus) M3D.phallus.note = '用開源模型 TRELLIS 從組員手繪圖推算出立體・網狀菌裙是真的鏤空';
   const M3D_ORBIT = { front: '0deg 80deg 118%', side: '90deg 80deg 118%', back: '180deg 80deg 118%', top: '0deg 8deg 118%', under: '0deg 168deg 118%' };
   const loadJS = src => new Promise((ok, no) => {
     if (document.querySelector(`script[data-src="${src}"]`)) return ok();
@@ -652,7 +656,7 @@
       if (!$('.st-m3d', st)) {
         st.insertAdjacentHTML('beforeend', `<div class="st-m3d"><div class="m3d-wait">3D 模型載入中…</div></div>`);
         try {
-          await Promise.all([loadJS('https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'), loadJS(`js/models/${m.id}.js?v=1`)]);
+          await Promise.all([loadJS('https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'), loadJS(`js/models/${m.id}.js?v=2`)]);
           const box = $('.st-m3d', st); if (!box) return;
           box.insertAdjacentHTML('afterbegin', `<model-viewer src="${window.DUGU_MODELS[m.id]}" alt="${m.name} 3D 模型" camera-controls auto-rotate rotation-per-second="32deg" auto-rotate-delay="0" camera-orbit="${M3D_ORBIT.front}" interaction-prompt="none" shadow-intensity="0" exposure="${cfg.tag === 'B' ? 1.35 : 1}" environment-image="neutral" disable-zoom></model-viewer>`);
           $('model-viewer', box).addEventListener('load', () => box.classList.add('ready'), { once: true });
