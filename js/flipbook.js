@@ -42,7 +42,7 @@
   /* ---------- 2. 每一折的兩面 ---------- */
   const plain = s => s.replace(/的毒菇$/, '');
   const pageList = b => D.M.filter(m => m.band === b.key).sort((a, c) => a.stage - c.stage);   // 由山下往上
-  const pno = m => String(m.stage).padStart(2, '0');
+  const pno = m => m.trail === false ? '—' : String(m.stage).padStart(2, '0');
   // 背面：毒菇說明頁
   function descFace(m, b) {
     if (m.plate) return `<div class="fp plate"><img src="${m.plate}" alt="${m.name} 說明頁 P.${m.page}" draggable="false">
@@ -60,6 +60,7 @@
   }
   // 正面：《毒菇山行》插畫（同一種菇那一層）
   function artFace(m) {
+    if (m.trail === false) return `<div class="fp art pending"><img class="af-mush" src="${m.img}" alt="${m.name}" draggable="false"><span class="af-cap">${m.name}</span><small class="af-note">《毒菇山行》捲軸沒有收錄這一種，放菇的手繪圖</small></div>`;
     const src = ARTN[m.stage], cap = `<span class="af-cap"><em>山行 ${pno(m)}</em>${m.name}</span>`;
     if (src) return `<div class="fp art"><img src="${src}" alt="《毒菇山行》第 ${m.stage} 層：${m.name}" draggable="false">${cap}
       <button class="fp-zoom" data-lb="${src}" data-cap="《毒菇山行》第 ${m.stage} 層 ・ ${m.name}" aria-label="放大插畫">⤢</button></div>`;
@@ -199,7 +200,7 @@
     // 由上到下：高的層在上、山腳在下；折痕一凸一凹
     // 同一層有兩種菇（如第 3 層）只放一折，名稱合在一起
     const byStage = [];
-    list.forEach(m => { const g = byStage.find(x => x.stage === m.stage); g ? g.names.push(m.name) : byStage.push({ stage: m.stage, m, names: [m.name] }); });
+    list.filter(m => m.trail !== false).forEach(m => { const g = byStage.find(x => x.stage === m.stage); g ? g.names.push(m.name) : byStage.push({ stage: m.stage, m, names: [m.name] }); });
     const rows = byStage.reverse().map((g, i, a) => `<div class="uf-p ${i % 2 ? 'valley' : 'mountain'}" style="--i:${a.length - 1 - i}">${artFace({ ...g.m, name: g.names.join('・') })}</div>`).join('');
     unf.innerHTML = `<div class="uf-head"><b>《${book.title}》正面全部拉開</b><span>${book.sub} ${book.range}・由山腳（下）往上</span>
         <a class="fb-btn line" href="dugu-trail/index.html#s=${list[0].stage}">三冊接起來：完整《毒菇山行》捲軸 →</a>

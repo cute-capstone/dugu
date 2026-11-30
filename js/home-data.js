@@ -25,7 +25,7 @@ window.DUGU = (function () {
       text: '潮濕林地及竹林，鮮黃色蕾絲狀菌裙配橄欖綠黏液，外觀非常醒目。' },
     { id: 'pulvero', name: '黃粉末牛肝菌', sci: 'Pulveroboletus ravenelii', type: 'gi', band: 'mid', stage: 13,
       text: '中低海拔山區，外觀覆蓋鮮黃色粉末，受傷後菌肉會變藍。' },
-    { id: 'conocybe', name: '乳白錐蓋傘', sci: 'Conocybe lactea', type: 'gi', band: 'low', stage: 3,
+    { id: 'conocybe', name: '乳白錐蓋傘', sci: 'Conocybe lactea', type: 'gi', band: 'low', stage: 3, trail: false,
       text: '在苗栗被發現，乳白色圓錐形菌傘，菌柄細長脆弱。' },
     { id: 'leucocoprinus', name: '純黃白鬼傘', sci: 'Leucocoprinus birnbaumii', type: 'gi', band: 'low', stage: 6,
       text: '夏秋兩季的盆栽土或野外林地，全株鮮黃，連家裡的花盆都可能冒出來。' },
@@ -53,11 +53,12 @@ window.DUGU = (function () {
       text: '低中海拔林地，白色菌蓋中央突起。誤食大量流汗流涎、腹痛、呼吸困難。' },
     { id: 'psilocybe', name: '古巴裸蓋傘', sci: 'Psilocybe cubensis', type: 'ne', band: 'low', stage: 4,
       text: '草地、牧場的牛糞上，菌蓋淡黃至黃褐，受損後變藍。含管制成分，嚴禁採集。' },
-    { id: 'pantherina', name: '豹斑鵝膏', sci: 'Amanita pantherina', type: 'ne', band: 'high', stage: 13,
+    { id: 'pantherina', name: '豹斑鵝膏', sci: 'Amanita pantherina', type: 'ne', band: 'high', stage: 13, trail: false,
       text: '中高海拔林地，褐色菌蓋佈滿白色斑點，像豹紋。誤食出現幻覺、抽搐。' },
     { id: 'panaeolus', name: '蝶形斑褶菇', sci: 'Panaeolus papilionaceus', type: 'ne', band: 'low', stage: 3,
       text: '低海拔牧場或草地的動物糞便上，灰褐至灰黑色鐘形菌傘。' }
   ];
+  // trail:false＝《毒菇山行》（21 頁、19 種）沒有收錄：保留在首頁，但不配山行插畫、不連到山行
   const CARDS = ['phallus', 'inocybe', 'muscaria', 'gyromitra', 'panaeolus', 'chloro', 'mutinus', 'nitidum', 'virosa', 'verna', 'phalloides',
     'omphalotus', 'cornu', 'russula', 'entoloma', 'pulvero', 'gymnopilus', 'leucocoprinus', 'psilocybe'];
   const GILLS = new Set(['muscaria', 'inocybe', 'russula', 'omphalotus', 'pantherina', 'chloro', 'phallus', 'panaeolus', 'entoloma',
