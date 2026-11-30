@@ -946,7 +946,7 @@
   /* ---------- 首頁主視覺：菌褶環繞＋菌絲連線＋孢子＋數字跑動 ---------- */
   const hero = (function () {
     const ground = $('#ground'), stage = $('#heroStage'), ring = $('#heroRing'), net = $('#heroNet'), cv = $('#sporeCv');
-    const RING = ['chloro', 'russula', 'pantherina', 'verna', 'panaeolus', 'omphalotus', 'psilocybe', 'entoloma'];
+    const RING = ['chloro', 'russula', 'virosa', 'verna', 'panaeolus', 'omphalotus', 'psilocybe', 'entoloma'];
     const BASE = [-42, -14, 14, 42, 138, 166, 194, 222];                     // 左右兩側，避開中間的文字
     let rx = 0, ry = 0, size = 90, visible = true, t0 = performance.now(), raf = 0;
     const discs = RING.filter(k => MUSH[k] && MUSH[k].gill).map((k, i) => {

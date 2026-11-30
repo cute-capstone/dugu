@@ -23,13 +23,13 @@ window.DUGU = (function () {
       text: '低海拔潮濕林地，帶金屬光澤的深藍灰色外觀，成熟後菌褶轉為粉紅色。' },
     { id: 'phallus', name: '純黃竹蓀', sci: 'Phallus luteus', type: 'gi', band: 'low', stage: 5,
       text: '潮濕林地及竹林，鮮黃色蕾絲狀菌裙配橄欖綠黏液，外觀非常醒目。' },
-    { id: 'pulvero', name: '黃粉末牛肝菌', sci: 'Pulveroboletus ravenelii', type: 'gi', band: 'mid', stage: 11,
+    { id: 'pulvero', name: '黃粉末牛肝菌', sci: 'Pulveroboletus ravenelii', type: 'gi', band: 'mid', stage: 13,
       text: '中低海拔山區，外觀覆蓋鮮黃色粉末，受傷後菌肉會變藍。' },
     { id: 'conocybe', name: '乳白錐蓋傘', sci: 'Conocybe lactea', type: 'gi', band: 'low', stage: 3,
       text: '在苗栗被發現，乳白色圓錐形菌傘，菌柄細長脆弱。' },
     { id: 'leucocoprinus', name: '純黃白鬼傘', sci: 'Leucocoprinus birnbaumii', type: 'gi', band: 'low', stage: 6,
       text: '夏秋兩季的盆栽土或野外林地，全株鮮黃，連家裡的花盆都可能冒出來。' },
-    { id: 'entoloma', name: '毒粉褶菌', sci: 'Entoloma sinuatum', type: 'gi', band: 'mid', stage: 15,
+    { id: 'entoloma', name: '毒粉褶菌', sci: 'Entoloma sinuatum', type: 'gi', band: 'mid', stage: 9,
       text: '低中海拔山區，菌蓋灰白至淡褐，菌褶由白轉粉紅。外形普通，最容易被誤當成可食菇。' },
     { id: 'mutinus', name: '竹林蛇頭菌', sci: 'Mutinus bambusinus', type: 'gi', band: 'low', stage: 1,
       text: '低海拔竹林，細長如小蛇，頂端紅色並覆蓋惡臭黏液。沒有菌褶。' },
@@ -38,11 +38,11 @@ window.DUGU = (function () {
       text: '菌蓋黃綠至橄欖綠，具菌環與菌托。俗稱「死帽菌」，可能造成肝腎衰竭致命。' },
     { id: 'verna', name: '白毒鵝膏', sci: 'Amanita verna', type: 'li', band: 'high', stage: 16,
       text: '全株純白，具菌環與袋狀菌托。看起來最乾淨無害，卻是最致命的一群。' },
-    { id: 'virosa', name: '鱗柄白鵝膏', sci: 'Amanita virosa', type: 'li', band: 'high', stage: 16,
+    { id: 'virosa', name: '鱗柄白鵝膏', sci: 'Amanita virosa', type: 'li', band: 'high', stage: 15,
       text: '中高海拔林地，全株純白，菌柄帶白色鱗片。誤食可能肝腎衰竭。' },
     { id: 'gyromitra', name: '鹿花菌', sci: 'Gyromitra esculenta', type: 'li', band: 'high', stage: 18,
       text: '中高海拔山區，腦狀皺褶、紅褐至暗褐色。常被誤認成可食的羊肚菌。' },
-    { id: 'cornu', name: '火焰茸', sci: 'Trichoderma cornu-damae', type: 'li', band: 'mid', stage: 10,
+    { id: 'cornu', name: '火焰茸', sci: 'Trichoderma cornu-damae', type: 'li', band: 'mid', stage: 7,
       text: '中低海拔闊葉林，鮮紅色火焰狀。毒性強烈，連觸摸都可能讓皮膚發炎。' },
     // ---------- 神經型 ----------
     { id: 'muscaria', name: '毒蠅鵝膏菌', sci: 'Amanita muscaria', type: 'ne', band: 'high', stage: 19,
@@ -62,7 +62,7 @@ window.DUGU = (function () {
     'omphalotus', 'cornu', 'russula', 'entoloma', 'pulvero', 'gymnopilus', 'leucocoprinus', 'psilocybe'];
   const GILLS = new Set(['muscaria', 'inocybe', 'russula', 'omphalotus', 'pantherina', 'chloro', 'phallus', 'panaeolus', 'entoloma',
     'conocybe', 'psilocybe', 'leucocoprinus', 'nitidum', 'gymnopilus', 'phalloides', 'verna', 'virosa', 'pulvero']);
-  const BOOKPAGE = { mutinus: '01', chloro: '02', panaeolus: '03', psilocybe: '04', phallus: '05', leucocoprinus: '06', verna: '16', inocybe: '17', gyromitra: '18', muscaria: '19' };
+  const BOOKPAGE = { mutinus: '01', chloro: '02', panaeolus: '03', psilocybe: '04', phallus: '05', leucocoprinus: '06', nitidum: '14', virosa: '15', verna: '16', inocybe: '17', gyromitra: '18', muscaria: '19' };
   M.forEach(m => {
     m.img = `${T}img/mush/${m.id}.webp`;
     const ci = CARDS.indexOf(m.id);

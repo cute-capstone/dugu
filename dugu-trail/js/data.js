@@ -96,12 +96,12 @@ window.TRAIL = (function () {
       ] },
     { src: 'img/art/art-15.webp', w: 2400, h: 1016, stages: [15], blend: 0.0984,
       hot: [
-        { m: 'entoloma', x: 14, y: 42 },
-        { m: 'entoloma', x: 25, y: 66 },
-        { m: 'entoloma', x: 87, y: 44 },
-        { m: 'entoloma', x: 80, y: 64, small: 1 },
-        { m: 'entoloma', x: 93, y: 74, small: 1 },
-        { m: 'entoloma', x: 4, y: 14, small: 1 },
+        { m: 'virosa', x: 14, y: 42 },
+        { m: 'virosa', x: 25, y: 66 },
+        { m: 'virosa', x: 87, y: 44 },
+        { m: 'virosa', x: 80, y: 64, small: 1 },
+        { m: 'virosa', x: 93, y: 74, small: 1 },
+        { m: 'virosa', x: 4, y: 14, small: 1 },
         { e: 'weasel', x: 83, y: 30 },
         { e: 'whitebloom', x: 20, y: 92 }
       ] },
@@ -188,7 +188,7 @@ window.TRAIL = (function () {
       desc: '溪水繞過大樹根部，岸邊開滿白色小花的草叢。全身檸檬黃的純黃白鬼傘一朵朵冒出來，像點亮的小燈。',
       flora: ['溪畔禾草', '白花小草', '苔蘚'], fauna: ['翠鳥', '褐樹蛙', '溪蝦'], sky: ['#d3e6dc', '#93ba9c'] },
     { n: 7, name: '溪谷霧氣', en: 'Misty Gorge', zone: '楠櫧林帶', humid: 88, rain: 2700, weather: ['mist', 'spores'], veg: 'broad',
-      desc: '午後谷風帶起水氣，林間開始出現薄霧。小型環柄菇藏在落葉間，不容易被發現。',
+      desc: '午後谷風帶起水氣，林間開始出現薄霧。腐朽的樹根旁冒出一簇鮮紅的火焰茸，像小小的火苗——連摸都不行。',
       flora: ['山蘇', '台灣桫欏', '秋海棠'], fauna: ['台灣紫嘯鶇', '山羌', '盤古蟾蜍'], sky: ['#d5e2de', '#97b3a4'] },
     { n: 8, name: '倒木林床', en: 'Fallen Logs', zone: '楠櫧林帶', humid: 88, rain: 2800, weather: ['fireflies', 'spores'], veg: 'broad',
       desc: '倒下的樹木正被真菌分解。夜裡，朽木上的月夜茸發出淡綠螢光——美麗，但吃了會劇烈嘔吐。',
@@ -200,25 +200,25 @@ window.TRAIL = (function () {
       desc: '樟樹與殼斗科交錯，橡實落滿地。與樹根共生的鵝膏菌在秋天大量出現。',
       flora: ['樟樹', '青剛櫟', '狹葉櫟'], fauna: ['黃喉貂', '松鴉', '赤腹鶇'], sky: ['#d3dfd8', '#8ea995'] },
     { n: 11, name: '殘株林隙', en: 'Stump Clearing', zone: '櫟林帶', humid: 87, rain: 3100, weather: ['mist', 'rain'], veg: 'mixed',
-      desc: '颱風吹倒的樹留下殘株與林隙，硫黃色的小菇一簇簇長在樹樁上。',
+      desc: '颱風吹倒的樹留下殘株與林隙，亮橘色的橘黃裸傘一簇簇長在樹樁上。',
       flora: ['山枇杷', '台灣杜鵑', '玉山紫金牛'], fauna: ['冠羽畫眉', '條紋松鼠', '白耳畫眉'], sky: ['#cfd9d6', '#8aa196'] },
     { n: 12, name: '雲霧帶下緣', en: 'Cloud Line', zone: '櫟林帶', humid: 92, rain: 3300, weather: ['rain', 'mist'], veg: 'mixed',
       desc: '海拔約 1,600 公尺，雲層就在腳邊。濕度常年九成以上，紅菇類在苔蘚地上很顯眼。',
       flora: ['昆欄樹', '台灣八角', '苔蘚'], fauna: ['台灣山鷓鴣', '黃腹琉璃', '莫氏樹蛙'], sky: ['#c9d3d3', '#8c9c97'] },
     { n: 13, name: '檜木霧林', en: 'Cypress Cloud Forest', zone: '檜木霧林帶', humid: 95, rain: 3600, weather: ['mist', 'rain'], veg: 'conifer',
-      desc: '霧林帶是台灣最潮濕的森林。紅檜與扁柏腳下，小小的褐色菇藏著致命的毒素。',
+      desc: '霧林帶是台灣最潮濕的森林。松樹與闊葉樹混生的林地上，全身裹著鮮黃粉末的黃粉末牛肝菌，碰傷了還會變藍。',
       flora: ['紅檜', '台灣扁柏', '松蘿'], fauna: ['帝雉', '台灣黑熊', '山椒魚'], sky: ['#c3cdcc', '#7f918b'] },
     { n: 14, name: '落葉坡地', en: 'Leaf-litter Slope', zone: '檜木霧林帶', humid: 94, rain: 3600, weather: ['mist', 'leaves'], veg: 'conifer',
       desc: '大樹旁的土坡鋪滿厚厚的落葉。藍灰色、帶著絲質光澤的光澤粉褶菌從葉堆裡探出頭，菌柄透著淡淡的粉紫。',
       flora: ['落葉層', '白花草叢', '苔蘚'], fauna: ['山羌', '盤古蟾蜍', '馬陸'], sky: ['#c5cfcf', '#83958e'] },
     { n: 15, name: '岩坡草甸', en: 'Rocky Meadow', zone: '檜木霧林帶', humid: 90, rain: 3400, weather: ['mist', 'spores'], veg: 'conifer',
-      desc: '岩塊間長滿開白花的草叢，黃鼠狼沿著土坡追逐。灰白色、邊緣波浪狀的毒粉褶菌看起來很普通，最容易被誤當成可食的菇。',
+      desc: '岩塊間長滿開白花的草叢，黃鼠狼沿著土坡追逐。高高撐起白傘的鱗柄白鵝膏，菌柄上有明顯鱗片、基部包著菌托——乾淨潔白，卻是劇毒。',
       flora: ['白花草叢', '苔蘚', '岩生植物'], fauna: ['黃鼠狼', '水鹿', '酒紅朱雀'], sky: ['#c7d0cc', '#84958c'] },
     { n: 16, name: '針闊葉混合林', en: 'Mixed Forest', zone: '鐵杉雲杉林帶', humid: 88, rain: 3200, weather: ['leaves', 'mist'], veg: 'conifer',
-      desc: '氣溫降到十度上下，闊葉樹變少。全身雪白的白毒鵝膏與黃色鵝膏菌，點綴在潮濕的林地上。',
+      desc: '氣溫降到十度上下，闊葉樹變少。全身雪白的白毒鵝膏，點綴在潮濕的林地上。',
       flora: ['台灣二葉松', '紅榨槭', '台灣鐵杉'], fauna: ['金翼白眉', '星鴉', '台灣小鼩'], sky: ['#cfd6d2', '#8f9b8e'] },
     { n: 17, name: '鐵杉林', en: 'Hemlock Forest', zone: '鐵杉雲杉林帶', humid: 86, rain: 2900, weather: ['wind', 'snow'], veg: 'conifer',
-      desc: '冬天開始飄下零星細雪。鐘形白色的汙白絲蓋傘一朵朵冒出，赫鹿花菌也長在腐植質厚的林地邊緣。',
+      desc: '冬天開始飄下零星細雪。鐘形白色的汙白絲蓋傘一朵朵冒出，藏在林下的灌叢間。',
       flora: ['台灣鐵杉', '玉山杜鵑', '台灣藜蘆'], fauna: ['栗背林鴝', '岩鷚', '台灣黑熊'], sky: ['#cbd8e2', '#8a9eaa'] },
     { n: 18, name: '冷杉林', en: 'Fir Forest', zone: '冷杉林帶', humid: 85, rain: 2800, weather: ['snow', 'wind'], veg: 'conifer',
       desc: '海拔 2,600 公尺，冷杉林在春雪融化後，鹿花菌與羊肚菌同時出現，最容易誤採。',
@@ -329,7 +329,7 @@ window.TRAIL = (function () {
       symptom: '可食用，但野外採集仍須由專家確認；乾燥的鹿花菌外形容易與木耳混淆。',
       like: ['gyromitra', 'helu'] },
     entoloma: { name: '毒粉褶菌', sci: 'Entoloma sinuatum', fam: '粉褶菌科', tox: 3, type: '胃腸型',
-      stage: 15, season: '秋', color: '#b7aa98',
+      stage: 9, season: '秋', color: '#b7aa98',
       look: '菌傘灰白至淡黃褐色、邊緣波浪狀，菌褶由淡黃轉為粉紅色，外形普通、容易誤認。',
       habitat: '闊葉林林緣與林道邊坡地面。',
       symptom: '食後 30 分鐘至 2 小時劇烈嘔吐與腹瀉，嚴重時脫水；常被誤認為可食的口蘑或雞油菌。',
@@ -456,24 +456,28 @@ window.TRAIL = (function () {
       like: ['hypholoma', 'galerina'], svg: { kind: 'cluster', cap: '#e8902a', stem: '#e9b16a' } },
     nitidum: { name: '光澤粉褶菌', sci: 'Entoloma nitidum', fam: '粉褶菌科', tox: 1, type: '不可食',
       stage: 14, season: '秋', color: '#3f4f78',
-      look: '菌傘深藍黑色、帶絲質光澤，菌柄同為藍色，菌褶成熟後呈粉紅色。',
-      habitat: '潮濕的針葉林與霧林地面苔蘚間。',
+      look: '擁有帶有絲滑光澤的深藍色至鋼藍色菌蓋與細長藍柄，菌褶成熟後呈粉紅色。',
+      habitat: '主要生長在潮濕、長滿苔蘚的針葉林或針闊葉混合林地上。',
+      book: { page: '14', parts: [['菌傘', '深藍至鋼藍色，表面帶有絲絹般光澤。'], ['菌褶', '排列較為密集，呈放射狀。'], ['菌柄基部', '覆有絨毛狀菌絲。']],
+        like: [['暗藍赤褶菇', '凸面至平展狀，帶有放射狀條紋。'], ['尖頂粉褶菌', '外觀鮮黃，菌蓋中央具明顯尖突。']] },
       symptom: '毒性資料不足，粉褶菌屬多數種類會造成胃腸型中毒，不可食用。',
       like: ['entoloma'], svg: { kind: 'bell', cap: '#3f4f78', stem: '#6f80a8' } },
     virosa: { name: '鱗柄白鵝膏', sci: 'Amanita virosa', fam: '鵝膏菌科', tox: 5, type: '肝毒型',
-      stage: 16, season: '夏–秋', color: '#f2efe7',
-      look: '全身白色，菌柄上有明顯的毛狀鱗片，基部有袋狀菌托，菌傘中央略凸。',
-      habitat: '針闊葉混合林地面。',
+      stage: 15, season: '夏–秋', color: '#f2efe7',
+      look: '菌蓋白色至乳白色，中央常帶淡黃色圓頂突起；菌柄上有明顯鱗片與菌環，基部具袋狀菌托。',
+      habitat: '主要生長在北半球初夏至秋季的闊葉林或針葉林地上。',
+      book: { page: '15', parts: [['菌傘', '白色至乳白色，中央有淡黃色圓頂狀突起。'], ['菌褶', '排列稍密，帶有許多小褶。'], ['菌柄基部', '棒狀或球狀，並包覆著白色的袋狀菌托。']],
+        like: [['潔白鵝膏', '菌蓋、菌褶與菌柄多呈潔白色。'], ['角鱗白鵝膏', '表面帶有明顯的深色角錐狀或塊狀鱗片。']] },
       symptom: '劇毒，含鵝膏毒肽，可造成急性肝腎衰竭。',
       like: ['verna', 'exitialis'], svg: { kind: 'amanita', cap: '#f4f1ea', stem: '#efebe2', volva: 1 } },
     cornu: { name: '火焰茸', sci: 'Trichoderma cornu-damae', fam: '肉座菌科', tox: 5, type: '肝毒型',
-      stage: 10, season: '夏–秋', color: '#d9455a',
+      stage: 7, season: '夏–秋', color: '#d9455a',
       look: '鮮紅色的珊瑚狀或手指狀子實體，從土裡或腐木旁冒出，像一簇小火焰。',
       habitat: '台灣中低海拔闊葉林，多長在腐朽的樹根或倒木周圍。',
       symptom: '劇毒，連觸摸都可能造成皮膚發炎；誤食會造成肝腎衰竭、神經損傷，甚至死亡。若有誤食，請立即就醫。',
       like: ['muscaria'] },
     pulvero: { name: '黃粉末牛肝菌', sci: 'Pulveroboletus ravenelii', fam: '牛肝菌科', tox: 2, type: '胃腸型',
-      stage: 17, season: '夏–秋', color: '#e8c52a',
+      stage: 13, season: '夏–秋', color: '#e8c52a',
       look: '整朵覆蓋鮮黃色粉末，菌傘下方是黃色「菌孔」而不是菌褶，切開或碰傷會變藍。',
       habitat: '松林與針闊葉混合林地面，與松樹共生。',
       symptom: '不建議食用，可能引起腸胃不適。',
@@ -495,6 +499,12 @@ window.TRAIL = (function () {
   // 書本排版整頁（03/書本排版/圖片檔/）：說明卡的「書頁圖解」
   Object.values(MUSH).forEach(m => { if (m.book) { m.plate = `img/book/${m.id}.webp`; m.verified = true; } });
   MUSH.pulvero.gillKind = '菌孔'; MUSH.phallus.gillKind = '菌裙';
+  // 《毒菇山行》共 21 頁、19 種毒菇（第 1–19 頁各一種，20–21 頁為雪霧冷杉林與山頂）＝19 張壓克力小卡。
+  // 其餘舊示意菇種（含豹斑鵝膏、乳白錐蓋傘）不在書裡 → 移除，並清掉其他菇卡／場景裡指向它們的連結
+  const BOOK19 = ['mutinus', 'chloro', 'panaeolus', 'psilocybe', 'phallus', 'leucocoprinus', 'cornu', 'omphalotus', 'entoloma', 'phalloides',
+    'gymnopilus', 'russula', 'pulvero', 'nitidum', 'virosa', 'verna', 'inocybe', 'gyromitra', 'muscaria'];
+  Object.keys(MUSH).forEach(k => { if (!MUSH[k].ref && !BOOK19.includes(k)) delete MUSH[k]; });
+  Object.values(MUSH).forEach(m => { if (m.like) m.like = m.like.filter(k => MUSH[k]); });
 
   /* ---------- 生態點（非菇類） ---------- */
   /* ---------- 場景互動點（地景・植物・動物） ----------
@@ -522,21 +532,21 @@ window.TRAIL = (function () {
     deadbranch: { name: '枯枝與竹葉', tag: '植物', rel: ['phallus'], text: '枯枝與竹葉慢慢被分解成腐植質，是竹蓀從「菌蛋」中破殼而出的溫床。' },
     // 第 6 張：溪畔草叢
     brook: { name: '繞樹溪流', tag: '地景', rel: ['leucocoprinus'], text: '溪水繞過大樹根部，岸邊的土壤總是濕的。純黃白鬼傘喜歡這種溫暖潮濕、腐植質多的地方。' },
-    sedge: { name: '白花草叢', tag: '植物', rel: ['leucocoprinus', 'entoloma'], text: '細長的草葉間開滿白色小花，替地面遮陽保濕，小型菇類常躲在草叢裡。' },
+    sedge: { name: '白花草叢', tag: '植物', rel: ['leucocoprinus'], text: '細長的草葉間開滿白色小花，替地面遮陽保濕，小型菇類常躲在草叢裡。' },
     // 第 14 張：落葉坡地
     leafbed: { name: '厚落葉層', tag: '植物', rel: ['nitidum'], text: '一層層落葉被真菌慢慢分解。光澤粉褶菌就從葉堆裡冒出，藍灰色的菌傘在落葉間特別顯眼。' },
     slope: { name: '大樹土坡', tag: '地景', rel: ['nitidum'], text: '大樹根部隆起的土坡排水好又保濕，是許多菇類與樹根交換養分的地方。' },
     // 第 15 張：岩坡草甸
-    weasel: { name: '黃鼠狼', tag: '動物', rel: ['entoloma'], text: '黃鼠狼在土坡與岩縫間穿梭覓食。動物走過時會帶著孢子移動，幫菇類把下一代散播到別處。' },
-    whitebloom: { name: '岩間草甸', tag: '植物', rel: ['entoloma'], text: '岩塊之間長滿開白花的草叢，灰白色的毒粉褶菌混在其中，外表普通、最容易被誤採。' },
+    weasel: { name: '黃鼠狼', tag: '動物', rel: ['virosa'], text: '黃鼠狼在土坡與岩縫間穿梭覓食。動物走過時會帶著孢子移動，幫菇類把下一代散播到別處。' },
+    whitebloom: { name: '岩間草甸', tag: '植物', rel: ['virosa'], text: '岩塊之間長滿開白花的草叢，潔白的鱗柄白鵝膏從草叢間撐起白傘，外表乾淨，卻是劇毒。' },
     // 第 16 張：針闊葉混合林
-    mixedwood: { name: '針闊葉混合林', tag: '植物', rel: ['verna', 'virosa', 'huang'], text: '針葉樹與闊葉樹混生，地面富含腐植質。白毒鵝膏與樹根形成菌根，彼此交換養分。' },
+    mixedwood: { name: '針闊葉混合林', tag: '植物', rel: ['verna'], text: '針葉樹與闊葉樹混生，地面富含腐植質。白毒鵝膏與樹根形成菌根，彼此交換養分。' },
     mossrock: { name: '苔蘚岩塊', tag: '地景', rel: ['verna'], text: '長滿苔蘚的岩塊保住了林地的濕氣，溫暖潮濕的季節，白色鵝膏就在岩邊冒出。' },
     // 第 17 張：鐵杉林
     hemlock: { name: '鐵杉林', tag: '植物', rel: ['inocybe'], text: '鐵杉林下的地面潮濕、富含腐植質，汙白絲蓋傘與樹木形成菌根共生。' },
     groundcover: { name: '林下灌叢', tag: '植物', rel: ['inocybe'], text: '林下低矮的灌叢替小型菇類遮陽保濕，鐘形的白色小菇常一朵朵藏在葉叢間。' },
     // 第 18 張：冷杉林
-    firs: { name: '冷杉林', tag: '植物', rel: ['gyromitra', 'helu'], text: '海拔兩千五百公尺上下的冷杉林，春雪融化後土壤潮濕，鹿花菌就在林地邊緣出現。' },
+    firs: { name: '冷杉林', tag: '植物', rel: ['gyromitra'], text: '海拔兩千五百公尺上下的冷杉林，春雪融化後土壤潮濕，鹿花菌就在林地邊緣出現。' },
     twigs: { name: '倒伏枯枝', tag: '植物', rel: ['gyromitra'], text: '倒下的枯枝慢慢腐爛，讓林地邊緣累積厚厚的腐植質，正是鹿花菌喜歡的地方。' },
     // 第 20 張：雪霧冷杉林
     snowfirs: { name: '雪霧冷杉', tag: '植物', rel: [], text: '冷杉披著霜雪站在雲霧裡。這裡接近森林界線，再往上就只剩箭竹草原與岩壁。' },
@@ -553,5 +563,6 @@ window.TRAIL = (function () {
     branch: { name: '冬季枯枝', tag: '植物', rel: [], text: '樹頂的枝條在冬天落光葉子，減少水分散失、避免積雪壓斷枝幹，等春天再長出新芽。' }
   };
 
+  Object.values(ECO).forEach(e => { if (e.rel) e.rel = e.rel.filter(k => MUSH[k]); });
   return { ART, STAGES, MUSH, ECO, TOP, STEP };
 })();
