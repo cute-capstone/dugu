@@ -67,7 +67,7 @@ window.DUGU = (function () {
   M.forEach(m => {
     m.img = `${T}img/mush/${m.id}.webp`;
     const ci = CARDS.indexOf(m.id);
-    if (ci > -1) m.card = `${T}img/card/${String(ci + 1).padStart(2, '0')}-${m.id}.webp`;
+    if (ci > -1) m.card = `${T}img/card/${String(ci + 1).padStart(2, '0')}-${m.id}.webp?v=2`;
     if (GILLS.has(m.id)) m.gill = `${T}img/gill/${m.id}.webp`;
     if (BOOKPAGE[m.id]) { m.page = BOOKPAGE[m.id]; m.plate = `${T}img/book/${m.id}.webp`; }
   });

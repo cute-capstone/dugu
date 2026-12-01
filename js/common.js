@@ -20,7 +20,7 @@
   // 看大圖（書頁、小卡）
   const lb = $('#lb');
   // 小卡 → 透明壓克力板（img/card-clear 白底已去，_tools/card_clear.py）
-  const clearOf = src => { const m = /img\/card\/([\w-]+\.webp)/.exec(src || ''); return m ? 'img/card-clear/' + m[1] + '?v=2' : null; };
+  const clearOf = src => { const m = /img\/card\/([\w-]+\.webp)/.exec(src || ''); return m ? 'img/card-clear/' + m[1] + '?v=3' : null; };
   function openLB(src, cap) {
     const fig = $('figure', lb);
     $$('.acr-card,.acr-cap,.acr-x', lb).forEach(x => x.parentNode.removeChild(x));
