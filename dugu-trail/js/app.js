@@ -637,7 +637,9 @@
   M3D_A.forEach(k => { M3D[k] = { tag: 'A', how: '旋轉成形', note: '照組員手繪側面圖繞中軸轉成立體・底面貼本專題菌褶線稿' }; });
   M3D_B.forEach(k => { M3D[k] = { tag: 'B', how: 'AI 生成', note: '用開源模型 TRELLIS 從組員手繪圖推算出立體・背面細節是推測' }; });
   if (M3D.phallus) M3D.phallus.note = '用開源模型 TRELLIS 從組員手繪圖推算出立體・網狀菌裙是真的鏤空';
-  const M3D_ORBIT = { front: '0deg 80deg 118%', side: '90deg 80deg 118%', back: '180deg 80deg 118%', top: '0deg 8deg 118%', under: '0deg 168deg 118%' };
+  const M3D_ORBIT = { front: '0deg 72deg 118%', side: '90deg 72deg 118%', back: '180deg 72deg 118%', top: '0deg 12deg 118%', under: '0deg 140deg 118%' };
+  // 旋轉中心＝菌柄底部（_tools 算出），轉起來菌柄不晃；沒列的（新模型）用預設
+  const M3D_PIVOT = {conocybe: '-0.013m -0.000m 0.020m', cornu: '-0.085m 0.000m -0.001m', entoloma: '-0.021m 0.501m 0.002m', gymnopilus: '0.035m 0.000m -0.014m', inocybe: '-0.052m 0.501m 0.001m', leucocoprinus: '-0.076m 0.500m 0.001m', muscaria: '-0.086m 0.500m 0.001m', nitidum: '0.021m -0.001m 0.052m', omphalotus: '-0.010m -0.000m -0.054m', phalloides: '-0.028m 0.500m 0.001m', phallus: '-0.002m -0.001m 0.022m', psilocybe: '-0.029m -0.044m -0.008m', pulvero: '0.146m 0.500m 0.001m', russula: '-0.148m 0.317m 0.002m', verna: '-0.048m 0.501m 0.001m'};
   const loadJS = src => new Promise((ok, no) => {
     if (document.querySelector(`script[data-src="${src}"]`)) return ok();
     const s = document.createElement('script'); s.src = src; s.dataset.src = src;
@@ -656,9 +658,9 @@
       if (!$('.st-m3d', st)) {
         st.insertAdjacentHTML('beforeend', `<div class="st-m3d"><div class="m3d-wait">3D 模型載入中…</div></div>`);
         try {
-          await Promise.all([loadJS('https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'), loadJS(`js/models/${m.id}.js?v=2`)]);
+          await Promise.all([loadJS('https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'), loadJS(`js/models/${m.id}.js?v=5`)]);
           const box = $('.st-m3d', st); if (!box) return;
-          box.insertAdjacentHTML('afterbegin', `<model-viewer src="${window.DUGU_MODELS[m.id]}" alt="${m.name} 3D 模型" camera-controls auto-rotate rotation-per-second="32deg" auto-rotate-delay="0" camera-orbit="${M3D_ORBIT.front}" interaction-prompt="none" shadow-intensity="0" exposure="${cfg.tag === 'B' ? 1.35 : 1}" environment-image="neutral" disable-zoom></model-viewer>`);
+          box.insertAdjacentHTML('afterbegin', `<model-viewer src="${window.DUGU_MODELS[m.id]}" alt="${m.name} 3D 模型" camera-controls auto-rotate rotation-per-second="22deg" auto-rotate-delay="0" camera-orbit="${M3D_ORBIT.front}" min-camera-orbit="auto 10deg 118%" max-camera-orbit="auto 140deg 118%"${M3D_PIVOT[m.id] ? ` camera-target="${M3D_PIVOT[m.id]}"` : ''} interaction-prompt="none" shadow-intensity="0" exposure="${cfg.tag === 'B' ? 1.35 : 1}" environment-image="neutral" disable-zoom></model-viewer>`);
           $('model-viewer', box).addEventListener('load', () => box.classList.add('ready'), { once: true });
         } catch (err) { const w = $('.m3d-wait', st); if (w) w.textContent = '3D 模型需要網路才能載入'; }
       }
