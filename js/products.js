@@ -14,15 +14,15 @@
   const stage = $('#lampStage'), sw = $('#lampSwitch');
   sw.addEventListener('click', () => { const off = stage.classList.toggle('off'); sw.setAttribute('aria-pressed', !off); $('span', sw).textContent = off ? '關燈中' : '開燈中'; });
   const LAMPS = [
-    { id: 'inocybe', no: 'No.1', name: '汙白絲蓋傘燈', img: 'img/prod/lamp-inocybe.webp?v=2', gy: '30%',
-      lead: '尖頂的燈罩取自汙白絲蓋傘鐘形的菌傘，摺紙的山谷線一圈圈往下展開，像菌傘邊緣細細的放射狀纖維。開燈後，暖光從摺痕間透出，紙面的纖維紋理也跟著浮現。',
+    { id: 'leucocoprinus', no: 'No.1', name: '純黃白鬼傘燈', img: 'img/prod/lamp-inocybe.webp?v=2', gy: '30%',
+      lead: '卵圓形、像小鐘一樣的燈罩，取自純黃白鬼傘還沒完全張開的菌蓋；摺紙的山谷線一圈圈往下展開，就像菌蓋上細細的射狀條紋。開燈後，暖光從摺痕間透出，紙面的纖維紋理也跟著浮現。',
       spec: [['高度', '約 30 cm'], ['燈罩', '手工摺紙・鐘形'], ['燈座', '雷切木作・三層菇柄'], ['光源', '暖白 LED']] },
     { id: 'muscaria', no: 'No.2', name: '毒蠅鵝膏菌燈', img: 'img/prod/lamp-muscaria.webp?v=2', gy: '33%',
       lead: '寬闊平展的燈罩呼應毒蠅鵝膏菌成熟後攤開的菌傘，摺紙的鋸齒紋從中心向外放射，就像翻過來看到的菌褶。木作菇柄保留了菌環與基部膨大的輪廓。',
       spec: [['高度', '約 28 cm'], ['燈罩', '手工摺紙・平展傘形'], ['燈座', '雷切木作・菌環造型'], ['光源', '暖白 LED']] },
-    { id: 'inocybe', no: 'No.3', name: '汙白絲蓋傘燈・平展款', tab: '平展款', img: 'img/prod/lamp-inocybe2.webp?v=1', gy: '33%',
-      lead: '汙白絲蓋傘長大後，鐘形的菌傘會攤平，只在中央留下一個小小的尖突，邊緣也常常裂開。這一款就做成成熟的樣子：尖頂往外攤成一大片，邊緣保留不規則的翻摺；木作菇柄頂端是一圈層疊的菌褶。',
-      spec: [['高度', '約 30 cm'], ['燈罩', '手工摺紙・平展尖頂'], ['燈座', '雷切木作・層疊菌褶'], ['光源', '暖白 LED']] }
+    { id: 'inocybe', no: 'No.3', name: '汙白絲蓋傘燈', img: 'img/prod/lamp-inocybe2.webp?v=1', gy: '33%',
+      lead: '汙白絲蓋傘的錐狀蕈傘中央有個尖頂，邊緣向外張開、還帶著裂開的纖維狀毛。燈罩就從尖頂往外摺成一大片，邊緣保留不規則的翻摺；木作菇柄頂端是一圈層疊的菌褶。',
+      spec: [['高度', '約 30 cm'], ['燈罩', '手工摺紙・錐狀尖頂'], ['燈座', '雷切木作・層疊菌褶'], ['光源', '暖白 LED']] }
   ];
   let cur = 0;
   $('#lampTabs').innerHTML = LAMPS.map((l, i) => `<button role="tab" data-lamp="${i}" aria-selected="${!i}">${l.tab || l.name}</button>`).join('');
