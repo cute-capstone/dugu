@@ -19,10 +19,13 @@
       spec: [['高度', '約 30 cm'], ['燈罩', '手工摺紙・鐘形'], ['燈座', '雷切木作・三層菇柄'], ['光源', '暖白 LED']] },
     { id: 'muscaria', no: 'No.2', name: '毒蠅鵝膏菌燈', img: 'img/prod/lamp-muscaria.webp?v=2', gy: '33%',
       lead: '寬闊平展的燈罩呼應毒蠅鵝膏菌成熟後攤開的菌傘，摺紙的鋸齒紋從中心向外放射，就像翻過來看到的菌褶。木作菇柄保留了菌環與基部膨大的輪廓。',
-      spec: [['高度', '約 28 cm'], ['燈罩', '手工摺紙・平展傘形'], ['燈座', '雷切木作・菌環造型'], ['光源', '暖白 LED']] }
+      spec: [['高度', '約 28 cm'], ['燈罩', '手工摺紙・平展傘形'], ['燈座', '雷切木作・菌環造型'], ['光源', '暖白 LED']] },
+    { id: 'inocybe', no: 'No.3', name: '汙白絲蓋傘燈・平展款', tab: '平展款', img: 'img/prod/lamp-inocybe2.webp?v=1', gy: '33%',
+      lead: '汙白絲蓋傘長大後，鐘形的菌傘會攤平，只在中央留下一個小小的尖突，邊緣也常常裂開。這一款就做成成熟的樣子：尖頂往外攤成一大片，邊緣保留不規則的翻摺；木作菇柄頂端是一圈層疊的菌褶。',
+      spec: [['高度', '約 30 cm'], ['燈罩', '手工摺紙・平展尖頂'], ['燈座', '雷切木作・層疊菌褶'], ['光源', '暖白 LED']] }
   ];
   let cur = 0;
-  $('#lampTabs').innerHTML = LAMPS.map((l, i) => `<button role="tab" data-lamp="${i}" aria-selected="${!i}">${l.name}</button>`).join('');
+  $('#lampTabs').innerHTML = LAMPS.map((l, i) => `<button role="tab" data-lamp="${i}" aria-selected="${!i}">${l.tab || l.name}</button>`).join('');
   function showLamp(i) {
     cur = i; const l = LAMPS[i], m = B[l.id], img = $('#lampImg');
     $$('[data-lamp]').forEach(b => { const on = +b.dataset.lamp === i; b.classList.toggle('on', on); if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', on); });
@@ -39,7 +42,7 @@
   $('#lampTabs').addEventListener('click', e => { const b = e.target.closest('[data-lamp]'); if (b) showLamp(+b.dataset.lamp); });
   // 4 款燈：前兩款可切換到上方舞台，另外兩款待公布
   $('#lampRow').innerHTML = [...LAMPS.map((l, i) => `<button class="lc rv" style="--rd:${i * .08}s" data-lamp="${i}"><div class="lc-art"><img class="photo" src="${l.img}" alt="${l.name}" loading="lazy"></div><div class="lc-txt"><small>LAMP ${l.no}</small><b>${l.name}</b></div></button>`),
-    ...[3, 4].map((n, i) => `<button class="lc rv" style="--rd:${(i + 2) * .08}s" disabled><span class="lc-tag soon">即將公開</span><div class="lc-art"><span class="q">?</span></div><div class="lc-txt"><small>LAMP No.${n}</small><b>第${'三四'[i]}款</b></div></button>`)].join('');
+    ...[4].map((n, i) => `<button class="lc rv" style="--rd:${(i + LAMPS.length) * .08}s" disabled><span class="lc-tag soon">即將公開</span><div class="lc-art"><span class="q">?</span></div><div class="lc-txt"><small>LAMP No.${n}</small><b>第四款</b></div></button>`)].join('');
   $('#lampRow').addEventListener('click', e => { const b = e.target.closest('[data-lamp]'); if (!b) return; showLamp(+b.dataset.lamp); $('#lampStage').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   showLamp(0);
 

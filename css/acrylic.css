@@ -1,0 +1,69 @@
+/* 放大小卡＝透明壓克力板（common.js openLB 遇到小卡時加 .acr）
+   卡面用 img/card-clear（白底已透明，_tools/card_clear.py 產生） */
+.lb.acr {
+  background:
+    radial-gradient(60% 55% at 50% 42%, #f6eddc, #e3d3b6 55%, #b39b76);
+  cursor: zoom-out; overflow: hidden;
+}
+.lb.acr::before { /* 桌面紙紋 */
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background:
+    repeating-linear-gradient(115deg, rgba(120, 96, 60, .05) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(25deg, rgba(255, 255, 255, .08) 0 1px, transparent 1px 9px);
+}
+.lb.acr figure { perspective: 1300px; display: grid; justify-items: center; position: relative; }
+.lb.acr > figure > img, .lb.acr > figure > p:not(.acr-cap) { display: none; }
+
+.acr-card {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 30%;
+  position: relative; width: min(78vw, calc((100svh - 180px) * .692), 520px); aspect-ratio: 900 / 1300;
+  transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  animation: acrIn .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+.acr-card.live { transition: transform .12s linear; }
+@keyframes acrIn { from { opacity: 0; transform: translateY(40px) rotateX(28deg) rotateY(-10deg) scale(.86); } }
+
+/* 桌上的影子：板子的淡影＋印刷圖案透過透明板投下的影 */
+.acr-shadow { position: absolute; inset: 0; z-index: -1; transform: translate(calc(var(--ry) * -1.1), calc(22px + var(--rx) * 1.1)) scale(.98); }
+.acr-shadow::before { content: ''; position: absolute; inset: 2%; border-radius: 5% / 3.5%; background: rgba(70, 50, 25, .2); filter: blur(18px); }
+.acr-shadow img { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(0) blur(7px); opacity: .12; }
+
+/* 板子厚度：往後疊幾層邊 */
+.acr-edge { position: absolute; inset: 0; border-radius: 4.6% / 3.2%; border: 1px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .05); }
+.acr-edge.e1 { transform: translateZ(-2px); }
+.acr-edge.e2 { transform: translateZ(-4px); border-color: rgba(214, 228, 222, .55); }
+.acr-edge.e3 { transform: translateZ(-6px); border-color: rgba(170, 190, 182, .5); box-shadow: 0 0 0 .5px rgba(90, 110, 100, .25); }
+
+/* 正面板 */
+.acr-face {
+  position: absolute; inset: 0; border-radius: 4.6% / 3.2%; overflow: hidden;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .02) 38%, rgba(225, 242, 236, .06) 70%, rgba(255, 255, 255, .12));
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, .85),
+    inset 0 0 0 3px rgba(200, 225, 218, .35),
+    inset 3px 4px 8px rgba(255, 255, 255, .55),
+    inset -4px -6px 12px rgba(110, 120, 100, .22);
+  
+}
+.acr-face > img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(1px 2px 1.5px rgba(60, 40, 20, .25)); }
+/* 反光：一道斜光帶跟著滑鼠走＋邊緣高光 */
+.acr-face::before {
+  content: ''; position: absolute; inset: -30%; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent calc(var(--gx) - 9%), rgba(255, 255, 255, .26) calc(var(--gx) - 3%), rgba(255, 255, 255, .04) var(--gx), rgba(255, 255, 255, .18) calc(var(--gx) + 2%), transparent calc(var(--gx) + 7%));
+}
+.acr-face::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(60% 40% at var(--gx) var(--gy), rgba(255, 255, 255, .07), transparent 70%);
+}
+.acr-cap { color: #4a3a28 !important; margin: 26px 0 0 !important; font-size: 14px; letter-spacing: .08em; text-align: center; }
+.acr-cap small { display: block; margin-top: 6px; font-size: 12px; color: #8a7558; letter-spacing: .04em; }
+.lb.acr .acr-x { position: absolute; top: 18px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(74, 58, 40, .3); background: rgba(255, 255, 255, .5); color: #4a3a28; font-size: 22px; line-height: 1; cursor: pointer; }
+
+/* 說明卡裡的小卡也用壓克力板 */
+.md-art .acr-mini { position: relative; display: block; width: 100%; aspect-ratio: 900 / 1300; border-radius: 4.6% / 3.2%;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, .1) 40%, rgba(255, 255, 255, .3));
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9), inset 3px 4px 8px rgba(255, 255, 255, .5), inset -3px -5px 10px rgba(110, 120, 100, .2), 4px 8px 0 -2px rgba(210, 225, 218, .45), 0 24px 40px -18px rgba(60, 40, 20, .45); }
+.md-art .acr-mini img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(1px 2px 1.5px rgba(60, 40, 20, .22)); }
+
+@media (prefers-reduced-motion: reduce) { .acr-card { animation: none; transition: none; } }

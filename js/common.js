@@ -19,7 +19,25 @@
 
   // 看大圖（書頁、小卡）
   const lb = $('#lb');
-  function openLB(src, cap) { $('img', lb).src = src; $('img', lb).alt = cap; $('p', lb).textContent = cap; lb.hidden = false; }
+  // 小卡 → 透明壓克力板（img/card-clear 白底已去，_tools/card_clear.py）
+  const clearOf = src => { const m = /img\/card\/([\w-]+\.webp)/.exec(src || ''); return m ? 'img/card-clear/' + m[1] : null; };
+  function openLB(src, cap) {
+    const fig = $('figure', lb);
+    $$('.acr-card,.acr-cap,.acr-x', lb).forEach(x => x.parentNode.removeChild(x));
+    const clr = clearOf(src); lb.classList.toggle('acr', !!clr);
+    if (clr) {
+      fig.insertAdjacentHTML('afterbegin', `<div class="acr-card"><div class="acr-shadow"><img src="${clr}" alt=""></div><i class="acr-edge e3"></i><i class="acr-edge e2"></i><i class="acr-edge e1"></i><div class="acr-face"><img src="${clr}" alt="${cap}"></div></div>`);
+      fig.insertAdjacentHTML('beforeend', `<p class="acr-cap">${cap}<small>透明壓克力 ・ 移動滑鼠看反光　點一下關閉</small></p>`);
+      lb.insertAdjacentHTML('beforeend', '<button class="acr-x" aria-label="關閉">×</button>');
+    } else { $('img', fig).src = src; $('img', fig).alt = cap; $('p', fig).textContent = cap; }
+    lb.hidden = false;
+  }
+  function tiltAcr(x, y) { const c = $('.acr-card', lb); if (!c) return;
+    c.classList.add('live'); c.style.setProperty('--ry', (x * 22).toFixed(1) + 'deg'); c.style.setProperty('--rx', (-y * 18).toFixed(1) + 'deg');
+    c.style.setProperty('--gx', (50 + x * 70).toFixed(0) + '%'); c.style.setProperty('--gy', (40 + y * 60).toFixed(0) + '%'); }
+  lb.addEventListener('pointermove', e => { if (!lb.classList.contains('acr') || reduce) return; tiltAcr(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5); });
+  lb.addEventListener('pointerleave', () => { const c = $('.acr-card', lb); if (c) { c.classList.remove('live'); c.style.cssText = ''; } });
+  addEventListener('deviceorientation', e => { if (lb.hidden || !lb.classList.contains('acr') || e.gamma == null) return; tiltAcr(Math.max(-1, Math.min(1, e.gamma / 40)) * .5, Math.max(-1, Math.min(1, (e.beta - 45) / 40)) * .5); });
   lb.addEventListener('click', () => (lb.hidden = true));
 
   // 菇的說明卡
@@ -27,7 +45,7 @@
   function openMush(id) {
     const m = D.byId[id]; if (!m) return;
     const ty = D.TYPES[m.type], tm = TR && TR.MUSH[id];
-    $('#mdArt').innerHTML = m.card ? `<img src="${m.card}" alt="${m.name} 壓克力攜帶小卡">` : `<img class="cut" src="${m.img}" alt="${m.name}">`;
+    $('#mdArt').innerHTML = m.card ? `<span class="acr-mini" data-lb="${m.card}" data-cap="${m.name} ・ 壓克力攜帶小卡" title="放大小卡"><img src="${clearOf(m.card) || m.card}" alt="${m.name} 壓克力攜帶小卡"></span>` : `<img class="cut" src="${m.img}" alt="${m.name}">`;
     $('#mdTxt').innerHTML = `
       <span class="md-chip" style="--c:${ty.color}">${ty.name}</span><span class="md-band">${BAND[m.band]}</span>
       <h3 id="mdName">${m.name}</h3><div class="sci">${m.sci}</div>
