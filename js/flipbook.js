@@ -41,7 +41,7 @@
 
   /* ---------- 2. 每一折的兩面 ---------- */
   const plain = s => s.replace(/的毒菇$/, '');
-  const pageList = b => D.M.filter(m => m.band === b.key).sort((a, c) => a.stage - c.stage);   // 由山下往上
+  const pageList = b => D.M.filter(m => m.band === b.key && m.trail !== false).sort((a, c) => a.stage - c.stage);   // 由山下往上；捲軸沒收錄的菇（乳白錐蓋傘、豹斑鵝膏）書裡沒有這頁
   const pno = m => m.trail === false ? '—' : String(m.stage).padStart(2, '0');
   // 背面：毒菇說明頁
   function descFace(m, b) {
@@ -147,6 +147,7 @@
   function setAng(L, a) {
     L.ang = a; L.el.style.transform = `rotateX(${a.toFixed(2)}deg)`;
     L.el.style.setProperty('--a', (a / 180).toFixed(3));
+    L.el.classList.toggle('flipped', a > 90);   // 只顯示朝向自己的那一面（iPhone／iPad 的 Safari 背面會透出鏡像字）
   }
   const zOf = i => (i < idx ? 10 + i : 500 - i);
   function render(instant) {

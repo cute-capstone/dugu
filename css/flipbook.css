@@ -68,6 +68,9 @@
 .face { position: absolute; inset: 0; overflow: hidden; border-radius: 4px; backface-visibility: hidden; -webkit-backface-visibility: hidden; container-type: size; background: #0d0b0a;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 18px 40px rgba(0, 0, 0, .45); }
 .face.back { transform: rotateX(180deg); }
+/* Safari 的 backface-visibility 不可靠：翻過去的那一面直接隱藏；動畫中到一半（側面朝人）才切換 */
+.leaf.flipped > .face.front, .leaf:not(.flipped) > .face.back { visibility: hidden; }
+.leaf.anim > .face { transition: visibility 0s linear .47s; }
 .shade { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .front .shade { background: linear-gradient(0deg, rgba(0, 0, 0, .7), rgba(0, 0, 0, .15)); opacity: calc(var(--a) * 1.5); }
 .back .shade { background: linear-gradient(180deg, rgba(0, 0, 0, .7), rgba(0, 0, 0, .15)); opacity: calc((1 - var(--a)) * 1.5); }

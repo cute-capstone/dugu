@@ -1,7 +1,7 @@
 /* 讀菇 首頁互動 */
 (function () {
   const { $, $$, reveal, reduce } = window.UI, D = window.DUGU, TR = window.TRAIL;
-  const S = n => `img/scene/${n}.webp`;
+  const S = n => `img/scene/${n}.webp${/^pb-(mid|ground)$/.test(n) ? '?v=2' : ''}`;   // v2：草叢接縫羽化（12/02）
 
   /* ---------- 1. 開場森林：位置用「距離畫面中心幾 vh」排，洞口裡和全螢幕都好看 ---------- */
   // [圖, x, 高, 底, 左右翻, class]
