@@ -713,7 +713,7 @@
     autoSpin(false); cancelAnimationFrame(rot.tw);
     rot.rx = 0; rot.ry = 0; rot.m = m;
     drawer.style.setProperty('--c', m.color);
-    drawer.innerHTML = `<div class="dw-top"><span>讀菇山行 ／ The Poisonous Trail　·　${idx < 0 ? '相似可食・對照' : 'No.' + String(idx + 1).padStart(2, '0')}</span><button class="x" data-close aria-label="關閉">×</button></div>
+    drawer.innerHTML = `<div class="dw-top"><span>讀菇山行 ／ The Poisonous Trail　·　${idx < 0 ? (safe ? '相似可食・對照' : '相似菇・對照') : 'No.' + String(idx + 1).padStart(2, '0')}</span><button class="x" data-close aria-label="關閉">×</button></div>
       <div class="dw-scroll">
         <div class="dw-stage mo-${mo}${m.glow ? ' glows' : ''}${m.tox >= 5 ? ' deadly' : ''}">
           <div class="st-rays"></div><div class="st-rings"><i></i><i></i><i></i></div><div class="st-halo"></div>
