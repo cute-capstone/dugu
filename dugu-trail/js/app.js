@@ -744,7 +744,7 @@
           <div class="dw-sec" ${seq()}><h3>${safe ? '注意' : '中毒症狀'}</h3><p>${symptomText(m.symptom)}</p></div>
           ${homes(m).length ? `<div class="dw-sec" ${seq()}><h3>牠的家</h3><div class="eco-rel">${homes(m).map(([k, e]) => `<button data-eco="${k}" style="--c:${CAT_C[CAT[e.tag]]}"><span class="lk eco-ic">${e.tag[0]}</span><span><b>${e.name}</b><em>${e.tag}</em></span></button>`).join('')}</div></div>` : ''}
           ${m.book ? `<div class="dw-sec" ${seq()}><h3>慢慢看，菇菇相似卻不同</h3><div class="bk-like">${m.book.like.map(([n, t]) => { const o = byName(n); return o ? `<button data-open="${o.id}" style="--c:${o.color}"><span class="lk">${artOf(o)}</span><span><b>${n}</b><em>${t}</em></span></button>` : `<div><span class="lk bk-dot"></span><span><b>${n}</b><em>${t}</em></span></div>`; }).join('')}</div></div>` : ''}
-          ${!m.book && m.like && m.like.length ? `<div class="dw-sec" ${seq()}><h3>慢慢看，菇菇相似卻不同</h3><div class="dw-like">${m.like.map(k => MUSH[k]).filter(Boolean).map(o => `<button data-open="${o.id}" style="--c:${o.color}"><span class="lk">${artOf(o)}</span>${o.name}</button>`).join('')}</div></div>` : ''}
+          ${!m.book && m.like && m.like.length ? `<div class="dw-sec" ${seq()}><h3>慢慢看，菇菇相似卻不同</h3><div class="bk-like">${m.like.map(k => MUSH[k]).filter(Boolean).map(o => `<button data-open="${o.id}" style="--c:${o.color}"><span class="lk">${artOf(o)}</span><span><b>${o.name}</b><em>${briefOf(o)}</em></span></button>`).join('')}</div></div>` : ''}
           <div class="dw-warn" ${seq()}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L30 28 H2Z" fill="none" stroke="#e8336f" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v8" stroke="#e8336f" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="24" r="1.6" fill="#e8336f"/></svg>
             <span>誤食可能會造成嚴重中毒，若有誤食，請立即就醫。<br>只觀察，不採食，外觀圖解不能作為食用判斷依據。</span></div>
         </div>
@@ -752,6 +752,8 @@
       <div class="dw-nav"><button data-open="${prev.id}"><span class="lk">${artOf(prev)}</span><span><small>← 上一種</small>${prev.name}</span></button><button data-open="${next.id}"><span><small>下一種 →</small>${next.name}</span><span class="lk">${artOf(next)}</span></button></div>`;
     rot.el = $('.hero-rot', drawer); setRot();
   }
+  // 相似菇一句介紹：有 brief 用 brief，否則取外觀第一句的前兩段
+  const briefOf = o => o.brief || o.look.split('。')[0].split('，').slice(0, 2).join('，') + '。';
   const byName = n => Object.values(MUSH).find(o => o.name === n || o.alias === n);
   // 書本排版整頁檢視（點書頁圖解）
   const bookLb = $('#bookLb');
