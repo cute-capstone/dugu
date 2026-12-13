@@ -57,6 +57,7 @@
         ${m.trail === false ? '' : `<a class="btn btn-ink" href="dugu-trail/index.html#m=${id}">在毒菇山行找到牠 <span class="arr">→</span></a>`}
         ${m.plate ? `<button class="btn btn-line" data-lb="${m.plate}" data-cap="${m.name} ・ 圖鑑書頁 P.${m.page}">看書頁</button>` : ''}
         ${m.card ? `<button class="btn btn-line" data-lb="${m.card}" data-cap="${m.name} ・ 壓克力攜帶小卡">放大小卡</button>` : ''}
+        ${window.SPORE && window.SPORE.can(id) && !document.querySelector('#spore.pressing') ? `<a class="btn btn-line" href="#spore=${id}">做孢子印</a>` : ''}
       </div>`;
     modal.hidden = false; requestAnimationFrame(() => modal.classList.add('on'));
     document.documentElement.style.overflow = 'hidden';
@@ -69,5 +70,5 @@
   });
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!lb.hidden) lb.hidden = true; else if (!modal.hidden) closeMush(); });
 
-  window.UI = { $, $$, reveal, openMush, openLB, reduce, BAND };
+  window.UI = { $, $$, reveal, openMush, closeMush, openLB, reduce, BAND };
 })();
