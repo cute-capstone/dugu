@@ -82,7 +82,7 @@
   const PH = document.createElement('canvas'), ph = PH.getContext('2d');   // 菌褶之間的薄霧
   const PM = document.createElement('canvas'), pm = PM.getContext('2d');   // 遮罩後的孢子印
   let S = 0, dpr = 1, R = 0;
-  let cur = null, gimg = null, k = 0, state = 'ready', land = 0, liftT = 0, holdStart = 0, kStart = 0, parts = [], dirty = true;
+  let cur = null, gimg = null, k = 0, state = 'ready', holdStart = 0, kStart = 0, parts = [];
 
   function grain(c, w, h, base, amt, seed) {
     c.fillStyle = base; c.fillRect(0, 0, w, h);
@@ -120,7 +120,6 @@
     buildPaper();
     PR.width = PR.height = PH.width = PH.height = PM.width = PM.height = R * 2;
     if (old && oldR) { pr.drawImage(old, 0, 0, R * 2, R * 2); ph.drawImage(oldH, 0, 0, R * 2, R * 2); compose(); }
-    dirty = true;
   }
 
   // ---------- 孢子粉 ----------
@@ -143,114 +142,85 @@
   }
   function clearPrint() { pr.clearRect(0, 0, PR.width, PR.height); ph.clearRect(0, 0, PH.width, PH.height); pm.clearRect(0, 0, PM.width, PM.height); k = 0; parts = []; }
 
-  // ---------- 菌蓋（俯視） ----------
-  function drawCap(x, y, r, alpha, so) {
-    const sp = SP[cur]; if (!sp) return;
-    ctx.save(); ctx.globalAlpha = alpha;
-    ctx.shadowColor = 'rgba(20,12,4,.42)'; ctx.shadowBlur = so * 2.2; ctx.shadowOffsetX = so * .7; ctx.shadowOffsetY = so;
-    const g = ctx.createRadialGradient(x - r * .25, y - r * .3, r * .05, x, y, r);
-    g.addColorStop(0, mix(sp.cap, '#ffffff', .28)); g.addColorStop(.62, sp.cap); g.addColorStop(1, mix(sp.cap, '#1a1008', .32));
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
-    ctx.shadowColor = 'transparent';
-    // 纖維紋
-    ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.clip();
-    ctx.lineWidth = .8 * dpr; ctx.strokeStyle = 'rgba(40,25,10,.07)';
-    for (let i = 0; i < 90; i++) { const a = i / 90 * 6.2832 + Math.sin(i * 7.3) * .03; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r * .18, y + Math.sin(a) * r * .18); ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); ctx.stroke(); }
-    if (sp.f && sp.f.includes('u')) { const u = ctx.createRadialGradient(x, y, 0, x, y, r * .3); u.addColorStop(0, mix(sp.cap, '#3a2410', .35)); u.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = u; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
-    if (sp.f && sp.f.includes('w')) {
-      const rr = rng(cur.length * 97 + 3);
-      ctx.fillStyle = cur === 'chloro' ? 'rgba(150,110,70,.55)' : 'rgba(248,244,234,.92)';
-      for (let i = 0; i < 46; i++) { const a = rr() * 6.2832, d = Math.sqrt(rr()) * r * .88, s = r * (.025 + rr() * .045); ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, s, s * (.7 + rr() * .3), rr() * 3, 0, 6.2832); ctx.fill(); }
+  // ---------- 插畫菇與落下的孢子：疊在透視紙面上方，不跟著傾斜 ----------
+  const sheet = $('.sp-sheet'), mushEl = $('#spMush'), fx = $('#spFx'), fc = fx.getContext('2d'), nightEl = $('#spNight');
+  const setState = s => { state = s; root.dataset.sp = s; };
+  function sizeFx() { const n = Math.round(sheet.clientWidth * dpr), m = Math.round(sheet.clientHeight * dpr); if (fx.width !== n || fx.height !== m) { fx.width = n; fx.height = m; } }
+  function spawn(n) {
+    const sr = sheet.getBoundingClientRect(), ir = mushEl.getBoundingClientRect(); if (!ir.width) return;
+    const W = fx.width, H = fx.height, cx0 = (ir.left - sr.left + ir.width / 2) * dpr, top = (ir.top - sr.top + ir.height * .3) * dpr, half = ir.width * .3 * dpr;
+    const rx = W * .27, ry = rx * .62;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.2832, r = Math.sqrt(Math.random());
+      parts.push({ sx: cx0 + (Math.random() * 2 - 1) * half, sy: top + Math.random() * 6 * dpr, tx: W / 2 + Math.cos(a) * r * rx, ty: H * .6 + Math.sin(a) * r * ry, t: 0, d: 1 + Math.random() * 1.1, w: (Math.random() * 2 - 1) * 9 * dpr });
     }
-    if (sp.f && sp.f.includes('p')) { const rr = rng(41); ctx.fillStyle = 'rgba(255,248,200,.35)'; for (let i = 0; i < 600; i++) { const a = rr() * 6.2832, d = Math.sqrt(rr()) * r; ctx.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d, dpr, dpr); } }
-    if (sp.f && sp.f.includes('s')) { ctx.strokeStyle = 'rgba(200,220,255,.28)'; ctx.lineWidth = r * .08; ctx.beginPath(); ctx.arc(x - r * .08, y - r * .08, r * .62, 3.6, 5.2); ctx.stroke(); }
-    ctx.restore();
-    // 傘緣高光
-    ctx.lineWidth = 1.4 * dpr; ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.arc(x, y, r - dpr, 3.5, 5.4); ctx.stroke();
-    ctx.restore();
+  }
+  function drawFx(dt) {
+    fc.clearRect(0, 0, fx.width, fx.height);
+    if (!parts.length || !cur || !SP[cur]) return;
+    const g = G[SP[cur].g], s = 1.9 * dpr, halo = g.dark ? 'rgb(255,248,232)' : 'rgb(30,20,10)';
+    parts = parts.filter(p => (p.t += dt / p.d) < 1);
+    for (const p of parts) {
+      const x = p.sx + (p.tx - p.sx) * p.t + Math.sin(p.t * 7 + p.w) * p.w, y = p.sy + (p.ty - p.sy) * p.t * p.t;
+      const a = p.t < .12 ? p.t / .12 : p.t > .85 ? (1 - p.t) / .15 : 1;
+      fc.globalAlpha = a * .16; fc.fillStyle = halo; fc.beginPath(); fc.arc(x, y, s * .95, 0, 6.2832); fc.fill();
+      fc.globalAlpha = a * .9; fc.fillStyle = g.c; fc.beginPath(); fc.arc(x, y, s * .42, 0, 6.2832); fc.fill();
+    }
+    fc.globalAlpha = 1;
   }
 
-  // ---------- 主繪製 ----------
-  function draw(now) {
+  // ---------- 紙面（孢子印） ----------
+  function draw() {
     if (!S) return;
-    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(paper, 0, 0);
-    const cx = S / 2, cy = S / 2;
-    if (k > 0) { ctx.drawImage(PH, cx - R, cy - R); ctx.drawImage(PM, cx - R, cy - R); }
-    if (!cur) return;
-    if (!CAN(cur)) return;
-    const night = state === 'press' ? Math.min(1, k) : 0;
-    if (state === 'press') { ctx.fillStyle = `rgba(14,10,22,${(Math.sin(Math.PI * Math.min(1, night)) * .32).toFixed(3)})`; ctx.fillRect(0, 0, S, S); }
-    // 飄出傘緣的孢子
-    if (parts.length) {
-      ctx.fillStyle = G[SP[cur].g].c;
-      parts = parts.filter(p => (p.l -= .012) > 0);
-      parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .004 * dpr; ctx.globalAlpha = p.l * .8; ctx.fillRect(p.x, p.y, 1.4 * dpr, 1.4 * dpr); });
-      ctx.globalAlpha = 1;
-    }
-    const t = now / 1000;
-    if (state === 'ready') {
-      const fy = reduce ? 0 : Math.sin(t * 1.6) * 3 * dpr;
-      drawCap(cx, cy - 10 * dpr + fy, R * 1.04, 1, 22 * dpr);
-    } else if (state === 'press') {
-      land = Math.min(1, land + .08);
-      drawCap(cx, cy - 10 * dpr * (1 - ease(land)), R * (1.04 - .04 * ease(land)), 1, (22 - 18 * ease(land)) * dpr);
-      // 進度弧：白紙那半用深色、黑卡那半用淺色
-      const end = -Math.PI / 2 + Math.min(1, k) * 6.2832;
-      [[0, 'rgba(20,19,15,.55)'], [S / 2, 'rgba(244,238,226,.7)']].forEach(([x0, col]) => {
-        ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, S / 2, S); ctx.clip();
-        ctx.strokeStyle = col; ctx.lineWidth = 1.5 * dpr;
-        ctx.beginPath(); ctx.arc(cx, cy, R + 14 * dpr, -Math.PI / 2, end); ctx.stroke(); ctx.restore();
-      });
-    } else if (state === 'lift') {
-      const e = ease(Math.min(1, liftT));
-      drawCap(cx + R * .18 * e, cy - R * .42 * e, R * (1 + .14 * e), 1 - e, (4 + 40 * e) * dpr);
-    }
+    if (k > 0) { const c = S / 2; ctx.drawImage(PH, c - R, c - R); ctx.drawImage(PM, c - R, c - R); }
   }
 
   // ---------- 狀態 ----------
   const clockEl = $('#spClock'), hintEl = $('#spHint'), holdBtn = $('#spHold');
   function clockText(v) { const m = Math.round(22 * 60 + v * 8 * 60) % (24 * 60); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+  let liftTimer = 0;
   function startPress() {
     if (!cur || !CAN(cur) || !gimg || state === 'press') return;
-    state = 'press'; land = 0; holdStart = performance.now(); kStart = k;
+    clearTimeout(liftTimer);
+    setState('press'); holdStart = performance.now() + (reduce ? 0 : 450); kStart = k;
     root.classList.add('pressing'); holdBtn.setAttribute('aria-pressed', 'true');
-    hintEl.textContent = '孢子正一層層落在紙上⋯⋯';
+    hintEl.textContent = '菇放上紙了，孢子正從菌褶間落下⋯⋯';
     go();
   }
   function endPress() {
     if (state !== 'press') return;
-    state = 'lift'; liftT = reduce ? 1 : 0; root.classList.remove('pressing'); holdBtn.setAttribute('aria-pressed', 'false');
+    root.classList.remove('pressing'); holdBtn.setAttribute('aria-pressed', 'false'); nightEl.style.opacity = 0;
+    if (k <= 0) { setState('ready'); hintEl.textContent = '要按住久一點，孢子才會落下來。'; return; }
+    setState('lift');
     const prev = saved[cur] || 0; saved[cur] = Math.max(prev, Math.min(1, k)); save();
     showResult(); thumb(cur); go();
+    liftTimer = setTimeout(() => { if (state === 'lift') setState('done'); }, reduce ? 0 : 1100);
   }
   function step(dt, now) {
-    if (state === 'press') {
-      const prevK = k; k = Math.min(1, kStart + (now - holdStart) / 1000 / FULL);
-      const dk = k - prevK;
-      if (dk > 0) { powder(Math.round(dk * 2.2 * Math.PI * R * R / (dpr * dpr * 1.21)), .55); compose(); }
-      if (!reduce && k < 1 && Math.random() < .9) for (let i = 0; i < 3; i++) { const a = Math.random() * 6.2832, r0 = R * 1.0; parts.push({ x: S / 2 + Math.cos(a) * r0, y: S / 2 + Math.sin(a) * r0, vx: Math.cos(a) * (.15 + Math.random() * .35) * dpr, vy: Math.sin(a) * (.15 + Math.random() * .35) * dpr, l: 1 }); }
-      clockEl.textContent = clockText(k);
-      clockEl.dataset.dawn = k >= 1 ? '1' : '';
-      if (k >= 1) hintEl.textContent = '天亮了。放開，掀起菌傘看看。';
-    } else if (state === 'lift') {
-      liftT += dt / .9; if (liftT >= 1) { state = 'done'; }
-    }
+    if (state !== 'press') return;
+    const prevK = k; k = Math.max(kStart, Math.min(1, kStart + (now - holdStart) / 1000 / FULL));
+    const dk = k - prevK;
+    if (dk > 0) { powder(Math.round(dk * 2.2 * Math.PI * R * R / (dpr * dpr * 1.21)), .55); compose(); draw(); }
+    if (!reduce && now > holdStart && k < 1) spawn(3);
+    nightEl.style.opacity = (Math.sin(Math.PI * k) * .9).toFixed(3);
+    clockEl.textContent = clockText(k);
+    clockEl.dataset.dawn = k >= 1 ? '1' : '';
+    if (k >= 1) hintEl.textContent = '天亮了。放開，把菇拿起來看看。';
   }
   let raf = 0, last = 0, onScreen = false;
   function frame(now) {
     raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-    step(dt, now); draw(now);
-    const live = state === 'press' || state === 'lift' || parts.length || (state === 'ready' && !reduce);
-    if (onScreen && live) raf = requestAnimationFrame(frame);
+    step(dt, now); drawFx(dt);
+    if (onScreen && (state === 'press' || parts.length)) raf = requestAnimationFrame(frame);
   }
   function go() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) { sizeAll(); go(); } }).observe(cv);
-  new ResizeObserver(() => { sizeAll(); draw(performance.now()); }).observe(cv);
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) { sizeAll(); sizeFx(); draw(); go(); } }).observe(sheet);
+  new ResizeObserver(() => { sizeAll(); sizeFx(); draw(); }).observe(cv);
 
-  // 按住：畫布或按鈕（觸控、滑鼠、鍵盤）
+  // 按住：紙面或按鈕（觸控、滑鼠、鍵盤）
   const down = e => { if (e.button > 0) return; e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} startPress(); };
-  [cv, holdBtn].forEach(el => { el.addEventListener('pointerdown', down); el.addEventListener('pointerup', endPress); el.addEventListener('pointercancel', endPress); el.addEventListener('lostpointercapture', endPress); el.addEventListener('contextmenu', e => e.preventDefault()); });
+  [sheet, holdBtn].forEach(el => { el.addEventListener('pointerdown', down); el.addEventListener('pointerup', endPress); el.addEventListener('pointercancel', endPress); el.addEventListener('lostpointercapture', endPress); el.addEventListener('contextmenu', e => e.preventDefault()); });
   holdBtn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); startPress(); } });
   holdBtn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') endPress(); });
 
@@ -265,7 +235,7 @@
       return;
     }
     panel.innerHTML = `<p class="sp-step">已放上：${m.name}</p>
-      <ol class="sp-how"><li><b>按住紙面</b>菌傘蓋到紙上，按住＝放一整夜。</li><li><b>等天亮</b>按得越久，孢子落得越多。</li><li><b>放開</b>掀起菌傘，讀出孢子印的顏色。</li></ol>
+      <ol class="sp-how"><li><b>按住紙面</b>把菇放到紙上，按住＝放一整夜。</li><li><b>看孢子落下</b>按得越久，孢子落得越多、印子越深。</li><li><b>放開</b>拿起菇，紙面攤平，讀出孢子印的顏色。</li></ol>
       <p class="sp-note">左邊白紙看深色孢子，右邊黑卡看淺色孢子。</p>`;
   }
   function showResult() {
@@ -300,17 +270,18 @@
   async function pick(id, quiet) {
     if (!D.byId[id] || (!CAN(id) && !NOPRINT[id])) return;
     if (state === 'press') return;
-    cur = id; state = 'ready'; land = 0; clearPrint();
+    cur = id; clearTimeout(liftTimer); setState(CAN(id) ? 'ready' : 'np'); clearPrint(); nightEl.style.opacity = 0;
+    const mm = D.byId[id]; mushEl.classList.add('swap'); setTimeout(() => { mushEl.src = mm.img; mushEl.alt = mm.name + '（本專題手繪）'; mushEl.classList.remove('swap'); }, reduce ? 0 : 220);
     shelf.querySelectorAll('.sp-pick').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === id));
     root.classList.toggle('noprint', !CAN(id));
-    $('#spNo').innerHTML = CAN(id) ? '' : `<img src="${D.byId[id].img}" alt="${D.byId[id].name}"><span>沒有菌褶，做不出孢子印</span>`;
+    $('#spNo').innerHTML = CAN(id) ? '' : '<span>沒有菌褶，做不出孢子印</span>';
     clockEl.textContent = '22:00'; clockEl.dataset.dawn = '';
-    hintEl.textContent = CAN(id) ? '在紙上按住，放上菌傘。' : '';
+    hintEl.textContent = CAN(id) ? '按住紙面，把菇放到紙上。' : '';
     holdBtn.disabled = !CAN(id);
     intro();
     gimg = CAN(id) ? await loadImg(D.byId[id].gill) : null;
     if (cur !== id) return;
-    sizeAll(); draw(performance.now()); go();
+    sizeAll(); sizeFx(); draw();
     if (!quiet) { const b = shelf.querySelector(`[data-pick="${id}"]`); if (b) shelf.scrollTo({ left: b.offsetLeft - (shelf.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
   }
   root.addEventListener('click', e => {

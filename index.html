@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/motion.css?v=1">
 <link rel="stylesheet" href="css/flipbook.css?v=11">
 <link rel="stylesheet" href="css/water-mask.css?v=2">
-<link rel="stylesheet" href="css/spore.css?v=1">
+<link rel="stylesheet" href="css/spore.css?v=2">
 <link rel="icon" href="dugu-trail/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="dugu-trail/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="dugu-trail/img/favicon-192.png">
@@ -145,8 +145,12 @@
     </div>
     <div class="sp-lab rv">
       <div class="sp-stage">
-        <div class="sp-sheet">
-          <canvas id="spCv" aria-label="孢子印紙面：按住放上菌傘，放開看孢子印"></canvas>
+        <div class="sp-sheet" aria-label="孢子印紙面：按住把菇放到紙上，放開看孢子印">
+          <div class="sp-paper"><canvas id="spCv"></canvas></div>
+          <i class="sp-cs" aria-hidden="true"></i>
+          <div class="sp-m"><img id="spMush" alt="" draggable="false"></div>
+          <canvas class="sp-fx" id="spFx" aria-hidden="true"></canvas>
+          <div class="sp-night" id="spNight" aria-hidden="true"></div>
           <div class="sp-clock" id="spClock" aria-hidden="true">22:00</div>
           <div class="sp-no" id="spNo"></div>
         </div>
@@ -251,6 +255,6 @@
 <script src="js/motion.js?v=1"></script>
 <script src="js/flipbook.js?v=9"></script>
 <script src="js/ambient.js?v=1"></script>
-<script src="js/spore.js?v=1"></script>
+<script src="js/spore.js?v=2"></script>
 </body>
 </html>
