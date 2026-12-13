@@ -60,7 +60,7 @@ window.TRAIL = (function () {
         { e: 'hollow', x: 61, y: 40 },
         { e: 'stones', x: 6, y: 22 }
       ] },
-    { src: 'img/art/art-05.webp', w: 2400, h: 1160, stages: [5], blend: 0.0862,
+    { src: 'img/art/art-05.webp', w: 2400, h: 1160, stages: [5], blend: 0.3405,
       hot: [
         { m: 'phallus', x: 74, y: 62 },
         { m: 'phallus', x: 10, y: 80 },
@@ -70,8 +70,7 @@ window.TRAIL = (function () {
         { e: 'bamboogrove', x: 88, y: 12 },
         { e: 'deadbranch', x: 16, y: 20 }
       ] },
-    { src: 'img/art/art-06.webp', w: 2400, h: 1120, stages: [6], blend: 0.0893,
-      trunkTop: [0.31, 0.71],          // 圖片最上緣的樹幹左右邊界（0–1），完整版示意層的樹幹接得上
+    { src: 'img/art/art-06.webp', w: 2400, h: 1120, stages: [6], blend: 0.3705,
       hot: [
         { m: 'leucocoprinus', x: 9, y: 30 },
         { m: 'leucocoprinus', x: 91, y: 34 },
@@ -79,10 +78,29 @@ window.TRAIL = (function () {
         { m: 'leucocoprinus', x: 16, y: 49, small: 1 },
         { m: 'leucocoprinus', x: 28, y: 35, small: 1 },
         { e: 'brook', x: 20, y: 25 },
-        { e: 'sedge', x: 16, y: 82 }
+        { e: 'sedge', x: 16, y: 60 }
+      ] },
+    { src: 'img/art/art-07.webp', w: 2400, h: 1201, stages: [7], blend: 0.199,
+      trunkTop: [0.355, 0.688],        // 圖片最上緣的樹幹左右邊界（0–1），完整版示意層的樹幹接得上
+      hot: [
+        { m: 'cornu', x: 10, y: 38 },
+        { m: 'cornu', x: 87, y: 38 },
+        { m: 'cornu', x: 25, y: 57 },
+        { m: 'cornu', x: 24, y: 15, small: 1 },
+        { m: 'cornu', x: 93, y: 15, small: 1 },
+        { e: 'gorge', x: 74, y: 45 },
+        { e: 'gorgefern', x: 4, y: 52 }
+      ] },
+    { src: 'img/art/art-13.webp', w: 2400, h: 1008, stages: [13], blend: 0.0992,
+      trunkBottom: [0.2, 0.75],        // 圖片最下緣的樹幹左右邊界
+      hot: [
+        { m: 'phalloides', x: 80, y: 40 },
+        { m: 'phalloides', x: 17, y: 60 },
+        { m: 'phalloides', x: 93, y: 64, small: 1 },
+        { e: 'soilcut', x: 8, y: 44 },
+        { e: 'rootlitter', x: 12, y: 20 }
       ] },
     { src: 'img/art/art-14.webp', w: 2400, h: 984, stages: [14], blend: 0.1016,
-      trunkBottom: [0.22, 0.73],       // 圖片最下緣的樹幹左右邊界
       hot: [
         { m: 'nitidum', x: 6, y: 64 },
         { m: 'nitidum', x: 16, y: 52 },
@@ -103,7 +121,7 @@ window.TRAIL = (function () {
         { m: 'virosa', x: 93, y: 74, small: 1 },
         { m: 'virosa', x: 4, y: 14, small: 1 },
         { e: 'weasel', x: 83, y: 30 },
-        { e: 'whitebloom', x: 20, y: 92 }
+        { e: 'whitebloom', x: 20, y: 84 }
       ] },
     { src: 'img/art/art-16.webp', w: 2400, h: 944, stages: [16], blend: 0.1059,
       hot: [
@@ -190,23 +208,23 @@ window.TRAIL = (function () {
     { n: 7, name: '溪谷霧氣', en: 'Misty Gorge', zone: '楠櫧林帶', humid: 88, rain: 2700, weather: ['mist', 'spores'], veg: 'broad',
       desc: '午後谷風帶起水氣，林間開始出現薄霧。腐朽的樹根旁冒出一簇鮮紅的火焰茸，像小小的火苗——連摸都不行。',
       flora: ['山蘇', '台灣桫欏', '秋海棠'], fauna: ['台灣紫嘯鶇', '山羌', '盤古蟾蜍'], sky: ['#d5e2de', '#97b3a4'] },
-    { n: 8, name: '倒木林床', en: 'Fallen Logs', zone: '楠櫧林帶', humid: 88, rain: 2800, weather: ['fireflies', 'spores'], veg: 'broad',
-      desc: '倒下的樹木正被真菌分解。夜裡，朽木上的月夜茸發出淡綠螢光——美麗，但吃了會劇烈嘔吐。',
-      flora: ['朽木', '冷水麻', '蕨類'], fauna: ['鍬形蟲', '螢火蟲', '馬陸'], sky: ['#2c3b44', '#1c2a2e'], night: true },
+    { n: 8, name: '松櫟混林', en: 'Pine & Oak', zone: '楠櫧林帶', humid: 84, rain: 2800, weather: ['pollen', 'spores'], veg: 'mixed',
+      desc: '松樹與殼斗科混生的林地上，全身裹著鮮黃粉末的黃粉末牛肝菌很醒目，碰傷了還會變藍。',
+      flora: ['台灣二葉松', '青剛櫟', '芒草'], fauna: ['松鼠', '藍腹鷴', '馬陸'], sky: ['#d6e1da', '#98b19d'] },
     { n: 9, name: '林道邊坡', en: 'Forest Road', zone: '楠櫧林帶', humid: 84, rain: 2900, weather: ['pollen', 'mist'], veg: 'mixed',
-      desc: '林道切開山坡，陽光照進林緣。外形普通的粉褶菌常被誤認為食用菇。',
+      desc: '林道切開山坡，留下一截截樹樁。亮橘色的橘黃裸傘一簇簇長在樹樁和倒木上。',
       flora: ['台灣赤楊', '山芙蓉', '五節芒'], fauna: ['五色鳥', '紅嘴黑鵯', '台灣野豬'], sky: ['#d9e4dc', '#9cb39b'] },
     { n: 10, name: '樟櫟林', en: 'Camphor & Oak', zone: '楠櫧林帶', humid: 86, rain: 3000, weather: ['mist', 'spores'], veg: 'broad',
-      desc: '樟樹與殼斗科交錯，橡實落滿地。與樹根共生的鵝膏菌在秋天大量出現。',
+      desc: '樟樹與殼斗科交錯，橡實落滿地。鮮紅的毒紅菇在林下苔蘚與落葉間很顯眼。',
       flora: ['樟樹', '青剛櫟', '狹葉櫟'], fauna: ['黃喉貂', '松鴉', '赤腹鶇'], sky: ['#d3dfd8', '#8ea995'] },
     { n: 11, name: '殘株林隙', en: 'Stump Clearing', zone: '櫟林帶', humid: 87, rain: 3100, weather: ['mist', 'rain'], veg: 'mixed',
-      desc: '颱風吹倒的樹留下殘株與林隙，亮橘色的橘黃裸傘一簇簇長在樹樁上。',
+      desc: '颱風吹倒的樹留下林隙，陽光照進林床。外形普通的毒粉褶菌，最常被誤認為食用菇。',
       flora: ['山枇杷', '台灣杜鵑', '玉山紫金牛'], fauna: ['冠羽畫眉', '條紋松鼠', '白耳畫眉'], sky: ['#cfd9d6', '#8aa196'] },
-    { n: 12, name: '雲霧帶下緣', en: 'Cloud Line', zone: '櫟林帶', humid: 92, rain: 3300, weather: ['rain', 'mist'], veg: 'mixed',
-      desc: '海拔約 1,600 公尺，雲層就在腳邊。濕度常年九成以上，紅菇類在苔蘚地上很顯眼。',
-      flora: ['昆欄樹', '台灣八角', '苔蘚'], fauna: ['台灣山鷓鴣', '黃腹琉璃', '莫氏樹蛙'], sky: ['#c9d3d3', '#8c9c97'] },
+    { n: 12, name: '倒木林床', en: 'Fallen Logs', zone: '櫟林帶', humid: 92, rain: 3300, weather: ['fireflies', 'spores'], veg: 'mixed',
+      desc: '雲層壓在林間，倒下的樹木正被真菌分解。夜裡，朽木上的月夜茸發出淡綠螢光——美麗，但吃了會劇烈嘔吐。',
+      flora: ['朽木', '苔蘚', '蕨類'], fauna: ['鍬形蟲', '螢火蟲', '莫氏樹蛙'], sky: ['#2c3b44', '#1c2a2e'], night: true },
     { n: 13, name: '檜木霧林', en: 'Cypress Cloud Forest', zone: '檜木霧林帶', humid: 95, rain: 3600, weather: ['mist', 'rain'], veg: 'conifer',
-      desc: '霧林帶是台灣最潮濕的森林。松樹與闊葉樹混生的林地上，全身裹著鮮黃粉末的黃粉末牛肝菌，碰傷了還會變藍。',
+      desc: '霧林帶是台灣最潮濕的森林。落葉下的黑土裡長出黃綠色菌傘、帶著菌環和菌托的毒鵝膏——全世界誤食致死最多的毒菇。',
       flora: ['紅檜', '台灣扁柏', '松蘿'], fauna: ['帝雉', '台灣黑熊', '山椒魚'], sky: ['#c3cdcc', '#7f918b'] },
     { n: 14, name: '落葉坡地', en: 'Leaf-litter Slope', zone: '檜木霧林帶', humid: 94, rain: 3600, weather: ['mist', 'leaves'], veg: 'conifer',
       desc: '大樹旁的土坡鋪滿厚厚的落葉。藍灰色、帶著絲質光澤的光澤粉褶菌從葉堆裡探出頭，菌柄透著淡淡的粉紫。',
@@ -305,13 +323,13 @@ window.TRAIL = (function () {
       symptom: '可食用的野菇，但大型白色傘菇也可能是綠褶菇，須由專家確認。',
       like: ['chloro', 'macro'] },
     pingu: { name: '平菇', brief: '灰白扇形菌蓋一片片疊生在枯木上，菌柄短而偏生。', sci: 'Pleurotus ostreatus', fam: '側耳科', tox: 0, type: '可食・對照', ref: true,
-      stage: 8, season: '秋–春', color: '#b8afa2', img: 'img/mush/pingu.webp', verified: true,
+      stage: 12, season: '秋–春', color: '#b8afa2', img: 'img/mush/pingu.webp', verified: true,
       look: '扇形至貝殼形的灰白菌蓋，菌柄短而偏生，常一片片疊生在枯木上。',
       habitat: '闊葉樹的枯木與倒木。',
       symptom: '可食用；月夜茸也長在枯木上、外形相近，但月夜茸切開菌柄有黑斑、夜晚菌褶會發光。',
       like: ['omphalotus', 'xianggu'] },
     xianggu: { name: '香菇', brief: '褐色圓形菌蓋帶白色鱗片或龜裂紋，菌柄居中。', sci: 'Lentinula edodes', fam: '類臍菇科', tox: 0, type: '可食・對照', ref: true,
-      stage: 8, season: '春、秋', color: '#8b5b3d', img: 'img/mush/xianggu.webp', verified: true,
+      stage: 12, season: '春、秋', color: '#8b5b3d', img: 'img/mush/xianggu.webp', verified: true,
       look: '褐色圓形菌蓋，表面常有白色鱗片或龜裂花紋，菌柄居中、質地韌。',
       habitat: '殼斗科等闊葉樹的倒木；台灣常見的多是段木或太空包栽培。',
       symptom: '可食用；野外與月夜茸外形相近，月夜茸菌柄偏生、菌褶延生且夜晚發光。',
@@ -329,7 +347,7 @@ window.TRAIL = (function () {
       symptom: '可食用，但野外採集仍須由專家確認；乾燥的鹿花菌外形容易與木耳混淆。',
       like: ['gyromitra', 'helu'] },
     entoloma: { name: '毒粉褶菌', sci: 'Entoloma sinuatum', fam: '粉褶菌科', tox: 3, type: '胃腸型',
-      stage: 9, season: '秋', color: '#b7aa98',
+      stage: 11, season: '秋', color: '#b7aa98',
       look: '菌傘灰白至淡黃褐色、邊緣波浪狀，菌褶由淡黃轉為粉紅色，外形普通、容易誤認。',
       habitat: '闊葉林林緣與林道邊坡地面。',
       symptom: '食後 30 分鐘至 2 小時劇烈嘔吐與腹瀉，嚴重時脫水；常被誤認為可食的口蘑或雞油菌。',
@@ -347,7 +365,7 @@ window.TRAIL = (function () {
       symptom: '嘔吐、腹瀉，嚴重時可能影響肝臟。',
       like: ['muer'], svg: { kind: 'cluster', cap: '#dcb53c', stem: '#efd987' } },
     russula: { name: '毒紅菇', sci: 'Russula emetica', fam: '紅菇科', tox: 2, type: '胃腸型',
-      stage: 12, season: '夏–秋', color: '#d73a3a', img: 'img/mush/russula.webp',
+      stage: 10, season: '夏–秋', color: '#d73a3a', img: 'img/mush/russula.webp',
       look: '鮮紅色光滑菌傘，菌褶與菌柄純白，質地脆、容易折斷。',
       habitat: '潮濕的苔蘚地與針闊葉混合林。',
       symptom: '味道辛辣，食後噁心、嘔吐、腹瀉。',
@@ -359,7 +377,7 @@ window.TRAIL = (function () {
       symptom: '含鵝膏毒肽，毒性與致命鵝膏相同；常被誤認為可食的金針菇類。',
       like: ['hypholoma'], svg: { kind: 'cluster', cap: '#b46f30', stem: '#d9b48a' } },
     omphalotus: { name: '月夜菌', alias: '月夜茸', sci: 'Omphalotus japonicus', fam: '類臍菇科', tox: 3, type: '胃腸型',
-      stage: 8, season: '秋', color: '#9fe8a8', img: 'img/mush/omphalotus.webp', glow: '#8dffb0',
+      stage: 12, season: '秋', color: '#9fe8a8', img: 'img/mush/omphalotus.webp', glow: '#8dffb0',
       look: '褐紫色扁平菌傘，菌褶在黑暗中發出淡綠色螢光。',
       habitat: '山毛櫸、楓類等闊葉樹的枯木上，潮濕的霧林夜晚最容易看見光。',
       symptom: '食後 30 分鐘至 1 小時劇烈嘔吐、腹痛，常被誤認為香菇或平菇。',
@@ -443,13 +461,13 @@ window.TRAIL = (function () {
         like: [['鱗柄白鵝膏', '菌蓋純白，菌柄具纖維狀鱗片。'], ['白環蘑', '菌蓋白色且表面光滑，菌柄具有菌環。']] },
       like: ['virosa', 'exitialis', 'phalloides'] },
     phalloides: { name: '毒鵝膏', sci: 'Amanita phalloides', fam: '鵝膏菌科', tox: 5, type: '肝毒型',
-      stage: 10, season: '夏–秋', color: '#b6b97a',
+      stage: 13, season: '夏–秋', color: '#b6b97a',
       look: '菌傘黃綠至橄欖色，表面光滑有放射狀纖維紋，菌褶白色，有菌環與袋狀菌托。',
       habitat: '闊葉林地面，與櫟樹等殼斗科植物共生。',
       symptom: '俗稱「死帽菌」，全球蘑菇中毒死亡的主要原因；半朵就可能致命，造成急性肝衰竭。',
       like: ['fuliginea', 'verna'], svg: { kind: 'amanita', cap: '#a9ae6c', stem: '#f1efe4', volva: 1 } },
     gymnopilus: { name: '橘黃裸傘', sci: 'Gymnopilus junonius', fam: '層腹菌科', tox: 3, type: '神經型',
-      stage: 11, season: '夏–秋', color: '#e8902a',
+      stage: 9, season: '夏–秋', color: '#e8902a',
       look: '橘黃色大型菇，成叢長在木頭上，菌褶鐵鏽色，菌柄有菌環，味道很苦。',
       habitat: '枯死的樹樁、倒木與樹根基部。',
       symptom: '部分地區的族群含神經毒素，誤食可能出現頭暈、幻覺或腸胃不適。',
@@ -477,7 +495,7 @@ window.TRAIL = (function () {
       symptom: '劇毒，連觸摸都可能造成皮膚發炎；誤食會造成肝腎衰竭、神經損傷，甚至死亡。若有誤食，請立即就醫。',
       like: ['muscaria'] },
     pulvero: { name: '黃粉末牛肝菌', sci: 'Pulveroboletus ravenelii', fam: '牛肝菌科', tox: 2, type: '胃腸型',
-      stage: 13, season: '夏–秋', color: '#e8c52a',
+      stage: 8, season: '夏–秋', color: '#e8c52a',
       look: '整朵覆蓋鮮黃色粉末，菌傘下方是黃色「菌孔」而不是菌褶，切開或碰傷會變藍。',
       habitat: '松林與針闊葉混合林地面，與松樹共生。',
       symptom: '不建議食用，可能引起腸胃不適。',
@@ -501,8 +519,8 @@ window.TRAIL = (function () {
   MUSH.pulvero.gillKind = '菌孔'; MUSH.phallus.gillKind = '菌裙';
   // 《毒菇山行》共 21 頁、19 種毒菇（第 1–19 頁各一種，20–21 頁為雪霧冷杉林與山頂）＝19 張壓克力小卡。
   // 其餘舊示意菇種（含豹斑鵝膏、乳白錐蓋傘）不在書裡 → 移除，並清掉其他菇卡／場景裡指向它們的連結
-  const BOOK19 = ['mutinus', 'chloro', 'panaeolus', 'psilocybe', 'phallus', 'leucocoprinus', 'cornu', 'omphalotus', 'entoloma', 'phalloides',
-    'gymnopilus', 'russula', 'pulvero', 'nitidum', 'virosa', 'verna', 'inocybe', 'gyromitra', 'muscaria'];
+  const BOOK19 = ['mutinus', 'chloro', 'panaeolus', 'psilocybe', 'phallus', 'leucocoprinus', 'cornu', 'pulvero', 'gymnopilus', 'russula',
+    'entoloma', 'omphalotus', 'phalloides', 'nitidum', 'virosa', 'verna', 'inocybe', 'gyromitra', 'muscaria'];
   Object.keys(MUSH).forEach(k => { if (!MUSH[k].ref && !BOOK19.includes(k)) delete MUSH[k]; });
   Object.values(MUSH).forEach(m => { if (m.like) m.like = m.like.filter(k => MUSH[k]); });
 
@@ -534,6 +552,10 @@ window.TRAIL = (function () {
     brook: { name: '繞樹溪流', tag: '地景', rel: ['leucocoprinus'], text: '溪水繞過大樹根部，岸邊的土壤總是濕的。純黃白鬼傘喜歡這種溫暖潮濕、腐植質多的地方。' },
     sedge: { name: '白花草叢', tag: '植物', rel: ['leucocoprinus'], text: '細長的草葉間開滿白色小花，替地面遮陽保濕，小型菇類常躲在草叢裡。' },
     // 第 14 張：落葉坡地
+    gorge: { name: '溪谷流水', tag: '地景', rel: ['cornu'], text: '溪谷裡水氣終年不散，倒木和樹根長時間保持潮濕，腐朽的木頭就是火焰茸生長的地方。' },
+    gorgefern: { name: '溪畔蕨叢', tag: '植物', rel: ['cornu'], text: '蕨類和草叢沿著溪岸生長，鮮紅的火焰茸混在綠色草叢裡格外顯眼——毒性強到連用手摸都可能受傷。' },
+    soilcut: { name: '林下土層', tag: '地景', rel: ['phalloides'], text: '剖開地面，落葉下是富含腐植質的黑土。毒鵝膏的菌絲在土裡和樹根相連，地面上只看得到長出來的菇。' },
+    rootlitter: { name: '落葉草坡', tag: '植物', rel: ['phalloides'], text: '樹下的落葉與草叢替地面保濕。毒鵝膏長大後菌傘張開，基部還留著像杯子一樣的菌托。' },
     leafbed: { name: '厚落葉層', tag: '植物', rel: ['nitidum'], text: '一層層落葉被真菌慢慢分解。光澤粉褶菌就從葉堆裡冒出，藍灰色的菌傘在落葉間特別顯眼。' },
     slope: { name: '大樹土坡', tag: '地景', rel: ['nitidum'], text: '大樹根部隆起的土坡排水好又保濕，是許多菇類與樹根交換養分的地方。' },
     // 第 15 張：岩坡草甸
