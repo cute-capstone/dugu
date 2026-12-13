@@ -81,6 +81,7 @@
   const PR = document.createElement('canvas'), pr = PR.getContext('2d');   // 粉末（未遮罩）
   const PH = document.createElement('canvas'), ph = PH.getContext('2d');   // 菌褶之間的薄霧
   const PM = document.createElement('canvas'), pm = PM.getContext('2d');   // 遮罩後的孢子印
+  const PG = document.createElement('canvas'), pg = PG.getContext('2d');   // 另一半紙上的淡淡印痕（白孢子在白紙、深孢子在黑卡上幾乎看不見）
   let S = 0, dpr = 1, R = 0;
   let cur = null, gimg = null, k = 0, state = 'ready', holdStart = 0, kStart = 0, parts = [];
 
@@ -135,6 +136,10 @@
     pm.globalCompositeOperation = 'source-over'; pm.drawImage(PR, 0, 0);
     pm.globalCompositeOperation = 'destination-in'; fitDraw(pm, gimg, R * 2);
     pm.globalCompositeOperation = 'source-over';
+    if (PG.width !== PM.width) { PG.width = PM.width; PG.height = PM.height; }
+    pg.globalCompositeOperation = 'source-over'; pg.clearRect(0, 0, PG.width, PG.height); pg.drawImage(PM, 0, 0);
+    pg.globalCompositeOperation = 'source-in'; pg.fillStyle = G[SP[cur].g].dark ? '#f6f0e4' : '#5a4630'; pg.fillRect(0, 0, PG.width, PG.height);
+    pg.globalCompositeOperation = 'source-over';
   }
   function clearPrint() { pr.clearRect(0, 0, PR.width, PR.height); ph.clearRect(0, 0, PH.width, PH.height); pm.clearRect(0, 0, PM.width, PM.height); k = 0; parts = []; }
 
@@ -171,7 +176,12 @@
   function draw() {
     if (!S) return;
     ctx.drawImage(paper, 0, 0);
-    if (k > 0) { const c = S / 2; ctx.drawImage(PH, c - R, c - R); ctx.drawImage(PM, c - R, c - R); }
+    if (k > 0) {
+      const c = S / 2; ctx.drawImage(PH, c - R, c - R); ctx.drawImage(PM, c - R, c - R);
+      // 看不清楚的那一半：只留淡淡的印痕
+      const dark = G[SP[cur].g].dark;
+      ctx.save(); ctx.beginPath(); ctx.rect(dark ? c : 0, 0, c, S); ctx.clip(); ctx.globalAlpha = .13; ctx.drawImage(PG, c - R, c - R); ctx.restore();
+    }
   }
 
   // ---------- 狀態 ----------
@@ -237,6 +247,8 @@
   }
   function showResult() {
     const m = D.byId[cur], g = G[SP[cur].g], kk = Math.min(1, k);
+    const call = $('#spCall'); call.dataset.side = g.dark ? 'l' : 'r';
+    call.textContent = g.dark ? `${g.name}孢子，在白紙上最清楚` : `${g.name}孢子，要落在黑卡上才看得見`;
     const same = LIST.filter(x => SP[x.id] && SP[x.id].g === SP[cur].g && x.id !== cur);
     const faint = kk < .3;
     hintEl.textContent = faint ? '時間太短，印子很淡。實際要放 6 到 12 小時。' : '這就是' + m.name + '的孢子印。';
@@ -268,7 +280,7 @@
     if (!D.byId[id] || (!CAN(id) && !NOPRINT[id])) return;
     if (state === 'press') return;
     cur = id; setState(CAN(id) ? 'ready' : 'np'); clearPrint(); nightEl.style.opacity = 0;
-    const mm = D.byId[id]; mushEl.classList.add('swap'); setTimeout(() => { mushEl.src = mm.img; mushEl.alt = mm.name + '（本專題手繪）'; mushEl.classList.remove('swap'); $('#spTagName').textContent = mm.name; $('#spTagSci').textContent = mm.sci; }, reduce ? 0 : 220);
+    const mm = D.byId[id]; mushEl.classList.add('swap'); setTimeout(() => { mushEl.src = mm.img; mushEl.alt = mm.name + '（本專題手繪）'; mushEl.classList.remove('swap'); $('#spTagName').textContent = mm.name; $('#spTagSci').textContent = mm.sci; $('#spNo2').textContent = 'No. ' + String(LIST.indexOf(mm) + 1).padStart(2, '0') + ' / ' + String(LIST.length).padStart(2, '0'); }, reduce ? 0 : 220);
     shelf.querySelectorAll('.sp-pick').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === id));
     root.classList.toggle('noprint', !CAN(id));
     $('#spNo').innerHTML = CAN(id) ? '' : '<span>沒有菌褶，做不出孢子印</span>';
@@ -294,22 +306,35 @@
   async function saveCard() {
     const m = D.byId[cur], g = G[SP[cur].g];
     const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-    x.fillStyle = '#efe6d6'; x.fillRect(0, 0, W, H);
-    const P = 860, ox = W - 80 - P, oy = 80;
-    x.save(); x.shadowColor = 'rgba(42,33,25,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 18; x.fillStyle = '#000'; x.fillRect(ox, oy, P, P); x.restore();
-    x.drawImage(paper, ox, oy, P, P);
-    const pr2 = P * R / S;
-    x.drawImage(PH, ox + P / 2 - pr2, oy + P / 2 - pr2, pr2 * 2, pr2 * 2);
-    x.drawImage(PM, ox + P / 2 - pr2, oy + P / 2 - pr2, pr2 * 2, pr2 * 2);
+    const ink = '#1b1712', soft = 'rgba(27,23,18,.55)', M = 96;
+    x.fillStyle = '#f1e9da'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(27,23,18,.2)'; x.lineWidth = 2; x.strokeRect(36, 36, W - 72, H - 72);
+    // 表頭
+    x.fillStyle = ink; x.font = '700 26px "Noto Serif TC", serif'; x.textBaseline = 'alphabetic'; x.fillText('讀菇　孢子印圖版', M, 112);
+    x.font = '500 22px "IBM Plex Mono", monospace'; x.fillStyle = soft; x.textAlign = 'right';
+    x.fillText('No. ' + String(LIST.indexOf(m) + 1).padStart(2, '0') + ' / ' + String(LIST.length).padStart(2, '0'), W - M, 112); x.textAlign = 'left';
+    x.fillStyle = 'rgba(27,23,18,.25)'; x.fillRect(M, 136, W - M * 2, 1.5);
+    // 孢子印紙
+    const P = 800, py = 172, PX = (W - P) / 2;
+    x.save(); x.shadowColor = 'rgba(42,33,25,.28)'; x.shadowBlur = 30; x.shadowOffsetY = 12; x.fillStyle = '#000'; x.fillRect(PX, py, P, P); x.restore();
+    x.drawImage(paper, PX, py, P, P);
+    const pr2 = P * R / S, pcx = PX + P / 2, pcy = py + P / 2;
+    x.drawImage(PH, pcx - pr2, pcy - pr2, pr2 * 2, pr2 * 2); x.drawImage(PM, pcx - pr2, pcy - pr2, pr2 * 2, pr2 * 2);
+    x.save(); x.beginPath(); x.rect(g.dark ? pcx : PX, py, P / 2, P); x.clip(); x.globalAlpha = .13; x.drawImage(PG, pcx - pr2, pcy - pr2, pr2 * 2, pr2 * 2); x.restore();
+    x.font = '500 19px "Noto Sans TC", sans-serif'; x.fillStyle = 'rgba(90,70,48,.75)'; x.fillText('白紙', PX + 22, py + 40);
+    x.fillStyle = 'rgba(244,238,226,.6)'; x.textAlign = 'right'; x.fillText('黑卡', PX + P - 22, py + 40); x.textAlign = 'left';
+    // 下方：標本＋說明
+    const by = py + P + 40, bh = H - 60 - by;
     const mi = await loadImg(m.img);
-    if (mi) { const h = 400, w = mi.width * h / mi.height; x.save(); x.shadowColor = 'rgba(30,18,8,.3)'; x.shadowBlur = 24; x.shadowOffsetY = 12; x.drawImage(mi, 70, oy + P + 300 - h - 40, w, h); x.restore(); }
-    const tx = 70 + 300;
-    x.fillStyle = '#14130f'; x.font = '900 66px "Noto Serif TC", serif'; x.fillText(m.name, tx, oy + P + 110);
-    x.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif'; x.fillStyle = '#5a4c3c'; x.fillText(m.sci, tx, oy + P + 160);
-    x.beginPath(); x.arc(tx + 20, oy + P + 228, 20, 0, 6.2832); x.fillStyle = g.c; x.fill(); x.strokeStyle = 'rgba(20,19,15,.35)'; x.lineWidth = 2; x.stroke();
-    x.font = '700 30px "Noto Sans TC", sans-serif'; x.fillStyle = '#14130f'; x.fillText('孢子印・' + g.name, tx + 56, oy + P + 239);
-    x.font = '400 21px "Noto Sans TC", sans-serif'; x.fillStyle = 'rgba(20,19,15,.62)';
-    x.fillText('讀菇 ・ 孢子印只能縮小範圍，不能判斷能不能吃。', tx, H - 50);
+    if (mi) { const h = Math.min(bh - 10, 230), w = Math.min(mi.width * h / mi.height, 230), hh = w * mi.height / mi.width; x.save(); x.shadowColor = 'rgba(30,18,8,.22)'; x.shadowBlur = 16; x.shadowOffsetY = 8; x.drawImage(mi, PX + (230 - w) / 2, by + (bh - hh) / 2 - 6, w, hh); x.restore(); }
+    x.fillStyle = 'rgba(27,23,18,.2)'; x.fillRect(PX + 262, by + 8, 1.5, bh - 26);
+    const tx = PX + 298;
+    x.fillStyle = ink; x.font = '900 58px "Noto Serif TC", serif'; x.fillText(m.name, tx, by + 64);
+    x.font = 'italic 600 30px "Cormorant Garamond", Georgia, serif'; x.fillStyle = '#6b5a45'; x.fillText(m.sci, tx, by + 106);
+    x.beginPath(); x.arc(tx + 16, by + 156, 16, 0, 6.2832); x.fillStyle = g.c; x.fill(); x.strokeStyle = 'rgba(27,23,18,.4)'; x.lineWidth = 1.5; x.stroke();
+    x.font = '700 26px "Noto Sans TC", sans-serif'; x.fillStyle = ink; x.fillText('孢子印　' + g.name, tx + 46, by + 165);
+    x.font = '400 19px "Noto Sans TC", sans-serif'; x.fillStyle = soft;
+    x.fillText('孢子印只能縮小範圍，不能判斷能不能吃。', tx, by + bh - 18);
     cardName = `讀菇-孢子印-${m.name}.png`;
     const box = document.getElementById('spCardImg'), msg = document.getElementById('spCardMsg'), dl = document.getElementById('spCardDl');
     if (cardBlobUrl) { URL.revokeObjectURL(cardBlobUrl); cardBlobUrl = ''; }

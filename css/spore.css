@@ -7,10 +7,21 @@
 .sp-lab { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .sp-stage { position: relative; }
 /* 標本圖版：左＝手繪菇（圖鑑標本）、右＝攤平的孢子印紙 */
-.sp-sheet { position: relative; display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); align-items: center; gap: 4%; padding: 7% 6% 10%; border-radius: 4px; overflow: hidden; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+.sp-sheet { position: relative; display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); align-items: center; gap: 4%; padding: 64px 6% 10%; border-radius: 4px; overflow: hidden; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   background: radial-gradient(120% 90% at 30% 20%, #f6efe2, #ebe0cc 70%, #e2d5bd);
   box-shadow: 0 0 0 1px rgba(42, 33, 25, .12), 0 30px 60px -30px rgba(42, 33, 25, .45); }
 .sp-sheet::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(42, 33, 25, .16); pointer-events: none; }
+.sp-head { position: absolute; z-index: 4; top: 26px; left: 34px; right: 34px; margin: 0; display: flex; justify-content: space-between; align-items: baseline; pointer-events: none; transition: color .5s; }
+.sp-head b { font-family: var(--serif); font-size: 14px; letter-spacing: .2em; color: #3f3329; }
+.sp-head span { font: 500 12px/1 var(--mono); letter-spacing: .14em; color: rgba(63, 51, 41, .6); }
+.spore.pressing .sp-head b, .spore.pressing .sp-head span { color: rgba(244, 238, 226, .7); }
+/* 放開後的說明線：指出看得見的那一半 */
+.sp-call { position: absolute; z-index: 2; margin: 0; bottom: 9%; max-width: 40%; font-size: 12.5px; line-height: 1.5; letter-spacing: .04em; opacity: 0; transform: translateY(6px); transition: opacity .6s .5s, transform .6s .5s; pointer-events: none; }
+.sp-call[data-side="r"] { left: 7%; color: #5a4630; }
+.sp-call[data-side="r"]::after { content: '  →'; }
+.sp-call[data-side="l"] { right: 7%; color: rgba(244, 238, 226, .82); text-align: right; }
+.sp-call[data-side="l"]::before { content: '←  '; }
+.spore[data-sp="done"] .sp-call { opacity: 1; transform: none; }
 .spore.pressing .sp-sheet { cursor: grabbing; }
 .sp-spec { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
 .sp-m { position: relative; width: 100%; height: 78%; display: flex; align-items: flex-end; justify-content: center; }
@@ -19,13 +30,14 @@
 .sp-m img.swap { opacity: 0; transform: translateY(8px) scale(.97); }
 .spore[data-sp="ready"] .sp-m img { animation: spSway 5s ease-in-out infinite; }
 @keyframes spSway { 50% { transform: rotate(-1.6deg); } }
-.sp-tag { margin: 8% 0 0; text-align: center; line-height: 1.3; }
+.sp-tag { margin: 8% 0 0; text-align: center; line-height: 1.3; padding: 8px 16px 9px; border-top: 1px solid rgba(42, 33, 25, .3); border-bottom: 1px solid rgba(42, 33, 25, .3); }
 .sp-tag b { display: block; font-family: var(--serif); font-weight: 900; font-size: clamp(15px, 1.5vw, 19px); letter-spacing: .08em; }
 .sp-tag i { font-family: var(--latin); font-size: clamp(13px, 1.2vw, 15px); color: #6b5a45; }
-.sp-paper { position: relative; z-index: 1; aspect-ratio: 1; box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 22px 34px -18px rgba(42, 33, 25, .55), 0 4px 10px -4px rgba(42, 33, 25, .3); transform: rotate(-1.2deg); }
+.sp-paper { position: relative; z-index: 1; aspect-ratio: 1; box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 22px 34px -18px rgba(42, 33, 25, .55), 0 4px 10px -4px rgba(42, 33, 25, .3); }
 .sp-paper canvas { display: block; width: 100%; height: 100%; }
-.sp-pl { position: absolute; top: -24px; font-size: 12.5px; letter-spacing: .12em; color: #7a6650; }
-.sp-pl.l { left: 2px; } .sp-pl.r { right: 2px; }
+.sp-pl { position: absolute; top: 10px; font-size: 12px; letter-spacing: .14em; color: rgba(90, 70, 48, .7); pointer-events: none; }
+.sp-pl.r { color: rgba(244, 238, 226, .55); }
+.sp-pl.l { left: 12px; } .sp-pl.r { right: 12px; }
 .sp-night { position: absolute; inset: 0; z-index: 2; background: radial-gradient(90% 80% at 50% 40%, rgba(24, 22, 52, .42), rgba(8, 8, 22, .78)); opacity: 0; pointer-events: none; transition: opacity .5s; }
 .sp-fx { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 .sp-clock { position: absolute; z-index: 4; right: 22px; bottom: 20px; font: 500 13px/1 var(--mono); letter-spacing: .12em; color: #6b5a45; padding: 7px 11px; border: 1px solid rgba(42, 33, 25, .22); border-radius: 99px; transition: color .4s, border-color .4s, opacity .4s; pointer-events: none; }
@@ -44,7 +56,7 @@
 .noprint .sp-paper { opacity: .45; }
 .sp-no span { font-size: 14px; letter-spacing: .1em; color: #f4eee2; background: rgba(20, 15, 10, .78); padding: 9px 14px; border-radius: 99px; }
 @media (max-width: 560px) {
-  .sp-sheet { grid-template-columns: 1fr; padding: 10% 8% 16%; gap: 8%; }
+  .sp-sheet { grid-template-columns: 1fr; padding: 60px 8% 16%; gap: 8%; }
   .sp-spec { flex-direction: row; justify-content: center; gap: 12px; height: auto; }
   .sp-m { width: 34%; height: 150px; }
   .sp-tag { margin: 0; text-align: left; }
@@ -54,8 +66,8 @@
 
 /* 孢子印卡預覽 */
 .sp-card { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(20, 15, 10, .72); }
-.sp-card[hidden] { display: none; }
-.sp-card-box { background: var(--paper); border-radius: 14px; padding: 18px; width: min(440px, 100%); max-height: calc(100vh - 40px); overflow: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, .4); }
+.sp-card[hidden], .sp-card [hidden] { display: none !important; }
+.sp-card-box { background: var(--paper); border-radius: 14px; padding: 18px; width: min(460px, 100%); max-height: calc(100vh - 40px); overflow: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, .4); }
 .sp-card-img img, .sp-card-img canvas { display: block; width: 100%; height: auto; border-radius: 6px; }
 .sp-card-msg { font-size: 14px; color: #5b4a39; margin: 12px 2px; }
 .sp-card-acts { display: flex; gap: 10px; flex-wrap: wrap; }
