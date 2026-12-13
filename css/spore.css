@@ -1,7 +1,12 @@
 /* 讀菇 孢子印辨識台（js/spore.js）：紙張＋實驗桌，咖啡色系延續首頁 v3 */
 .spore { position: relative; background: linear-gradient(180deg, #efe6d6 0, #f1e9da 45%, #eadfcb 100%); isolation: isolate; --eh: 80px; }
 .spore > .wrap { position: relative; z-index: 1; }
-.spore .sec-head { margin-bottom: clamp(28px, 4vw, 52px); }
+.spore.sec { padding-top: clamp(70px, 8vw, 110px); }
+.spore .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
+@media (min-width: 900px) {
+  .spore .sec-head { grid-template-columns: auto minmax(0, 27em); justify-content: start; gap: clamp(36px, 5vw, 72px); align-items: end; }
+  .spore .sec-head .lead { font-size: 14.5px; line-height: 1.9; padding-left: clamp(20px, 2vw, 28px); border-left: 1px solid rgba(42, 33, 25, .22); }
+}
 
 /* 實驗桌：左紙面、右判讀 */
 .sp-lab { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
@@ -82,32 +87,31 @@
 .sp-hint { margin: 0; font-size: 15px; color: #5b4a39; min-height: 1.6em; flex: 1 1 14em; }
 
 /* 判讀面板 */
-.sp-panel { padding-top: 6px; }
-.sp-step { font: 500 11.5px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
-.sp-step::before { content: ''; width: 26px; height: 1px; background: currentColor; }
-.sp-name { font-family: var(--serif); font-weight: 900; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: .04em; margin: 0 0 4px; }
-.sp-panel .sci { font-size: 20px; color: #6b5a45; margin-bottom: 18px; }
-.sp-read { font-size: 16px; line-height: 1.95; color: #3f3329; margin: 0 0 18px; max-width: 30em; }
-.sp-panel .sci { margin-bottom: 22px; }
-/* 色票：像印刷色票一樣，色塊＋名稱 */
-.sp-chip { display: flex; align-items: stretch; gap: 0; margin: 0 0 22px; max-width: 360px; background: #fbf7ef; border: 1px solid rgba(42, 33, 25, .14); border-radius: 4px; box-shadow: 0 10px 24px -16px rgba(42, 33, 25, .5); overflow: hidden; }
-.sp-chip i { flex: none; width: 104px; background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .22), transparent 55%), var(--c); position: relative; }
-.sp-chip i::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(0, 0, 0, .14) .6px, transparent .8px); background-size: 4px 4px; mix-blend-mode: multiply; opacity: .5; }
-.sp-chip i[data-dark="0"] { box-shadow: inset 0 0 0 10px #1b1713; }
-.sp-chip div { padding: 14px 18px 15px; display: grid; gap: 2px; }
-.sp-chip small { font-size: 12.5px; letter-spacing: .14em; color: #7a6650; }
-.sp-chip b { font-family: var(--serif); font-weight: 900; font-size: 30px; line-height: 1.2; letter-spacing: .08em; }
-.sp-chip span { justify-self: start; margin-top: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--tc); border: 1px solid var(--tc); border-radius: 99px; padding: 2px 10px; }
-.sp-key { font-family: var(--serif); font-weight: 600; font-size: 18.5px; line-height: 1.8; color: var(--ink); margin: 0 0 14px; padding-left: 16px; border-left: 3px solid #a8301c; max-width: 28em; }
-.sp-same { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; }
-.sp-same span { font-size: 13.5px; color: var(--mute); margin-right: 4px; }
-.sp-same button { border: 1px solid rgba(20, 19, 15, .25); background: transparent; border-radius: 99px; padding: 7px 13px; font-size: 14px; min-height: 36px; }
+.sp-panel { padding-top: 2px; max-width: 30em; }
+.sp-step { font: 500 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+.sp-step::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+.sp-name { font-family: var(--serif); font-weight: 900; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.2; letter-spacing: .05em; margin: 0 0 2px; }
+.sp-panel .sci { font-size: 16px; color: #6b5a45; margin-bottom: 16px; }
+.sp-read { font-size: 14px; line-height: 1.9; color: #4a3d31; margin: 0 0 16px; }
+/* 色票：一行細線表格 */
+.sp-chip { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 10px 0; border-top: 1px solid rgba(42, 33, 25, .2); border-bottom: 1px solid rgba(42, 33, 25, .2); }
+.sp-chip i { flex: none; width: 30px; height: 30px; border-radius: 2px; background: var(--c); box-shadow: 0 0 0 1px rgba(42, 33, 25, .28), 0 3px 8px -3px rgba(42, 33, 25, .4); }
+.sp-chip i[data-dark="0"] { box-shadow: 0 0 0 1px rgba(42, 33, 25, .28), inset 0 0 0 1px rgba(42, 33, 25, .08), 0 3px 8px -3px rgba(42, 33, 25, .4); }
+.sp-chip div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; flex: 1; }
+.sp-chip small { font-size: 12px; letter-spacing: .12em; color: #7a6650; }
+.sp-chip b { font-family: var(--serif); font-weight: 900; font-size: 19px; letter-spacing: .08em; }
+.sp-chip span { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--tc); }
+.sp-chip span::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
+.sp-key { font-family: var(--serif); font-weight: 600; font-size: 16px; line-height: 1.85; color: var(--ink); margin: 0 0 12px; padding-left: 14px; border-left: 2px solid #a8301c; }
+.sp-same { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 16px; }
+.sp-same span { font-size: 12.5px; color: var(--mute); margin-right: 4px; }
+.sp-same button { border: 1px solid rgba(20, 19, 15, .25); background: transparent; border-radius: 99px; padding: 5px 11px; font-size: 13px; min-height: 32px; }
 .sp-same button.got { background: rgba(20, 19, 15, .08); }
 .sp-same button:hover { border-color: var(--ink); }
-.sp-warn { font-size: 14.5px; line-height: 1.85; color: #4a3a2c; background: rgba(168, 48, 28, .06); border-radius: 6px; padding: 14px 16px; margin: 0 0 24px; max-width: 32em; }
-.sp-warn b { display: block; color: #8a2a18; margin-bottom: 4px; font-size: 15px; }
+.sp-warn { font-size: 13px; line-height: 1.85; color: #5a4838; background: rgba(168, 48, 28, .05); border-radius: 4px; padding: 11px 14px; margin: 0 0 20px; }
+.sp-warn b { display: block; color: #8a2a18; margin-bottom: 2px; font-size: 13.5px; }
 .sp-acts { display: flex; flex-wrap: wrap; gap: 10px; }
-.sp-acts .btn { padding: 12px 20px; font-size: 14.5px; }
+.sp-acts .btn { padding: 10px 18px; font-size: 13.5px; }
 .sp-how { list-style: none; counter-reset: h; margin: 0 0 20px; padding: 0; display: grid; gap: 0; }
 .sp-how li { counter-increment: h; display: grid; grid-template-columns: 44px 1fr; column-gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); color: #3f3329; font-size: 15.5px; }
 .sp-how li:last-child { border-bottom: 1px solid var(--line); }

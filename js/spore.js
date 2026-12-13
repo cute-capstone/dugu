@@ -267,7 +267,7 @@
     const ty = D.TYPES[m.type];
     panel.innerHTML = `<p class="sp-step">${faint ? '印子還很淡' : '孢子印結果'}</p>
       <h3 class="sp-name">${m.name}</h3><div class="sci">${m.sci}</div>
-      <div class="sp-chip"><i style="--c:${g.c}" data-dark="${g.dark ? 1 : 0}"></i><div><small>孢子印的顏色</small><b>${g.name}</b><span style="--tc:${ty.color}">${ty.name}毒菇</span></div></div>
+      <div class="sp-chip"><i style="--c:${g.c}" data-dark="${g.dark ? 1 : 0}"></i><div><small>孢子印</small><b>${g.name}</b><span style="--tc:${ty.color}">${ty.name}毒菇</span></div></div>
       <p class="sp-key">${POINT[SP[cur].g]}</p>
       <p class="sp-read">${g.read}</p>
       ${same.length ? `<p class="sp-same"><span>同樣印出${g.name}</span>${same.map(x => `<button type="button" data-pick="${x.id}" class="${saved[x.id] ? 'got' : ''}">${x.name}</button>`).join('')}</p>` : ''}
@@ -344,33 +344,40 @@
     // 右欄：手繪菇＋色票
     const rx = px + P + 40, rw = W - M - rx;
     const mi = await loadImg(m.img);
-    if (mi) { const bh = 330, sc = Math.min(rw / mi.width, bh / mi.height), w = mi.width * sc, h = mi.height * sc; x.save(); x.shadowColor = 'rgba(30,18,8,.25)'; x.shadowBlur = 18; x.shadowOffsetY = 10; x.drawImage(mi, rx + (rw - w) / 2, py + bh - h, w, h); x.restore();
-      x.fillStyle = 'rgba(42,28,14,.16)'; x.beginPath(); x.ellipse(rx + rw / 2, py + bh + 6, rw * .32, 9, 0, 0, 6.2832); x.fill(); }
-    const cy0 = py + 384, ch = P - 384;
-    x.save(); x.shadowColor = 'rgba(42,33,25,.22)'; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = '#fbf7ef'; x.fillRect(rx, cy0, rw, ch); x.restore();
-    const sw = ch - 92;
-    if (!g.dark) { x.fillStyle = '#1b1713'; x.fillRect(rx, cy0, rw, sw); x.fillStyle = g.c; x.fillRect(rx + 14, cy0 + 14, rw - 28, sw - 28); } else { x.fillStyle = g.c; x.fillRect(rx, cy0, rw, sw); }
-    x.fillStyle = soft; x.font = '500 15px "Noto Sans TC", sans-serif'; x.fillText('孢子印的顏色', rx + 16, cy0 + sw + 32);
-    x.fillStyle = ink; x.font = '900 34px "Noto Serif TC", serif'; x.fillText(g.name, rx + 16, cy0 + sw + 74);
+    const bh = P - 120;
+    if (mi) { const sc = Math.min(rw / mi.width, (bh - 30) / mi.height), w = mi.width * sc, h = mi.height * sc; x.fillStyle = 'rgba(42,28,14,.14)'; x.beginPath(); x.ellipse(rx + rw / 2, py + bh - 4, rw * .34, 8, 0, 0, 6.2832); x.fill();
+      x.save(); x.shadowColor = 'rgba(30,18,8,.22)'; x.shadowBlur = 16; x.shadowOffsetY = 8; x.drawImage(mi, rx + (rw - w) / 2, py + bh - 10 - h, w, h); x.restore(); }
+    // 色票：細框小方塊
+    const sy = py + P - 64, sq = 64;
+    x.fillStyle = line; x.fillRect(rx, sy - 24, rw, 1);
+    x.save(); x.shadowColor = 'rgba(42,33,25,.25)'; x.shadowBlur = 8; x.shadowOffsetY = 3; x.fillStyle = g.c; x.fillRect(rx, sy, sq, sq); x.restore();
+    x.strokeStyle = 'rgba(27,23,18,.35)'; x.lineWidth = 1.2; x.strokeRect(rx + .5, sy + .5, sq - 1, sq - 1);
+    x.fillStyle = soft; x.font = '500 16px "Noto Sans TC", sans-serif'; x.fillText('孢子印', rx + sq + 20, sy + 22);
+    x.fillStyle = ink; x.font = '900 32px "Noto Serif TC", serif'; x.fillText(g.name, rx + sq + 20, sy + 60);
     // 名稱
     const ny = py + P + 92;
-    x.fillStyle = ink; x.font = '900 68px "Noto Serif TC", serif'; x.fillText(m.name, M, ny);
+    x.fillStyle = ink; x.font = '900 60px "Noto Serif TC", serif'; x.fillText(m.name, M, ny);
     const nw = x.measureText(m.name).width;
-    x.font = 'italic 600 32px "Cormorant Garamond", Georgia, serif'; x.fillStyle = '#6b5a45'; x.fillText(m.sci, M + nw + 24, ny - 4);
+    x.font = 'italic 600 29px "Cormorant Garamond", Georgia, serif'; x.fillStyle = '#6b5a45'; x.fillText(m.sci, M + nw + 22, ny - 4);
     // 標本籤表格
     const rows = [['毒性', ty.name], ['生長', (UI().BAND || {})[m.band] || ''], ['放置', Math.floor(Math.min(1, k) * 8) + ' 小時 ' + Math.round((Math.min(1, k) * 8 % 1) * 60) + ' 分']];
-    let ry = ny + 34; x.fillStyle = ink; x.fillRect(M, ry, W - M * 2, 1.5);
+    let ry = ny + 32; x.fillStyle = ink; x.fillRect(M, ry, W - M * 2, 1.2);
     const colW = (W - M * 2) / 3;
-    rows.forEach(([kk, v], i) => { const cx0 = M + i * colW; if (i) { x.fillStyle = line; x.fillRect(cx0, ry + 14, 1, 56); }
-      x.font = '500 15px "Noto Sans TC", sans-serif'; x.fillStyle = soft; x.fillText(kk, cx0 + (i ? 20 : 0), ry + 36);
-      x.font = '700 23px "Noto Sans TC", sans-serif'; x.fillStyle = i === 0 ? ty.color : ink; x.fillText(v, cx0 + (i ? 20 : 0), ry + 70); });
-    ry += 90; x.fillStyle = line; x.fillRect(M, ry, W - M * 2, 1);
+    rows.forEach(([kk, v], i) => { const cx0 = M + i * colW; if (i) { x.fillStyle = line; x.fillRect(cx0, ry + 16, 1, 50); }
+      x.font = '500 14px "Noto Sans TC", sans-serif'; x.fillStyle = soft; x.fillText(kk, cx0 + (i ? 20 : 0), ry + 36);
+      x.font = '700 21px "Noto Sans TC", sans-serif'; x.fillStyle = i === 0 ? ty.color : ink; x.fillText(v, cx0 + (i ? 20 : 0), ry + 70); });
+    ry += 86; x.fillStyle = line; x.fillRect(M, ry, W - M * 2, 1);
     // 重點一句
-    x.fillStyle = '#a8301c'; x.fillRect(M, ry + 30, 4, 74);
-    x.fillStyle = ink; x.font = '600 25px "Noto Serif TC", serif'; wrap(POINT[SP[cur].g], M + 24, ry + 56, W - M * 2 - 24, 40, 2);
+    x.fillStyle = '#a8301c'; x.fillRect(M, ry + 30, 2.5, 70);
+    x.fillStyle = ink; x.font = '600 23px "Noto Serif TC", serif'; wrap(POINT[SP[cur].g], M + 22, ry + 54, W - M * 2 - 22, 38, 2);
+    // 提醒
+    const wy = H - 190;
+    x.fillStyle = 'rgba(168,48,28,.06)'; x.fillRect(M, wy, W - M * 2, 92);
+    x.fillStyle = '#8a2a18'; x.font = '700 17px "Noto Sans TC", sans-serif'; x.fillText('為什麼不能靠孢子印判斷能不能吃？', M + 20, wy + 34);
+    x.fillStyle = '#5a4838'; x.font = '400 16px "Noto Sans TC", sans-serif'; wrap('同一種顏色裡，有能吃的，也有劇毒的。不論印出什麼顏色，野外的菇都不要採來吃。', M + 20, wy + 66, W - M * 2 - 40, 26, 1);
     // 頁尾
-    x.font = '400 16px "Noto Sans TC", sans-serif'; x.fillStyle = soft;
-    x.fillText('顏色只是辨識的線索，不是能不能吃的答案。野外的菇，都不要採來吃。', M, H - 66);
+    x.font = '400 15px "Noto Sans TC", sans-serif'; x.fillStyle = soft;
+    x.fillText('讀菇｜台灣毒蘑菇教育應用設計', M, H - 66);
     x.textAlign = 'right'; x.font = '500 15px "IBM Plex Mono", monospace'; x.fillText('READ THE MUSHROOMS', W - M, H - 66); x.textAlign = 'left';
     cardName = `讀菇-孢子印-${m.name}.png`;
     const box = document.getElementById('spCardImg'), msg = document.getElementById('spCardMsg'), dl = document.getElementById('spCardDl');
