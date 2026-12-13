@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/motion.css?v=1">
 <link rel="stylesheet" href="css/flipbook.css?v=11">
 <link rel="stylesheet" href="css/water-mask.css?v=2">
-<link rel="stylesheet" href="css/spore.css?v=2">
+<link rel="stylesheet" href="css/spore.css?v=3">
 <link rel="icon" href="dugu-trail/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="dugu-trail/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="dugu-trail/img/favicon-192.png">
@@ -145,14 +145,17 @@
     </div>
     <div class="sp-lab rv">
       <div class="sp-stage">
-        <div class="sp-sheet" aria-label="孢子印紙面：按住把菇放到紙上，放開看孢子印">
-          <div class="sp-paper"><canvas id="spCv"></canvas></div>
-          <i class="sp-cs" aria-hidden="true"></i>
-          <div class="sp-m"><img id="spMush" alt="" draggable="false"></div>
-          <canvas class="sp-fx" id="spFx" aria-hidden="true"></canvas>
+        <div class="sp-sheet" aria-label="孢子印圖版：按住畫面讓菇放一夜，放開看孢子印">
+          <div class="sp-spec">
+            <div class="sp-m"><img id="spMush" alt="" draggable="false"></div>
+            <p class="sp-tag"><b id="spTagName"></b><i id="spTagSci"></i></p>
+          </div>
+          <div class="sp-paper"><canvas id="spCv"></canvas><span class="sp-pl l">白紙</span><span class="sp-pl r">黑卡</span></div>
           <div class="sp-night" id="spNight" aria-hidden="true"></div>
+          <canvas class="sp-fx" id="spFx" aria-hidden="true"></canvas>
           <div class="sp-clock" id="spClock" aria-hidden="true">22:00</div>
           <div class="sp-no" id="spNo"></div>
+          <div class="sp-cue" id="spCue" aria-hidden="true"><i></i>按住畫面，放一夜</div>
         </div>
         <div class="sp-bar">
           <button class="sp-hold" id="spHold" type="button" aria-pressed="false"><i aria-hidden="true"></i>按住放一夜</button>
@@ -246,6 +249,7 @@
 </footer>
 
 <div class="modal" id="modal" hidden><div class="md-box" role="dialog" aria-modal="true" aria-labelledby="mdName"><button class="md-x" data-close aria-label="關閉">×</button><div class="md-art" id="mdArt"></div><div class="md-txt" id="mdTxt"></div></div></div>
+<div class="sp-card" id="spCard" hidden><div class="sp-card-box" role="dialog" aria-modal="true" aria-label="孢子印卡"><div class="sp-card-img" id="spCardImg"></div><p class="sp-card-msg" id="spCardMsg"></p><div class="sp-card-acts"><button class="btn btn-ink" type="button" id="spCardDl">下載圖片 <span class="arr">↓</span></button><button class="btn btn-line" type="button" data-spclose>關閉</button></div></div></div>
 <div class="lb" id="lb" hidden><figure style="margin:0"><img alt=""><p></p></figure></div>
 
 <script src="dugu-trail/js/data.js?v=14"></script>
@@ -255,6 +259,6 @@
 <script src="js/motion.js?v=1"></script>
 <script src="js/flipbook.js?v=9"></script>
 <script src="js/ambient.js?v=1"></script>
-<script src="js/spore.js?v=2"></script>
+<script src="js/spore.js?v=3"></script>
 </body>
 </html>

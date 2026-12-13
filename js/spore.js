@@ -105,10 +105,6 @@
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.22)');
     pc.fillStyle = g; pc.fillRect(h - 10 * dpr, 0, 12 * dpr, S);
     pc.fillStyle = 'rgba(255,255,255,.08)'; pc.fillRect(h, 0, 1 * dpr, S);
-    // 鉛筆標註
-    pc.font = `500 ${11 * dpr}px "IBM Plex Mono", monospace`;
-    pc.fillStyle = 'rgba(60,48,36,.55)'; pc.fillText('WHITE SHEET', 14 * dpr, 22 * dpr);
-    pc.fillStyle = 'rgba(244,238,226,.45)'; pc.fillText('BLACK CARD', h + 14 * dpr, 22 * dpr);
   }
   function sizeAll() {
     const w = cv.clientWidth; if (!w) return;
@@ -142,29 +138,31 @@
   }
   function clearPrint() { pr.clearRect(0, 0, PR.width, PR.height); ph.clearRect(0, 0, PH.width, PH.height); pm.clearRect(0, 0, PM.width, PM.height); k = 0; parts = []; }
 
-  // ---------- 插畫菇與落下的孢子：疊在透視紙面上方，不跟著傾斜 ----------
-  const sheet = $('.sp-sheet'), mushEl = $('#spMush'), fx = $('#spFx'), fc = fx.getContext('2d'), nightEl = $('#spNight');
+  // ---------- 標本圖版：左＝手繪菇、右＝孢子印紙；孢子從菌傘飄成一道流，落到紙上 ----------
+  const sheet = $('.sp-sheet'), mushEl = $('#spMush'), fx = $('#spFx'), fc = fx.getContext('2d'), nightEl = $('#spNight'), paperBox = $('.sp-paper');
   const setState = s => { state = s; root.dataset.sp = s; };
   function sizeFx() { const n = Math.round(sheet.clientWidth * dpr), m = Math.round(sheet.clientHeight * dpr); if (fx.width !== n || fx.height !== m) { fx.width = n; fx.height = m; } }
   function spawn(n) {
-    const sr = sheet.getBoundingClientRect(), ir = mushEl.getBoundingClientRect(); if (!ir.width) return;
-    const W = fx.width, H = fx.height, cx0 = (ir.left - sr.left + ir.width / 2) * dpr, top = (ir.top - sr.top + ir.height * .3) * dpr, half = ir.width * .3 * dpr;
-    const rx = W * .27, ry = rx * .62;
+    const sr = sheet.getBoundingClientRect(), ir = mushEl.getBoundingClientRect(), pr0 = paperBox.getBoundingClientRect(); if (!ir.width || !pr0.width) return;
+    const ix = (ir.left - sr.left) * dpr, iy = (ir.top - sr.top) * dpr, iw = ir.width * dpr, ih = ir.height * dpr;
+    const pcx = (pr0.left - sr.left + pr0.width / 2) * dpr, pcy = (pr0.top - sr.top + pr0.height / 2) * dpr, pr = pr0.width * (R / S) * .95 * dpr;
     for (let i = 0; i < n; i++) {
-      const a = Math.random() * 6.2832, r = Math.sqrt(Math.random());
-      parts.push({ sx: cx0 + (Math.random() * 2 - 1) * half, sy: top + Math.random() * 6 * dpr, tx: W / 2 + Math.cos(a) * r * rx, ty: H * .6 + Math.sin(a) * r * ry, t: 0, d: 1 + Math.random() * 1.1, w: (Math.random() * 2 - 1) * 9 * dpr });
+      const a = Math.random() * 6.2832, r = Math.sqrt(Math.random()) * pr;
+      const sx = ix + iw * (.2 + Math.random() * .6), sy = iy + ih * (.1 + Math.random() * .22), tx = pcx + Math.cos(a) * r, ty = pcy + Math.sin(a) * r;
+      parts.push({ sx, sy, tx, ty, mx: (sx + tx) / 2 + (Math.random() - .5) * 40 * dpr, my: Math.min(sy, ty) - (30 + Math.random() * 60) * dpr, t: 0, d: 1.6 + Math.random() * 1.2, z: .6 + Math.random() * .8 });
     }
   }
   function drawFx(dt) {
     fc.clearRect(0, 0, fx.width, fx.height);
     if (!parts.length || !cur || !SP[cur]) return;
-    const g = G[SP[cur].g], s = 1.9 * dpr, halo = g.dark ? 'rgb(255,248,232)' : 'rgb(30,20,10)';
+    const g = G[SP[cur].g];
     parts = parts.filter(p => (p.t += dt / p.d) < 1);
     for (const p of parts) {
-      const x = p.sx + (p.tx - p.sx) * p.t + Math.sin(p.t * 7 + p.w) * p.w, y = p.sy + (p.ty - p.sy) * p.t * p.t;
-      const a = p.t < .12 ? p.t / .12 : p.t > .85 ? (1 - p.t) / .15 : 1;
-      fc.globalAlpha = a * .16; fc.fillStyle = halo; fc.beginPath(); fc.arc(x, y, s * .95, 0, 6.2832); fc.fill();
-      fc.globalAlpha = a * .9; fc.fillStyle = g.c; fc.beginPath(); fc.arc(x, y, s * .42, 0, 6.2832); fc.fill();
+      const t = p.t, u = 1 - t, e = t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      const x = u * u * p.sx + 2 * u * e * p.mx + e * e * p.tx, y = u * u * p.sy + 2 * u * e * p.my + e * e * p.ty;
+      const a = t < .15 ? t / .15 : t > .8 ? (1 - t) / .2 : 1, s = p.z * 1.2 * dpr;
+      fc.globalAlpha = a * .18; fc.fillStyle = '#fff6e0'; fc.beginPath(); fc.arc(x, y, s * 1.8, 0, 6.2832); fc.fill();
+      fc.globalAlpha = a; fc.fillStyle = g.c; fc.beginPath(); fc.arc(x, y, s * .6, 0, 6.2832); fc.fill();
     }
     fc.globalAlpha = 1;
   }
@@ -179,34 +177,33 @@
   // ---------- 狀態 ----------
   const clockEl = $('#spClock'), hintEl = $('#spHint'), holdBtn = $('#spHold');
   function clockText(v) { const m = Math.round(22 * 60 + v * 8 * 60) % (24 * 60); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
-  let liftTimer = 0;
+  const cueEl = $('#spCue');
   function startPress() {
     if (!cur || !CAN(cur) || !gimg || state === 'press') return;
-    clearTimeout(liftTimer);
-    setState('press'); holdStart = performance.now() + (reduce ? 0 : 450); kStart = k;
+    if (state === 'done' && k >= 1) { clearPrint(); }
+    setState('press'); holdStart = performance.now() + (reduce ? 0 : 350); kStart = k;
     root.classList.add('pressing'); holdBtn.setAttribute('aria-pressed', 'true');
-    hintEl.textContent = '菇放上紙了，孢子正從菌褶間落下⋯⋯';
+    hintEl.textContent = '入夜了。孢子從菌褶間飄落，一點一點印在紙上⋯⋯';
     go();
   }
   function endPress() {
     if (state !== 'press') return;
     root.classList.remove('pressing'); holdBtn.setAttribute('aria-pressed', 'false'); nightEl.style.opacity = 0;
     if (k <= 0) { setState('ready'); hintEl.textContent = '要按住久一點，孢子才會落下來。'; return; }
-    setState('lift');
+    setState('done');
     const prev = saved[cur] || 0; saved[cur] = Math.max(prev, Math.min(1, k)); save();
     showResult(); thumb(cur); go();
-    liftTimer = setTimeout(() => { if (state === 'lift') setState('done'); }, reduce ? 0 : 1100);
   }
   function step(dt, now) {
     if (state !== 'press') return;
     const prevK = k; k = Math.max(kStart, Math.min(1, kStart + (now - holdStart) / 1000 / FULL));
     const dk = k - prevK;
     if (dk > 0) { powder(Math.round(dk * 2.2 * Math.PI * R * R / (dpr * dpr * 1.21)), .55); compose(); draw(); }
-    if (!reduce && now > holdStart && k < 1) spawn(3);
-    nightEl.style.opacity = (Math.sin(Math.PI * k) * .9).toFixed(3);
+    if (!reduce && now > holdStart && k < 1) spawn(2);
+    nightEl.style.opacity = (Math.sin(Math.PI * Math.min(1, k * .98)) * .95 + (k >= 1 ? 0 : 0)).toFixed(3);
     clockEl.textContent = clockText(k);
     clockEl.dataset.dawn = k >= 1 ? '1' : '';
-    if (k >= 1) hintEl.textContent = '天亮了。放開，把菇拿起來看看。';
+    if (k >= 1) hintEl.textContent = '天亮了。放開，看看留下什麼顏色。';
   }
   let raf = 0, last = 0, onScreen = false;
   function frame(now) {
@@ -235,8 +232,8 @@
       return;
     }
     panel.innerHTML = `<p class="sp-step">已放上：${m.name}</p>
-      <ol class="sp-how"><li><b>按住紙面</b>把菇放到紙上，按住＝放一整夜。</li><li><b>看孢子落下</b>按得越久，孢子落得越多、印子越深。</li><li><b>放開</b>拿起菇，紙面攤平，讀出孢子印的顏色。</li></ol>
-      <p class="sp-note">左邊白紙看深色孢子，右邊黑卡看淺色孢子。</p>`;
+      <ol class="sp-how"><li><b>按住畫面＝放一整夜</b>天色變暗，孢子從菌傘下飄落到紙上。</li><li><b>按得越久，印子越清楚</b>撐到天亮，菌褶的紋路就完整印出來。</li><li><b>放開，讀顏色</b>孢子是什麼顏色，是辨識的第一條線索。</li></ol>
+      <p class="sp-note">實際做法：切下菌傘，菌褶朝下蓋在半白半黑的紙上，放 6 到 12 小時。淺色孢子看黑卡，深色孢子看白紙。</p>`;
   }
   function showResult() {
     const m = D.byId[cur], g = G[SP[cur].g], kk = Math.min(1, k);
@@ -270,13 +267,13 @@
   async function pick(id, quiet) {
     if (!D.byId[id] || (!CAN(id) && !NOPRINT[id])) return;
     if (state === 'press') return;
-    cur = id; clearTimeout(liftTimer); setState(CAN(id) ? 'ready' : 'np'); clearPrint(); nightEl.style.opacity = 0;
-    const mm = D.byId[id]; mushEl.classList.add('swap'); setTimeout(() => { mushEl.src = mm.img; mushEl.alt = mm.name + '（本專題手繪）'; mushEl.classList.remove('swap'); }, reduce ? 0 : 220);
+    cur = id; setState(CAN(id) ? 'ready' : 'np'); clearPrint(); nightEl.style.opacity = 0;
+    const mm = D.byId[id]; mushEl.classList.add('swap'); setTimeout(() => { mushEl.src = mm.img; mushEl.alt = mm.name + '（本專題手繪）'; mushEl.classList.remove('swap'); $('#spTagName').textContent = mm.name; $('#spTagSci').textContent = mm.sci; }, reduce ? 0 : 220);
     shelf.querySelectorAll('.sp-pick').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === id));
     root.classList.toggle('noprint', !CAN(id));
     $('#spNo').innerHTML = CAN(id) ? '' : '<span>沒有菌褶，做不出孢子印</span>';
     clockEl.textContent = '22:00'; clockEl.dataset.dawn = '';
-    hintEl.textContent = CAN(id) ? '按住紙面，把菇放到紙上。' : '';
+    hintEl.textContent = CAN(id) ? '按住畫面，讓牠放一整夜。' : '';
     holdBtn.disabled = !CAN(id);
     intro();
     gimg = CAN(id) ? await loadImg(D.byId[id].gill) : null;
@@ -292,29 +289,50 @@
   $('#spNext').addEventListener('click', () => shelf.scrollBy({ left: shelf.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }));
 
   // ---------- 孢子印卡（1080×1350 PNG） ----------
+  const cardEl = $('#spCard') || document.getElementById('spCard');
+  let cardBlobUrl = '', cardName = '';
   async function saveCard() {
     const m = D.byId[cur], g = G[SP[cur].g];
     const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-    x.fillStyle = '#f4eee2'; x.fillRect(0, 0, W, H);
-    const P = 920, ox = 80, oy = 80;
+    x.fillStyle = '#efe6d6'; x.fillRect(0, 0, W, H);
+    const P = 860, ox = W - 80 - P, oy = 80;
+    x.save(); x.shadowColor = 'rgba(42,33,25,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 18; x.fillStyle = '#000'; x.fillRect(ox, oy, P, P); x.restore();
     x.drawImage(paper, ox, oy, P, P);
     const pr2 = P * R / S;
     x.drawImage(PH, ox + P / 2 - pr2, oy + P / 2 - pr2, pr2 * 2, pr2 * 2);
     x.drawImage(PM, ox + P / 2 - pr2, oy + P / 2 - pr2, pr2 * 2, pr2 * 2);
-    x.strokeStyle = 'rgba(20,19,15,.18)'; x.lineWidth = 2; x.strokeRect(ox, oy, P, P);
-    x.fillStyle = '#14130f'; x.font = '900 64px "Noto Serif TC", serif'; x.fillText(m.name, ox, oy + P + 92);
-    x.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif'; x.fillStyle = '#5a4c3c'; x.fillText(m.sci, ox, oy + P + 140);
-    x.font = '700 30px "Noto Sans TC", sans-serif'; const lab = '孢子印・' + g.name, tw = x.measureText(lab).width;
-    x.beginPath(); x.arc(W - ox - tw - 40, oy + P + 73, 22, 0, 6.2832); x.fillStyle = g.c; x.fill(); x.strokeStyle = 'rgba(20,19,15,.35)'; x.lineWidth = 2; x.stroke();
-    x.fillStyle = '#14130f'; x.textAlign = 'right'; x.fillText(lab, W - ox, oy + P + 84);
-    x.font = '500 20px "IBM Plex Mono", monospace'; x.fillStyle = 'rgba(20,19,15,.55)'; x.fillText('讀菇 READ THE MUSHROOMS', W - ox, oy + P + 140);
-    x.textAlign = 'left'; x.font = '400 22px "Noto Sans TC", sans-serif'; x.fillStyle = 'rgba(20,19,15,.6)';
-    x.fillText('孢子印只能縮小範圍，不能判斷能不能吃。看到野生菇，不要採來吃。', ox, H - 44);
-    const name = `讀菇-孢子印-${m.name}.png`;
+    const mi = await loadImg(m.img);
+    if (mi) { const h = 400, w = mi.width * h / mi.height; x.save(); x.shadowColor = 'rgba(30,18,8,.3)'; x.shadowBlur = 24; x.shadowOffsetY = 12; x.drawImage(mi, 70, oy + P + 300 - h - 40, w, h); x.restore(); }
+    const tx = 70 + 300;
+    x.fillStyle = '#14130f'; x.font = '900 66px "Noto Serif TC", serif'; x.fillText(m.name, tx, oy + P + 110);
+    x.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif'; x.fillStyle = '#5a4c3c'; x.fillText(m.sci, tx, oy + P + 160);
+    x.beginPath(); x.arc(tx + 20, oy + P + 228, 20, 0, 6.2832); x.fillStyle = g.c; x.fill(); x.strokeStyle = 'rgba(20,19,15,.35)'; x.lineWidth = 2; x.stroke();
+    x.font = '700 30px "Noto Sans TC", sans-serif'; x.fillStyle = '#14130f'; x.fillText('孢子印・' + g.name, tx + 56, oy + P + 239);
+    x.font = '400 21px "Noto Sans TC", sans-serif'; x.fillStyle = 'rgba(20,19,15,.62)';
+    x.fillText('讀菇 ・ 孢子印只能縮小範圍，不能判斷能不能吃。', tx, H - 50);
+    cardName = `讀菇-孢子印-${m.name}.png`;
+    const box = document.getElementById('spCardImg'), msg = document.getElementById('spCardMsg'), dl = document.getElementById('spCardDl');
+    if (cardBlobUrl) { URL.revokeObjectURL(cardBlobUrl); cardBlobUrl = ''; }
+    box.innerHTML = ''; msg.textContent = '';
+    let ok = true;
     try {
-      c.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }, 'image/png');
-    } catch (e) { hintEl.textContent = '這個瀏覽器無法存圖，請改用截圖。'; }
+      const blob = await new Promise((res, rej) => { try { c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png'); } catch (e) { rej(e); } });
+      cardBlobUrl = URL.createObjectURL(blob);
+      const im = new Image(); im.src = cardBlobUrl; im.alt = m.name + ' 孢子印卡'; box.appendChild(im);
+      msg.textContent = '手機可以長按圖片存到相簿。';
+    } catch (e) {
+      ok = false; c.style.width = '100%'; box.appendChild(c);
+      msg.textContent = '直接開本機檔案時，瀏覽器不允許存圖；網站上線後就能下載。現在可以先截圖。';
+    }
+    dl.hidden = !ok;
+    document.getElementById('spCard').hidden = false;
   }
+  document.getElementById('spCardDl').addEventListener('click', () => {
+    if (!cardBlobUrl) return;
+    const a = document.createElement('a'); a.href = cardBlobUrl; a.download = cardName; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
+  });
+  document.getElementById('spCard').addEventListener('click', e => { if (e.target.id === 'spCard' || e.target.closest('[data-spclose]')) document.getElementById('spCard').hidden = true; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('spCard').hidden = true; });
 
   // ---------- 外部入口：#spore=菇id、菇卡「做孢子印」 ----------
   function fromHash() {
