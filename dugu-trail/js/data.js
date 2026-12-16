@@ -80,7 +80,7 @@ window.TRAIL = (function () {
         { e: 'brook', x: 20, y: 25 },
         { e: 'sedge', x: 16, y: 60 }
       ] },
-    { src: 'img/art/art-07.webp', w: 2400, h: 1201, stages: [7], blend: 0.199,
+    { src: 'img/art/art-07.webp', w: 2400, h: 1201, stages: [7], blend: 0.3597,
       trunkTop: [0.355, 0.688],        // 圖片最上緣的樹幹左右邊界（0–1），完整版示意層的樹幹接得上
       hot: [
         { m: 'cornu', x: 10, y: 38 },
@@ -90,6 +90,26 @@ window.TRAIL = (function () {
         { m: 'cornu', x: 93, y: 15, small: 1 },
         { e: 'gorge', x: 74, y: 45 },
         { e: 'gorgefern', x: 4, y: 52 }
+      ] },
+    { src: 'img/art/art-08.webp', w: 2400, h: 1120, stages: [8], blend: 0.3607,
+      hot: [
+        { m: 'pulvero', x: 26, y: 27 },
+        { m: 'pulvero', x: 78, y: 36 },
+        { m: 'pulvero', x: 6, y: 38, small: 1 },
+        { m: 'pulvero', x: 95, y: 20, small: 1 },
+        { e: 'pinebank', x: 80, y: 9 },
+        { e: 'oakshrub', x: 12, y: 55 }
+      ] },
+    { src: 'img/art/art-09.webp', w: 2400, h: 1120, stages: [9], blend: 0.3,
+      trunkTop: [0.377, 0.672],        // 圖片最上緣的樹幹左右邊界（完整版示意層 10–12 接得上）
+      hot: [
+        { m: 'gymnopilus', x: 12, y: 23 },
+        { m: 'gymnopilus', x: 89, y: 41 },
+        { m: 'gymnopilus', x: 93, y: 15 },
+        { m: 'gymnopilus', x: 15, y: 50, small: 1 },
+        { m: 'gymnopilus', x: 33, y: 14, small: 1 },
+        { e: 'roadcut', x: 5, y: 16 },
+        { e: 'roadshrub', x: 73, y: 22 }
       ] },
     { src: 'img/art/art-13.webp', w: 2400, h: 1008, stages: [13], blend: 0.0992,
       trunkBottom: [0.2, 0.75],        // 圖片最下緣的樹幹左右邊界
@@ -212,7 +232,7 @@ window.TRAIL = (function () {
       desc: '松樹與殼斗科混生的林地上，全身裹著鮮黃粉末的黃粉末牛肝菌很醒目，碰傷了還會變藍。',
       flora: ['台灣二葉松', '青剛櫟', '芒草'], fauna: ['松鼠', '藍腹鷴', '馬陸'], sky: ['#d6e1da', '#98b19d'] },
     { n: 9, name: '林道邊坡', en: 'Forest Road', zone: '楠櫧林帶', humid: 84, rain: 2900, weather: ['pollen', 'mist'], veg: 'mixed',
-      desc: '林道切開山坡，留下一截截樹樁。亮橘色的橘黃裸傘一簇簇長在樹樁和倒木上。',
+      desc: '林道切開山坡，邊坡上灌叢茂密，土裡埋著腐朽的樹根。亮橘色的橘黃裸傘從邊坡一簇簇冒出，菌柄還有一圈膜質菌環。',
       flora: ['台灣赤楊', '山芙蓉', '五節芒'], fauna: ['五色鳥', '紅嘴黑鵯', '台灣野豬'], sky: ['#d9e4dc', '#9cb39b'] },
     { n: 10, name: '樟櫟林', en: 'Camphor & Oak', zone: '楠櫧林帶', humid: 86, rain: 3000, weather: ['mist', 'spores'], veg: 'broad',
       desc: '樟樹與殼斗科交錯，橡實落滿地。鮮紅的毒紅菇在林下苔蘚與落葉間很顯眼。',
@@ -551,9 +571,16 @@ window.TRAIL = (function () {
     // 第 6 張：溪畔草叢
     brook: { name: '繞樹溪流', tag: '地景', rel: ['leucocoprinus'], text: '溪水繞過大樹根部，岸邊的土壤總是濕的。純黃白鬼傘喜歡這種溫暖潮濕、腐植質多的地方。' },
     sedge: { name: '白花草叢', tag: '植物', rel: ['leucocoprinus'], text: '細長的草葉間開滿白色小花，替地面遮陽保濕，小型菇類常躲在草叢裡。' },
-    // 第 14 張：落葉坡地
+    // 第 7 張：溪谷
     gorge: { name: '溪谷流水', tag: '地景', rel: ['cornu'], text: '溪谷裡水氣終年不散，倒木和樹根長時間保持潮濕，腐朽的木頭就是火焰茸生長的地方。' },
     gorgefern: { name: '溪畔蕨叢', tag: '植物', rel: ['cornu'], text: '蕨類和草叢沿著溪岸生長，鮮紅的火焰茸混在綠色草叢裡格外顯眼——毒性強到連用手摸都可能受傷。' },
+    // 第 8 張：松櫟混林
+    pinebank: { name: '松櫟林土坡', tag: '地景', rel: ['pulvero'], text: '松樹與殼斗科的樹根在土坡裡交錯。黃粉末牛肝菌和這些樹形成菌根共生，常沿著林下土坡冒出鮮黃色的菇。' },
+    oakshrub: { name: '松櫟林灌叢', tag: '植物', rel: ['pulvero'], text: '低矮灌叢在松櫟林下長成一片，替土壤遮陽保濕。菌傘上的黃色粉末一碰就沾手，碰傷處還會慢慢變藍。' },
+    // 第 9 張：林道邊坡
+    roadcut: { name: '林道邊坡', tag: '地景', rel: ['gymnopilus'], text: '開路切出的邊坡露出一層層土壤，埋在土裡的樹根與木頭慢慢腐朽，正是橘黃裸傘分解木材、長出菇來的地方。' },
+    roadshrub: { name: '邊坡灌叢', tag: '植物', rel: ['gymnopilus'], text: '林道兩側陽光較多，灌叢長得茂密。亮橘色的橘黃裸傘常一大簇長在灌叢底下的腐木上，顏色討喜卻有毒。' },
+    // 第 13 張：落葉坡地
     soilcut: { name: '林下土層', tag: '地景', rel: ['phalloides'], text: '剖開地面，落葉下是富含腐植質的黑土。毒鵝膏的菌絲在土裡和樹根相連，地面上只看得到長出來的菇。' },
     rootlitter: { name: '落葉草坡', tag: '植物', rel: ['phalloides'], text: '樹下的落葉與草叢替地面保濕。毒鵝膏長大後菌傘張開，基部還留著像杯子一樣的菌托。' },
     leafbed: { name: '厚落葉層', tag: '植物', rel: ['nitidum'], text: '一層層落葉被真菌慢慢分解。光澤粉褶菌就從葉堆裡冒出，藍灰色的菌傘在落葉間特別顯眼。' },

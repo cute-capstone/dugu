@@ -86,6 +86,6 @@ window.DUGU = (function () {
       text: '針葉林到雪線稜頂。白得發亮的白毒鵝膏、紅白相間的毒蠅鵝膏菌，是登山客最該認得的菇。' }
   ];
   // 卷軸插畫（已完成的頁）
-  const ART = [1, 2, 3, 4, 5, 6, 7, 13, 14, 15, 16, 17, 18, 19, 20, 21].map(n => ({ n, src: `${T}img/art/art-${String(n).padStart(2, '0')}.webp` }));
+  const ART = [1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14, 15, 16, 17, 18, 19, 20, 21].map(n => ({ n, src: `${T}img/art/art-${String(n).padStart(2, '0')}.webp` }));
   return { T, TYPES, M, BOOKS, ART, byId: Object.fromEntries(M.map(m => [m.id, m])) };
 })();
