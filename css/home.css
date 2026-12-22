@@ -161,7 +161,7 @@ section { position: relative; }
 .issue { background: linear-gradient(180deg, #f4eee2, #f1ecdc 70%, #ebe8d2); overflow: hidden; isolation: isolate; }
 .issue > .wrap, .books > .wrap { position: relative; z-index: 1; }
 /* 樹冠落下的光影：葉影慢慢飄 */
-.leafshade { position: absolute; inset: -10% -10%; z-index: 0; pointer-events: none; background: url(../img/scene/canopy-front.webp) center / 140% auto no-repeat; opacity: .07; filter: blur(7px); animation: shade 26s ease-in-out infinite alternate; }
+.leafshade { position: absolute; inset: -10% -10%; z-index: 0; pointer-events: none; background: url(../img/scene/m/canopy-front.webp) center / 140% auto no-repeat; opacity: .07; filter: blur(7px); animation: shade 26s ease-in-out infinite alternate; }
 @keyframes shade { from { transform: translate(-2%, -1%) rotate(-1deg); } to { transform: translate(2%, 2%) rotate(1deg) scale(1.04); } }
 .side-art { position: absolute; z-index: 0; pointer-events: none; }
 .side-art img { width: 100%; height: auto; }
@@ -881,3 +881,13 @@ body { background: var(--paper); color: var(--ink); }
 .lyr .mu img { will-change: auto; }
 /* 每層裁到畫面大小（圖層本身左右延伸 2.8 倍，不裁的話顯示卡要存好幾張超大圖，停久了會丟掉天空圖塊、露出深色底） */
 .lyr { overflow: hidden; overflow: clip; contain: paint; }
+
+/* 水面遮罩（css/water-mask.css）改成不擋畫面的載入：遮罩到了水紋才出現 */
+.lyr .flow-in { visibility: hidden; }
+/* 手機：聲音鈕縮成圖示，不蓋住文字 */
+@media (max-width: 700px) {
+  .snd { right: 14px; bottom: 14px; width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .snd .snd-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* 小卡放大：手指滑動時看反光，不要捲到後面的頁面 */
+.acr-card { touch-action: none; }

@@ -2,15 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script src="js/kiosk.js?v=1222" data-id="dugu" data-keys="dugu"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>產品介紹｜讀菇 台灣毒蘑菇教育應用設計</title>
 <meta name="description" content="讀菇的生活產品：菌褶摺紙燈、菌褶杯墊、壓克力攜帶小卡，以及圖鑑三冊與卷軸《毒菇山行》。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=29">
-<link rel="stylesheet" href="css/acrylic.css?v=5">
-<link rel="stylesheet" href="css/products.css?v=9">
+<link rel="stylesheet" href="css/home.css?v=1222">
+<link rel="stylesheet" href="css/acrylic.css?v=1222">
+<link rel="stylesheet" href="css/products.css?v=1222">
 <link rel="icon" href="dugu-trail/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="dugu-trail/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="dugu-trail/img/favicon-192.png">
@@ -20,7 +21,7 @@
 
 <header class="nav" id="nav">
   <a class="nav-logo" href="index.html" aria-label="讀菇 首頁">
-    <img class="white" src="dugu-trail/img/logo-white.png" alt="讀菇"><img class="ink" src="dugu-trail/img/logo-ink.png" alt="">
+    <img class="white" src="dugu-trail/img/logo-white.webp" alt="讀菇"><img class="ink" src="dugu-trail/img/logo-ink.webp" alt="">
     <span>TAIWAN POISONOUS<br>MUSHROOM DESIGN</span>
   </a>
   <nav class="nav-links" aria-label="主選單">
@@ -81,11 +82,11 @@
         <p class="lead rv">把菌傘翻過來，就是一張杯墊。放射狀的菌褶以雷射雕刻在透明壓克力上，外輪廓沿著菌傘邊緣切割；每天放杯子的時候，都順便讀一次菇。</p>
         <div class="co-thumbs rv" id="coThumbs"></div>
       </div>
-      <figure class="co-main rv" style="--rd:.1s"><img id="coMain" src="img/prod/coaster-chloro.webp" alt="綠褶菇杯墊"><figcaption id="coCap">綠褶菇杯墊 ・ 渲染圖</figcaption></figure>
+      <figure class="co-main rv" style="--rd:.1s"><img id="coMain" loading="lazy" src="img/prod/coaster-chloro.webp" alt="綠褶菇杯墊"><figcaption id="coCap">綠褶菇杯墊 ・ 渲染圖</figcaption></figure>
     </div>
     <div class="co-set">
       <div class="co-set-h rv">
-        <div><b>10 款菌褶</b><span>每一款對應一種毒菇。滑過去讓杯墊轉一圈，點一下認識這朵菇。</span></div>
+        <div><b>10 款菌褶</b><span>每一款對應一種毒菇。<span class="h-m">滑過去讓杯墊轉一圈，點一下</span><span class="h-t">點一下杯墊，</span>認識這朵菇。</span></div>
         <div class="seg" role="group" aria-label="顯示方式"><button class="on" data-look="line">線稿</button><button data-look="acrylic">壓克力雷雕</button></div>
       </div>
       <div class="co-list" id="coList"></div>
@@ -113,7 +114,7 @@
 <section class="sec guide-sec" id="guide">
   <div class="wrap guide-grid">
     <a class="guide-card rv" href="index.html#books">
-      <div class="gc-covers"><div class="cv3"><img class="cv3-l cv3-base" src="img/cover/base-high.webp" alt=""><img class="cv3-l cv3-mush" src="img/cover/mush.webp" alt=""><img class="cv3-l cv3-frame" src="img/cover/frame.webp" alt="《登峰》封面"></div><div class="cv3"><img class="cv3-l cv3-base" src="img/cover/base-mid.webp" alt=""><img class="cv3-l cv3-mush" src="img/cover/mush.webp" alt=""><img class="cv3-l cv3-frame" src="img/cover/frame.webp" alt="《林間》封面"></div><div class="cv3"><img class="cv3-l cv3-base" src="img/cover/base-low.webp" alt=""><img class="cv3-l cv3-mush" src="img/cover/mush.webp" alt=""><img class="cv3-l cv3-frame" src="img/cover/frame.webp" alt="《尋野》封面"></div></div>
+      <div class="gc-covers"><div class="cv3"><img loading="lazy" class="cv3-l cv3-base" src="img/cover/base-high.webp" alt=""><img loading="lazy" class="cv3-l cv3-mush" src="img/cover/mush.webp" alt=""><img loading="lazy" class="cv3-l cv3-frame" src="img/cover/frame.webp" alt="《登峰》封面"></div><div class="cv3"><img loading="lazy" class="cv3-l cv3-base" src="img/cover/base-mid.webp" alt=""><img loading="lazy" class="cv3-l cv3-mush" src="img/cover/mush.webp" alt=""><img loading="lazy" class="cv3-l cv3-frame" src="img/cover/frame.webp" alt="《林間》封面"></div><div class="cv3"><img loading="lazy" class="cv3-l cv3-base" src="img/cover/base-low.webp" alt=""><img loading="lazy" class="cv3-l cv3-mush" src="img/cover/mush.webp" alt=""><img loading="lazy" class="cv3-l cv3-frame" src="img/cover/frame.webp" alt="《尋野》封面"></div></div>
       <small>04 ・ Field Guides ・ 3 冊</small><b>圖鑑《尋野・林間・登峰》</b>
       <p>依低、中、高海拔分成三冊，蝴蝶頁精裝，附可觸摸的立體菌褶面。</p><span class="more">翻翻看 →</span>
     </a>
@@ -130,7 +131,7 @@
   <div class="wrap">
     <p class="foot-say">再漂亮的菇，<br><em>也只用眼睛讀。</em></p>
     <div class="foot-row">
-      <div><img src="dugu-trail/img/logo-white.png" alt="讀菇"><p style="margin:12px 0 0">中國科技大學 視覺傳達設計系 第二十一屆畢業專題<br>本網站所有插圖皆為本專題組員手繪</p></div>
+      <div><img loading="lazy" src="dugu-trail/img/logo-white.webp" alt="讀菇"><p style="margin:12px 0 0">中國科技大學 視覺傳達設計系 第二十一屆畢業專題<br>本網站所有插圖皆為本專題組員手繪</p></div>
       <nav class="foot-links"><a href="index.html">讀菇首頁</a><a href="#lamp">摺紙燈</a><a href="#coaster">杯墊</a><a href="#cards">小卡</a><a href="dugu-trail/index.html">毒菇山行 動態版</a></nav>
     </div>
   </div>
@@ -139,10 +140,10 @@
 <div class="modal" id="modal" hidden><div class="md-box" role="dialog" aria-modal="true" aria-labelledby="mdName"><button class="md-x" data-close aria-label="關閉">×</button><div class="md-art" id="mdArt"></div><div class="md-txt" id="mdTxt"></div></div></div>
 <div class="lb" id="lb" hidden><figure style="margin:0"><img alt=""><p></p></figure></div>
 
-<script src="dugu-trail/js/data.js?v=14"></script>
-<script src="js/home-data.js?v=13"></script>
-<script src="js/common.js?v=7"></script>
-<script src="js/products.js?v=8"></script>
-<script src="js/ambient.js?v=1"></script>
+<script src="dugu-trail/js/data.js?v=1222"></script>
+<script src="js/home-data.js?v=1222"></script>
+<script src="js/common.js?v=1222"></script>
+<script src="js/products.js?v=1222"></script>
+<script src="js/ambient.js?v=1222"></script>
 </body>
 </html>

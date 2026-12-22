@@ -1,7 +1,8 @@
 /* 讀菇 首頁互動 */
 (function () {
   const { $, $$, reveal, reduce } = window.UI, D = window.DUGU, TR = window.TRAIL;
-  const S = n => `img/scene/${n}.webp${/^pb-(mid|ground)$/.test(n) ? '?v=2' : ''}`;   // v2：草叢接縫羽化（12/02）
+  const SMALL = innerWidth <= 820;   // 手機用 0.66 倍的森林大圖（img/scene/m/，由 _工具/dugu_small.py 產生）
+  const S = n => `img/scene/${SMALL && n.startsWith('pb-') ? 'm/' : ''}${n}.webp${/^pb-(mid|ground)$/.test(n) ? '?v=3' : ''}`;   // v2：草叢接縫羽化（12/02）
 
   /* ---------- 1. 開場森林：位置用「距離畫面中心幾 vh」排，洞口裡和全螢幕都好看 ---------- */
   // [圖, x, 高, 底, 左右翻, class]
@@ -220,7 +221,7 @@
   /* ---------- 2. 小測驗 ---------- */
   const Q = ['muscaria', 'leucocoprinus', 'verna', 'russula'];
   $('#quizRow').innerHTML = Q.map(id => { const m = D.byId[id], t = D.TYPES[m.type];
-    return `<button class="qz" data-q="${id}"><span class="res" style="background:${t.color}">${t.name}</span><img src="${m.img}" alt=""><b>${m.name}</b></button>`; }).join('');
+    return `<button class="qz" data-q="${id}"><span class="res" style="background:${t.color}">${t.name}</span><img loading="lazy" src="${m.img}" alt=""><b>${m.name}</b></button>`; }).join('');
   $('#quizRow').addEventListener('click', e => {
     const b = e.target.closest('.qz'); if (!b) return;
     const quiz = $('#quiz'); quiz.classList.add('done');
@@ -240,7 +241,7 @@
     const floor = $('#floor'); floor.classList.remove('show');
     const list = D.M.filter(m => m.type === k);
     const s = list.length > 7 ? .78 : 1;
-    $('#floorRow').innerHTML = list.map((m, i) => `<button class="fm" data-mush="${m.id}" style="--i:${i};--s:${((SCALE[m.id] || .9) * s).toFixed(2)}"><img src="${m.img}" alt=""><span>${m.name}</span></button>`).join('');
+    $('#floorRow').innerHTML = list.map((m, i) => `<button class="fm" data-mush="${m.id}" style="--i:${i};--s:${((SCALE[m.id] || .9) * s).toFixed(2)}"><img loading="lazy" src="${m.img}" alt=""><span>${m.name}</span></button>`).join('');
     requestAnimationFrame(() => requestAnimationFrame(() => floor.classList.add('show')));
   }
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showType(b.dataset.t); });
@@ -252,7 +253,7 @@
   strip.innerHTML = segs.map((a, i) => {
     const prev = segs[i - 1];   // 上面那張；這張的上緣疊進它的底部
     const mt = prev && a.blend ? -(a.blend * a.h / a.w * 100) : 0;
-    return `<img src="dugu-trail/${a.src}" alt="毒菇山行 第 ${a.stages[0]} 頁" style="margin-top:${mt.toFixed(3)}%;z-index:${i + 1}" loading="lazy" draggable="false">`;
+    return `<img src="dugu-trail/${a.src.replace('art/', 'art/m/')}" alt="毒菇山行 第 ${a.stages[0]} 頁" style="margin-top:${mt.toFixed(3)}%;z-index:${i + 1}" loading="lazy" draggable="false">`;
   }).join('');
   let off = null, dir = -1, drag = null, last = 0, idle = 0;
   const maxOff = () => Math.max(0, strip.offsetHeight - win.clientHeight);
@@ -283,7 +284,7 @@
   /* ---------- 5. 三冊圖鑑 ---------- */
   // 封面用 03/封面/02_B版（黑卡紙鐳雕版）轉出的網頁圖
   $('#shelf').innerHTML = D.BOOKS.map((b, i) => `<button class="book rv${i ? '' : ' on'}" data-book="${b.key}" style="--bc:${b.color};--rd:${i * .1}s">
-      <div class="book-cover"><img src="${b.cover}" alt="《${b.title}》封面：${b.sub} ${b.place}"><span class="bc-band"><em>0${i + 1}</em>${b.sub}</span></div>
+      <div class="book-cover"><img loading="lazy" src="${b.cover}" alt="《${b.title}》封面：${b.sub} ${b.place}"><span class="bc-band"><em>0${i + 1}</em>${b.sub}</span></div>
       <div class="book-meta"><b>${b.title}</b><span>${b.sub} ・ ${b.range}</span><i>${b.place}</i><p>${b.text}</p></div></button>`).join('');
   function showBook(k) {
     const b = D.BOOKS.find(x => x.key === k);
@@ -316,7 +317,7 @@
   new MutationObserver(pagesRow).observe(pagesEl, { childList: true }); pagesRow();
 
   /* ---------- 6. 小卡扇形、頁尾草叢 ---------- */
-  $('#fan').innerHTML = ['muscaria', 'phallus', 'verna', 'cornu', 'gymnopilus'].map((id, i) => `<img src="${D.byId[id].card}" alt="" style="--r:${(i - 2) * 6}">`).join('');
+  $('#fan').innerHTML = ['muscaria', 'phallus', 'verna', 'cornu', 'gymnopilus'].map((id, i) => `<img loading="lazy" src="${D.byId[id].card}" alt="" style="--r:${(i - 2) * 6}">`).join('');
   /* ---------- 7. 區塊交界：林線剪影（向量、清楚俐落）、山丘緩坡、林床草簇、螢火蟲 ---------- */
   // 固定亂數：每次開都一樣，不會跳
   const rng = seed => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -360,10 +361,10 @@
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="hl-back" d="${wave(H * .4, H * .55, 1)}"/><path class="hl-front" d="${wave(H * .3, H * .3, 2)}"/></svg>`;
   }
   const GRS = ['grass-a', 'grass-dark', 'grass-corner', 'grass-a', 'grass-dark'], gr = rng(29);
-  $$('[data-grass]').forEach(el => { el.innerHTML = Array.from({ length: 46 }, (_, i) => `<img src="${S(GRS[i % 5])}" alt="" style="height:${(70 + gr() * 30).toFixed(0)}%;--fx:${gr() < .5 ? -1 : 1}">`).join(''); });
+  $$('[data-grass]').forEach(el => { el.innerHTML = Array.from({ length: 46 }, (_, i) => `<img loading="lazy" src="${S(GRS[i % 5])}" alt="" style="height:${(70 + gr() * 30).toFixed(0)}%;--fx:${gr() < .5 ? -1 : 1}">`).join(''); });
   // 林床：零星草簇，不是一整排
   const tufts = ['grass-a', 'grass-dark'], tr = rng(11);
-  $('#floorGround').innerHTML = Array.from({ length: 12 }, (_, i) => `<img src="${S(tufts[i % 2])}" alt="" style="left:${(3 + i * 8.6 + tr() * 4).toFixed(1)}%;height:${(22 + tr() * 26).toFixed(0)}px;transform:translateX(-50%) scaleX(${tr() < .5 ? -1 : 1})">`).join('');
+  $('#floorGround').innerHTML = Array.from({ length: 12 }, (_, i) => `<img loading="lazy" src="${S(tufts[i % 2])}" alt="" style="left:${(3 + i * 8.6 + tr() * 4).toFixed(1)}%;height:${(22 + tr() * 26).toFixed(0)}px;transform:translateX(-50%) scaleX(${tr() < .5 ? -1 : 1})">`).join('');
   const R = () => Math.random();
   if (!reduce) $('#flies').innerHTML = Array.from({ length: 22 }, () => `<i style="left:${(R() * 100).toFixed(1)}%;top:${(25 + R() * 70).toFixed(1)}%;--t:${(6 + R() * 8).toFixed(1)}s;--dl:${(-R() * 10).toFixed(1)}s;--dx:${(R() * 120 - 60).toFixed(0)}px;--dy:${(R() * 80 - 40).toFixed(0)}px"></i>`).join('');
 

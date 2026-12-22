@@ -2,9 +2,11 @@
 (function () {
   const { $, $$, reveal } = window.UI, D = window.DUGU, TR = window.TRAIL, B = D.byId;
 
+  const GS = s => s.replace('gill/', 'gill/s/');   // 小張菌褶（420 寬）
+
   // 開場：菇與菌褶浮在黑底上
   $('#pHeroArt').innerHTML = [
-    ['g', B.muscaria.gill, 'right:-6%;top:-10%;width:46vw;max-width:640px'],
+    ['g', GS(B.muscaria.gill), 'right:-6%;top:-10%;width:46vw;max-width:640px'],
     ['m', B.muscaria.img, 'right:16%;bottom:-2%;height:62%'],
     ['m', B.inocybe.img, 'right:4%;bottom:6%;height:46%'],
     ['m', B.chloro.img, 'right:30%;bottom:4%;height:30%']
@@ -59,7 +61,7 @@
   // 10 款菌褶
   const CO = ['chloro', 'muscaria', 'inocybe', 'russula', 'omphalotus', 'pantherina', 'phallus', 'panaeolus', 'entoloma', 'psilocybe'];
   $('#coList').innerHTML = CO.map((id, i) => { const m = B[id];
-    return `<button class="co rv" data-mush="${id}" style="--rd:${(i % 5) * .06}s"><div class="co-disc"><img class="dk" src="${m.gill}" alt=""><img class="lt" src="${m.gill.replace('.webp', '-light.webp')}" alt=""></div><b>${m.name}</b><small>${D.TYPES[m.type].name}</small></button>`; }).join('');
+    return `<button class="co rv" data-mush="${id}" style="--rd:${(i % 5) * .06}s"><div class="co-disc"><img class="dk" loading="lazy" src="${GS(m.gill)}" alt=""><img class="lt" loading="lazy" src="${GS(m.gill).replace('.webp', '-light.webp')}" alt=""></div><b>${m.name}</b><small>${D.TYPES[m.type].name}</small></button>`; }).join('');
   $$('.seg button').forEach(b => b.addEventListener('click', () => {
     $$('.seg button').forEach(x => x.classList.toggle('on', x === b));
     $('#coList').classList.toggle('acrylic', b.dataset.look === 'acrylic');
@@ -83,7 +85,7 @@
 
   // 卷軸縮圖
   const segs = TR.ART.slice().sort((a, b) => b.stages[0] - a.stages[0]);
-  $('#gcScroll').innerHTML = `<div>${segs.map((a, i) => `<img src="dugu-trail/${a.src}" alt="" loading="lazy" style="margin-top:${i && a.blend ? -(a.blend * a.h / a.w * 100).toFixed(2) : 0}%;position:relative;z-index:${i}">`).join('')}</div>`;
+  $('#gcScroll').innerHTML = `<div>${segs.map((a, i) => `<img src="dugu-trail/${a.src.replace('art/', 'art/m/')}" alt="" loading="lazy" style="margin-top:${i && a.blend ? -(a.blend * a.h / a.w * 100).toFixed(2) : 0}%;position:relative;z-index:${i}">`).join('')}</div>`;
 
   $('#footGrass').innerHTML = Array.from({ length: 14 }, (_, i) => `<img src="img/scene/${i % 3 ? 'grass-blob' : 'grass-a'}.webp" alt="">`).join('');
   reveal();

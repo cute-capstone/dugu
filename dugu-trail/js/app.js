@@ -54,7 +54,7 @@
           el.classList.add('blend');
           el.style.setProperty('--bh', `calc(var(--W) * ${(b.blend * s.h / s.w).toFixed(4)})`);
         }
-        el.innerHTML = `<img src="${s.src}" alt="讀菇山行插畫：海拔 ${STAGES[Math.min(...s.stages) - 1].from}–${STAGES[Math.max(...s.stages) - 1].to} 公尺" draggable="false">` +
+        el.innerHTML = `<img data-src="${s.src}" data-m="${s.src.replace('art/', 'art/m/')}" alt="讀菇山行插畫：海拔 ${STAGES[Math.min(...s.stages) - 1].from}–${STAGES[Math.max(...s.stages) - 1].to} 公尺" draggable="false">` +
           s.hot.map((h, i) => {
             if (h.m) { const m = MUSH[h.m]; return `<button class="hs${h.small ? ' small' : ''}" data-m="${h.m}" data-cat="mush" style="left:${h.x}%;top:${h.y}%;--c:${m.color};--dl:${(i * .37) % 2}s" aria-label="${m.name}">${label(m)}</button>`; }
             const e = ECO[h.e], cat = { '地景': 'land', '植物': 'plant', '動物': 'animal' }[e.tag] || 'land';
@@ -344,6 +344,8 @@
 
   /* ---------- 7. 點菇：衝擊波 → 菇從畫裡浮起 → 飛到右側展示台 ---------- */
   const drawer = $('#drawer'), scrim = $('#scrim');
+  // 放大用的背景：原圖在上、已載入的小圖墊底（原圖下載完會自動變清楚）
+  const artBg = img => `url(${img.dataset.src}),url(${img.currentSrc || img.dataset.m})`;
   let drawerOpen = false, openEl = null, lens = null, flyer = null;
   const artOf = m => m.img ? `<img src="${m.img}" alt="" draggable="false">` : mushSVG(m.svg || SPRITE[m.id]);
   function closeMush() {
@@ -386,7 +388,7 @@
       const x = parseFloat(el.style.left) / 100, y = parseFloat(el.style.top) / 100;
       lens = document.createElement('div');
       lens.className = 'lens';
-      lens.style.cssText = `left:${el.style.left};top:${el.style.top};--d:${D}px;--c:${m.color};background-image:url(${seg.querySelector('img').src});background-size:${(sr.width * Z).toFixed(0)}px auto;background-position:${(-x * sr.width * Z + D / 2).toFixed(0)}px ${(-y * sr.height * Z + D / 2).toFixed(0)}px`;
+      lens.style.cssText = `left:${el.style.left};top:${el.style.top};--d:${D}px;--c:${m.color};background-image:${artBg(seg.querySelector('img'))};background-size:${(sr.width * Z).toFixed(0)}px auto;background-position:${(-x * sr.width * Z + D / 2).toFixed(0)}px ${(-y * sr.height * Z + D / 2).toFixed(0)}px`;
       seg.appendChild(lens);
       requestAnimationFrame(() => requestAnimationFrame(() => lens && lens.classList.add('on')));
       burst(seg, el.style.left, el.style.top, m.color);
@@ -510,7 +512,7 @@
       const Z = 3.2, W = 440, H = 300, s = seg.getBoundingClientRect();
       const bw = W * Z, bh = bw * s.height / s.width;
       const x = parseFloat(el.style.left) / 100, y = parseFloat(el.style.top) / 100;
-      view = `<div class="eco-view" style="background-image:url(${img.src});background-size:${bw.toFixed(0)}px ${bh.toFixed(0)}px;background-position:calc(50% - ${((x - .5) * bw).toFixed(0)}px) calc(50% - ${((y - .5) * bh).toFixed(0)}px)"><i class="eco-ring"></i></div>`;
+      view = `<div class="eco-view" style="background-image:${artBg(img)};background-size:${bw.toFixed(0)}px ${bh.toFixed(0)}px;background-position:calc(50% - ${((x - .5) * bw).toFixed(0)}px) calc(50% - ${((y - .5) * bh).toFixed(0)}px)"><i class="eco-ring"></i></div>`;
     }
     const st = STAGES[(segStage(el) || cur || 1) - 1];
     const rel = (e.rel || []).map(k => MUSH[k]).filter(Boolean);
@@ -832,7 +834,7 @@
     $('#dexGrid').innerHTML = ORDER.map(m => {
       const st = STAGES[m.stage - 1], got = found.has(m.id);
       return `<button class="dcard${got ? '' : ' locked'}" data-open="${m.id}" style="--c:${m.color}">
-        <div class="th">${thumb(m)}${m.gill ? `<img class="th-gill" src="${m.gill.replace('.webp', '-light.webp')}" alt="">` : ''}</div>
+        <div class="th">${thumb(m)}${m.gill ? `<img class="th-gill" src="${m.gill.replace('gill/', 'gill/s/').replace('.webp', '-light.webp')}" alt="">` : ''}</div>
         <b>${got ? m.name : '？？？'}</b><em>${got ? m.sci : '尚未發現'}</em>
         <div class="meta"><span>${fmt(st.from)} m・${st.name}</span>${toxHTML(m)}</div></button>`;
     }).join('');
@@ -958,7 +960,7 @@
       b.className = 'ring-disc'; b.dataset.ring = k;
       b.style.setProperty('--t', `${60 + i * 9}s`); b.style.setProperty('--dir', i % 2 ? 'reverse' : 'normal');
       b.setAttribute('aria-label', `${m.name}的菌褶線稿，點擊看說明`);
-      b.innerHTML = `<img src="${m.gill.replace('.webp', '-light.webp')}" alt="" draggable="false"><span>${m.name}</span>`;
+      b.innerHTML = `<img src="${m.gill.replace('gill/', 'gill/s/').replace('.webp', '-light.webp')}" alt="" draggable="false"><span>${m.name}</span>`;
       ring.appendChild(b);
       return { b, m, base: BASE[i], i };
     });
@@ -1044,10 +1046,28 @@
   window.TRAIL.open = openMush;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   updateCount();
+  /* 插畫靠近畫面才載入（一次全載要 7 MB 以上）；手機用 1200 寬的小圖，放大鏡再疊上原圖。
+     先載眼前的，再由下往上一張一張先備好，往上爬時不用等 */
+  function loadArt(img) {
+    if (img.src) return Promise.resolve();
+    return new Promise(ok => {
+      img.onload = img.onerror = ok;
+      const w = img.clientWidth || innerWidth;
+      img.sizes = w + 'px'; img.srcset = `${img.dataset.m} 1200w, ${img.dataset.src} 2400w`; img.src = img.dataset.m;
+    });
+  }
+  function lazyArt() {
+    const list = $$('.seg.art > img').reverse();
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); loadArt(e.target); } }), { rootMargin: '120% 0px' });
+    list.forEach(i => io.observe(i));
+    const saver = navigator.connection && navigator.connection.saveData;
+    if (!saver) setTimeout(async () => { for (const i of list) await loadArt(i); }, 3500);
+  }
   function start() {
     measure();
     scrollTo(0, document.documentElement.scrollHeight);
     update();
+    lazyArt();
     document.body.classList.remove('is-loading');
     hero.start();
     // 從主網站帶進來：#m=chloro 開這朵菇的說明卡；#s=5 跳到第 5 層

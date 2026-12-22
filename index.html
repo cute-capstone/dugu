@@ -2,18 +2,19 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script src="js/kiosk.js?v=1222" data-id="dugu" data-keys="dugu"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>讀菇｜台灣毒蘑菇教育應用設計</title>
 <meta name="description" content="讀菇——閱讀毒菇。把台灣毒蘑菇的外型與菌褶，轉譯成圖鑑、卷軸、燈具、杯墊與隨身小卡，讓大家在生活裡認識毒菇、不再誤食。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=29">
-<link rel="stylesheet" href="css/acrylic.css?v=5">
-<link rel="stylesheet" href="css/motion.css?v=1">
-<link rel="stylesheet" href="css/flipbook.css?v=11">
-<link rel="stylesheet" href="css/water-mask.css?v=2">
-<link rel="stylesheet" href="css/spore.css?v=6">
+<link rel="stylesheet" href="css/home.css?v=1222">
+<link rel="stylesheet" href="css/acrylic.css?v=1222">
+<link rel="stylesheet" href="css/motion.css?v=1222">
+<link rel="stylesheet" href="css/flipbook.css?v=1222">
+<link rel="stylesheet" href="css/water-mask.css?v=1222" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/spore.css?v=1222">
 <link rel="icon" href="dugu-trail/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="dugu-trail/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="dugu-trail/img/favicon-192.png">
@@ -23,7 +24,7 @@
 
 <header class="nav" id="nav">
   <a class="nav-logo" href="#top" aria-label="讀菇 首頁">
-    <img class="white" src="dugu-trail/img/logo-white.png" alt="讀菇"><img class="ink" src="dugu-trail/img/logo-ink.png" alt="">
+    <img class="white" src="dugu-trail/img/logo-white.webp" alt="讀菇"><img class="ink" src="dugu-trail/img/logo-ink.webp" alt="">
     <span>TAIWAN POISONOUS<br>MUSHROOM DESIGN</span>
   </a>
   <nav class="nav-links" aria-label="主選單">
@@ -55,7 +56,7 @@
       <div class="lyr lyr-mush" data-depth="1"></div>
       <div class="lyr lyr-front" data-depth="1.35"></div>
       <div class="hero-logo" id="heroLogo">
-        <img src="dugu-trail/img/logo-ink.png" alt="讀菇">
+        <img src="dugu-trail/img/logo-ink.webp" alt="讀菇">
         <p>台灣毒菇教育應用設計</p>
         <small>Read the Mushrooms</small>
       </div>
@@ -63,9 +64,9 @@
     </div>
     <canvas id="spores" aria-hidden="true"></canvas>
     <div class="rings" aria-hidden="true">
-      <div class="ring r-back"><img src="img/scene/canopy-back.webp" alt=""></div>
-      <div class="ring r-mid"><img src="img/scene/canopy-mid.webp" alt=""></div>
-      <div class="ring r-front"><img src="img/scene/canopy-front.webp" alt=""></div>
+      <div class="ring r-back"><picture><source media="(max-width:820px)" srcset="img/scene/m/canopy-back.webp"><img src="img/scene/canopy-back.webp" alt=""></picture></div>
+      <div class="ring r-mid"><picture><source media="(max-width:820px)" srcset="img/scene/m/canopy-mid.webp"><img src="img/scene/canopy-mid.webp" alt=""></picture></div>
+      <div class="ring r-front"><picture><source media="(max-width:820px)" srcset="img/scene/m/canopy-front.webp"><img src="img/scene/canopy-front.webp" alt=""></picture></div>
     </div>
     <div class="dapple" aria-hidden="true"></div>
     <div class="hero-fade" id="heroFade"></div>
@@ -83,7 +84,7 @@
 <!-- 議題 -->
 <section class="sec issue" id="issue">
   <div class="leafshade" aria-hidden="true"></div>
-  <div class="side-art sa-l" aria-hidden="true"><img src="img/scene/p-white.webp" alt=""></div>
+  <div class="side-art sa-l" aria-hidden="true"><img loading="lazy" src="img/scene/p-white.webp" alt=""></div>
   <div class="wrap">
     <div class="issue-grid">
       <div class="rv">
@@ -114,7 +115,7 @@
 <!-- 三種毒性 -->
 <section class="sec types" id="types">
   <div class="grass-row" data-grass style="--sil: var(--bark)" aria-hidden="true"></div>
-  <div class="types-bg" aria-hidden="true"><img src="img/scene/p-alpine.webp" alt=""><img src="img/scene/p-alpine.webp" alt=""><img src="img/scene/p-alpine.webp" alt=""></div>
+  <div class="types-bg" aria-hidden="true"><img loading="lazy" src="img/scene/p-alpine.webp" alt=""><img loading="lazy" src="img/scene/p-alpine.webp" alt=""><img loading="lazy" src="img/scene/p-alpine.webp" alt=""></div>
   <div class="fireflies" id="flies" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head">
@@ -231,8 +232,8 @@
     <h2 class="h2 rv">把毒菇，帶回生活裡</h2>
     <p class="lead rv">放射狀的菌褶是每一朵菇的指紋。我們把它做成會發光的燈、隔熱的杯墊、帶上山的透明小卡。</p>
     <div class="tiles">
-      <a class="tile lamp rv" href="products.html#lamp"><img class="bg" src="img/prod/lamp-inocybe.webp" alt="純黃白鬼傘摺紙燈"><span class="tile-count">4 款</span><span class="tile-txt"><small>LAMP</small><b>菌褶摺紙燈</b><span>光穿過紙摺的菌褶，像夜裡發光的菇。</span></span></a>
-      <a class="tile rv" href="products.html#coaster" style="--rd:.1s"><img class="bg" src="img/prod/coaster-chloro.webp" alt="綠褶菇壓克力杯墊"><span class="tile-count">10 款</span><span class="tile-txt"><small>COASTER</small><b>菌褶杯墊</b><span>雷雕放射狀菌褶，每天放杯子都看一眼。</span></span></a>
+      <a class="tile lamp rv" href="products.html#lamp"><img loading="lazy" class="bg" src="img/prod/lamp-inocybe.webp" alt="純黃白鬼傘摺紙燈"><span class="tile-count">4 款</span><span class="tile-txt"><small>LAMP</small><b>菌褶摺紙燈</b><span>光穿過紙摺的菌褶，像夜裡發光的菇。</span></span></a>
+      <a class="tile rv" href="products.html#coaster" style="--rd:.1s"><img loading="lazy" class="bg" src="img/prod/coaster-chloro.webp" alt="綠褶菇壓克力杯墊"><span class="tile-count">10 款</span><span class="tile-txt"><small>COASTER</small><b>菌褶杯墊</b><span>雷雕放射狀菌褶，每天放杯子都看一眼。</span></span></a>
       <a class="tile cards rv" href="products.html#cards" style="--rd:.2s"><span class="fan" id="fan"></span><span class="tile-count">19 款</span><span class="tile-txt"><small>ACRYLIC CARD</small><b>壓克力攜帶小卡</b><span>帶上山，對照特徵、記住不能採。</span></span></a>
     </div>
   </div>
@@ -243,7 +244,7 @@
   <div class="wrap">
     <p class="foot-say">再漂亮的菇，<br><em>也只用眼睛讀。</em></p>
     <div class="foot-row">
-      <div><img src="dugu-trail/img/logo-white.png" alt="讀菇"><p style="margin:12px 0 0">中國科技大學 視覺傳達設計系 第二十一屆畢業專題<br>本網站所有插圖皆為本專題組員手繪</p></div>
+      <div><img loading="lazy" src="dugu-trail/img/logo-white.webp" alt="讀菇"><p style="margin:12px 0 0">中國科技大學 視覺傳達設計系 第二十一屆畢業專題<br>本網站所有插圖皆為本專題組員手繪</p></div>
       <nav class="foot-links"><a href="#issue">議題</a><a href="#types">三種毒性</a><a href="#spore">孢子印辨識台</a><a href="dugu-trail/index.html">毒菇山行 動態版</a><a href="#books">圖鑑三冊</a><a href="products.html">產品介紹</a></nav>
     </div>
   </div>
@@ -253,13 +254,13 @@
 <div class="sp-card" id="spCard" hidden><div class="sp-card-box" role="dialog" aria-modal="true" aria-label="孢子印卡"><div class="sp-card-img" id="spCardImg"></div><p class="sp-card-msg" id="spCardMsg"></p><div class="sp-card-acts"><button class="btn btn-ink" type="button" id="spCardDl">下載圖片 <span class="arr">↓</span></button><button class="btn btn-line" type="button" data-spclose>關閉</button></div></div></div>
 <div class="lb" id="lb" hidden><figure style="margin:0"><img alt=""><p></p></figure></div>
 
-<script src="dugu-trail/js/data.js?v=20"></script>
-<script src="js/home-data.js?v=13"></script>
-<script src="js/common.js?v=8"></script>
-<script src="js/home.js?v=29"></script>
-<script src="js/motion.js?v=1"></script>
-<script src="js/flipbook.js?v=9"></script>
-<script src="js/ambient.js?v=1"></script>
-<script src="js/spore.js?v=6"></script>
+<script src="dugu-trail/js/data.js?v=1222"></script>
+<script src="js/home-data.js?v=1222"></script>
+<script src="js/common.js?v=1222"></script>
+<script src="js/home.js?v=1222"></script>
+<script src="js/motion.js?v=1222"></script>
+<script src="js/flipbook.js?v=1222"></script>
+<script src="js/ambient.js?v=1222"></script>
+<script src="js/spore.js?v=1222"></script>
 </body>
 </html>

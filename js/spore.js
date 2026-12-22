@@ -418,6 +418,8 @@
   window.SPORE = { pick, can: id => CAN(id) || !!NOPRINT[id] };
   LIST.forEach(m => saved[m.id] && thumb(m.id)); count();
   const h0 = /^#spore=([\w-]+)/.exec(location.hash);
-  pick(h0 && window.SPORE.can(h0[1]) ? h0[1] : 'muscaria', true);
+  const first = () => pick(h0 && window.SPORE.can(h0[1]) ? h0[1] : 'muscaria', true);
+  if (h0) first();   // 從別頁指定某朵菇進來：馬上準備；否則快捲到這一區才載圖
+  else { const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); if (!cur || !mushEl.getAttribute('src')) first(); } }, { rootMargin: '120% 0px' }); near.observe(root); }
   if (/^#spore=/.test(location.hash)) setTimeout(fromHash, 400);
 })();

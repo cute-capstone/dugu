@@ -218,3 +218,10 @@
 .lamp-sec .lamp-bg { display: none; }
 .lamp-sec .lamp-stage > img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
 
+
+/* 手機：開場的菇移到文字下面，不壓住標題 */
+@media (max-width: 700px) {
+  .p-hero { padding-bottom: 270px; }
+  .p-hero-art { top: auto; height: 380px; }
+  .p-hero-art .g { top: auto !important; bottom: -20%; width: 90vw !important; }
+}

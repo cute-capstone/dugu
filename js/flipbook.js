@@ -18,9 +18,9 @@
   /* ---------- 1. 三層封面 ---------- */
   function cover3(b) {
     return `<div class="cv3" data-book="${b.key}">
-      <img class="cv3-l cv3-base" src="img/cover/base-${b.key}.webp" alt="" draggable="false">
-      <img class="cv3-l cv3-mush" src="img/cover/mush.webp" alt="" draggable="false">
-      <img class="cv3-l cv3-frame" src="img/cover/frame.webp" alt="《${b.title}》封面：${b.sub} ${b.place}" draggable="false">
+      <img loading="lazy" class="cv3-l cv3-base" src="img/cover/base-${b.key}.webp" alt="" draggable="false">
+      <img loading="lazy" class="cv3-l cv3-mush" src="img/cover/mush.webp" alt="" draggable="false">
+      <img loading="lazy" class="cv3-l cv3-frame" src="img/cover/frame.webp" alt="《${b.title}》封面：${b.sub} ${b.place}" draggable="false">
     </div>`;
   }
   // 滑鼠在封面上：三層各移不同距離，看得出紙張前後
@@ -75,7 +75,7 @@
   }
   function endFace(b) {
     const i = D.BOOKS.indexOf(b), nx = D.BOOKS[i + 1];
-    return `<div class="fp ink end"><img src="dugu-trail/img/logo-white.png" alt="讀菇">
+    return `<div class="fp ink end"><img src="dugu-trail/img/logo-white.webp" alt="讀菇">
       <p>《${b.title}》拉到底了。</p>
       <div class="end-btns">${nx ? `<button class="fb-btn" data-next="${nx.key}">接著往上：《${nx.title}》${nx.sub} ↑</button>` : `<button class="fb-btn" data-next="low">回到山腳《尋野》</button>`}
         <button class="fb-btn line" data-unfold>把正面全部拉開</button></div>
@@ -107,7 +107,7 @@
       <div class="fb-dots" id="fbDots"></div>
       <button class="fb-nav up" data-go="1" aria-label="往上拉開一折">往上拉 ▲</button>
     </div>
-    <p class="fb-tip">抓住下半部往上拉・點上半部摺回・鍵盤 ↑↓ 也可以</p>
+    <p class="fb-tip">抓住下半部往上拉・點上半部摺回<span class="h-m">・鍵盤 ↑↓ 也可以</span><span class="h-t"></span></p>
     <div class="fb-unfold" id="fbUnfold" hidden></div>`;
   document.body.append(fb);
   const stage = $('#fbStage', fb), leavesEl = $('#fbLeaves', fb), board = $('#fbBoard', fb), ghost = $('#fbGhost', fb), unf = $('#fbUnfold', fb);

@@ -27,7 +27,7 @@
     const clr = clearOf(src); lb.classList.toggle('acr', !!clr);
     if (clr) {
       fig.insertAdjacentHTML('afterbegin', `<div class="acr-card"><div class="acr-shadow"><img src="${clr}" alt=""></div><i class="acr-edge e3"></i><i class="acr-edge e2"></i><i class="acr-edge e1"></i><div class="acr-face"><img src="${clr}" alt="${cap}"></div></div>`);
-      fig.insertAdjacentHTML('beforeend', `<p class="acr-cap">${cap}<small>透明壓克力 ・ 移動滑鼠看反光　點一下關閉</small></p>`);
+      fig.insertAdjacentHTML('beforeend', `<p class="acr-cap">${cap}<small>透明壓克力 ・ <span class="h-m">移動滑鼠看反光</span><span class="h-t">手指滑過看反光</span>　點一下關閉</small></p>`);
       lb.insertAdjacentHTML('beforeend', '<button class="acr-x" aria-label="關閉">×</button>');
     } else { $('img', fig).src = src; $('img', fig).alt = cap; $('p', fig).textContent = cap; }
     lb.hidden = false;
