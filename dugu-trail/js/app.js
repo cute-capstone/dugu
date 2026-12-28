@@ -102,7 +102,8 @@
 
   $('#statMush').textContent = ORDER.length; $('#statMush').dataset.count = ORDER.length;
   const drawn = new Set(SEGS.flatMap(s => s.stages)).size;
-  $$('[data-ver-label]').forEach(el => (el.textContent = window.TRAIL_FULL ? `完整版 ・ ${N} 層（含 ${N - drawn} 層示意）` : `插畫版 ・ 已完成 ${drawn} / ${N} 層`));
+  $$('[data-ver-label]').forEach(el => (el.textContent = drawn === N ? `全 ${N} 層手繪插畫` : window.TRAIL_FULL ? `完整版 ・ ${N} 層（含 ${N - drawn} 層示意）` : `插畫版 ・ 已完成 ${drawn} / ${N} 層`));
+  if (drawn === N) $$('.tb-ver').forEach(el => (el.style.display = 'none'));   // 21 層都畫完：兩個版本內容相同，不用再切換
   $$('[data-count-layers]').forEach(el => { el.dataset.count = N; el.textContent = N; });
 
   /* ---------- 2. 海拔儀刻度 ---------- */

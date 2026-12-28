@@ -70,7 +70,7 @@ window.TRAIL = (function () {
         { e: 'bamboogrove', x: 88, y: 12 },
         { e: 'deadbranch', x: 16, y: 20 }
       ] },
-    { src: 'img/art/art-06.webp', w: 2400, h: 1120, stages: [6], blend: 0.3705,
+    { src: 'img/art/art-06.webp', w: 2400, h: 1120, stages: [6], blend: 0.3446,
       hot: [
         { m: 'leucocoprinus', x: 9, y: 30 },
         { m: 'leucocoprinus', x: 91, y: 34 },
@@ -80,7 +80,7 @@ window.TRAIL = (function () {
         { e: 'brook', x: 20, y: 25 },
         { e: 'sedge', x: 16, y: 60 }
       ] },
-    { src: 'img/art/art-07.webp', w: 2400, h: 1201, stages: [7], blend: 0.3597,
+    { src: 'img/art/art-07.webp', w: 2400, h: 1201, stages: [7], blend: 0.3522,
       trunkTop: [0.355, 0.688],        // 圖片最上緣的樹幹左右邊界（0–1），完整版示意層的樹幹接得上
       hot: [
         { m: 'cornu', x: 10, y: 38 },
@@ -91,7 +91,7 @@ window.TRAIL = (function () {
         { e: 'gorge', x: 74, y: 45 },
         { e: 'gorgefern', x: 4, y: 52 }
       ] },
-    { src: 'img/art/art-08.webp', w: 2400, h: 1120, stages: [8], blend: 0.3607,
+    { src: 'img/art/art-08.webp', w: 2400, h: 1120, stages: [8], blend: 0.3357,
       hot: [
         { m: 'pulvero', x: 26, y: 27 },
         { m: 'pulvero', x: 78, y: 36 },
@@ -100,8 +100,8 @@ window.TRAIL = (function () {
         { e: 'pinebank', x: 80, y: 9 },
         { e: 'oakshrub', x: 12, y: 55 }
       ] },
-    { src: 'img/art/art-09.webp', w: 2400, h: 1120, stages: [9], blend: 0.3,
-      trunkTop: [0.377, 0.672],        // 圖片最上緣的樹幹左右邊界（完整版示意層 10–12 接得上）
+    { src: 'img/art/art-09.webp', w: 2400, h: 1120, stages: [9], blend: 0.2946,
+      trunkTop: [0.377, 0.672],        // 圖片最上緣的樹幹左右邊界
       hot: [
         { m: 'gymnopilus', x: 12, y: 23 },
         { m: 'gymnopilus', x: 89, y: 41 },
@@ -110,6 +110,38 @@ window.TRAIL = (function () {
         { m: 'gymnopilus', x: 33, y: 14, small: 1 },
         { e: 'roadcut', x: 5, y: 16 },
         { e: 'roadshrub', x: 73, y: 22 }
+      ] },
+    // 第 10–12 層：組員接好的兩張圖（10-11頁、11-12頁）由 _tools/split_10_12.py 切出
+    { src: 'img/art/art-10.webp', w: 2400, h: 922, stages: [10], blend: 0.0738,
+      hot: [
+        { m: 'russula', x: 32, y: 47 },
+        { m: 'russula', x: 77, y: 55 },
+        { m: 'russula', x: 92, y: 27 },
+        { m: 'russula', x: 8, y: 54, small: 1 },
+        { e: 'seedlings', x: 9, y: 24 },
+        { e: 'mossbank', x: 73, y: 29 }
+      ] },
+    { src: 'img/art/art-11.webp', w: 2400, h: 894, stages: [11], blend: 0.0761,
+      hot: [
+        { m: 'entoloma', x: 58, y: 37 },
+        { m: 'entoloma', x: 22, y: 65 },
+        { m: 'entoloma', x: 78, y: 55 },
+        { m: 'entoloma', x: 8, y: 83, small: 1 },
+        { m: 'entoloma', x: 94, y: 74, small: 1 },
+        { e: 'gaptrack', x: 20, y: 26 },
+        { e: 'gapshrub', x: 89, y: 29 }
+      ] },
+    { src: 'img/art/art-12.webp', w: 2400, h: 1111, stages: [12], blend: 0.0756,
+      hot: [
+        { m: 'omphalotus', x: 52, y: 42 },
+        { m: 'omphalotus', x: 84, y: 43 },
+        { m: 'omphalotus', x: 28, y: 74 },
+        { m: 'omphalotus', x: 19, y: 65, small: 1 },
+        { m: 'omphalotus', x: 77, y: 62, small: 1 },
+        { m: 'omphalotus', x: 10, y: 78, small: 1 },
+        { m: 'omphalotus', x: 91, y: 77, small: 1 },
+        { e: 'beechlog', x: 91, y: 26 },
+        { e: 'beechtwig', x: 60, y: 80 }
       ] },
     { src: 'img/art/art-13.webp', w: 2400, h: 1008, stages: [13], blend: 0.0992,
       trunkBottom: [0.2, 0.75],        // 圖片最下緣的樹幹左右邊界
@@ -580,6 +612,15 @@ window.TRAIL = (function () {
     // 第 9 張：林道邊坡
     roadcut: { name: '林道邊坡', tag: '地景', rel: ['gymnopilus'], text: '開路切出的邊坡露出一層層土壤，埋在土裡的樹根與木頭慢慢腐朽，正是橘黃裸傘分解木材、長出菇來的地方。' },
     roadshrub: { name: '邊坡灌叢', tag: '植物', rel: ['gymnopilus'], text: '林道兩側陽光較多，灌叢長得茂密。亮橘色的橘黃裸傘常一大簇長在灌叢底下的腐木上，顏色討喜卻有毒。' },
+    // 第 10 張：樟櫟林
+    seedlings: { name: '林下小樹苗', tag: '植物', rel: ['russula'], text: '大樹底下冒出一棵棵小樹苗。毒紅菇和樹根形成菌根共生，菌絲把水分與養分帶給樹，樹再分一些糖給它。' },
+    mossbank: { name: '苔蘚草坡', tag: '地景', rel: ['russula'], text: '潮濕的草坡長滿苔蘚。毒紅菇喜歡這種地方，鮮紅的菌傘在一片綠色裡很搶眼，漂亮卻不能吃。' },
+    // 第 11 張：殘株林隙
+    gaptrack: { name: '林間獸徑', tag: '動物', rel: ['entoloma'], text: '泥土上留著一串串腳印。動物經過時腳上會沾到孢子，把菇類的下一代帶到別的地方。' },
+    gapshrub: { name: '林隙灌叢', tag: '植物', rel: ['entoloma'], text: '樹倒下後陽光照進來，灌叢很快長滿空地。灰白色的毒粉褶菌半藏在葉子後面，外形普通，更容易被當成食用菇。' },
+    // 第 12 張：倒木林床
+    beechlog: { name: '闊葉樹倒木', tag: '地景', rel: ['omphalotus'], text: '倒下的闊葉樹慢慢腐朽，月夜茸靠分解木頭取得養分，常一層層疊著長在枯木上。' },
+    beechtwig: { name: '枯枝新芽', tag: '植物', rel: ['omphalotus'], text: '細枝上還留著芽和幾片黃葉。月夜茸多在秋天出現，樣子像香菇或平菇，採菇時很容易認錯。' },
     // 第 13 張：落葉坡地
     soilcut: { name: '林下土層', tag: '地景', rel: ['phalloides'], text: '剖開地面，落葉下是富含腐植質的黑土。毒鵝膏的菌絲在土裡和樹根相連，地面上只看得到長出來的菇。' },
     rootlitter: { name: '落葉草坡', tag: '植物', rel: ['phalloides'], text: '樹下的落葉與草叢替地面保濕。毒鵝膏長大後菌傘張開，基部還留著像杯子一樣的菌托。' },
