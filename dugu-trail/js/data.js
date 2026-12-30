@@ -131,7 +131,7 @@ window.TRAIL = (function () {
         { e: 'gaptrack', x: 20, y: 26 },
         { e: 'gapshrub', x: 89, y: 29 }
       ] },
-    { src: 'img/art/art-12.webp', w: 2400, h: 1111, stages: [12], blend: 0.0756,
+    { src: 'img/art/art-12.webp?v=1230', w: 2400, h: 1111, stages: [12], blend: 0.0612,
       hot: [
         { m: 'omphalotus', x: 52, y: 42 },
         { m: 'omphalotus', x: 84, y: 43 },
@@ -143,14 +143,19 @@ window.TRAIL = (function () {
         { e: 'beechlog', x: 91, y: 26 },
         { e: 'beechtwig', x: 60, y: 80 }
       ] },
-    { src: 'img/art/art-13.webp', w: 2400, h: 1008, stages: [13], blend: 0.0992,
-      trunkBottom: [0.2, 0.75],        // 圖片最下緣的樹幹左右邊界
+    { src: 'img/art/art-13.webp?v=1230', w: 2400, h: 1050, stages: [13], blend: 0.08,      // 2026-12-30 換成 12-13頁.png 的新畫
+      trunkBottom: [0.375, 0.655],     // 圖片最下緣的樹幹左右邊界
       hot: [
-        { m: 'phalloides', x: 80, y: 40 },
-        { m: 'phalloides', x: 17, y: 60 },
-        { m: 'phalloides', x: 93, y: 64, small: 1 },
-        { e: 'soilcut', x: 8, y: 44 },
-        { e: 'rootlitter', x: 12, y: 20 }
+        { m: 'phalloides', x: 37, y: 44 },
+        { m: 'phalloides', x: 9, y: 68 },
+        { m: 'phalloides', x: 6, y: 35, small: 1 },
+        { m: 'phalloides', x: 17, y: 48, small: 1 },
+        { m: 'phalloides', x: 81, y: 70, small: 1 },
+        { m: 'phalloides', x: 95, y: 58, small: 1 },
+        { e: 'soilcut', x: 30, y: 21 },
+        { e: 'rootlitter', x: 73, y: 93 },
+        { e: 'mossrock', x: 80, y: 9 },
+        { e: 'deadlog', x: 27, y: 72 }
       ] },
     { src: 'img/art/art-14.webp', w: 2400, h: 984, stages: [14], blend: 0.1016,
       hot: [
@@ -624,6 +629,8 @@ window.TRAIL = (function () {
     // 第 13 張：落葉坡地
     soilcut: { name: '林下土層', tag: '地景', rel: ['phalloides'], text: '剖開地面，落葉下是富含腐植質的黑土。毒鵝膏的菌絲在土裡和樹根相連，地面上只看得到長出來的菇。' },
     rootlitter: { name: '落葉草坡', tag: '植物', rel: ['phalloides'], text: '樹下的落葉與草叢替地面保濕。毒鵝膏長大後菌傘張開，基部還留著像杯子一樣的菌托。' },
+    mossrock: { name: '地衣石塊', tag: '地景', rel: ['phalloides'], text: '石頭上長著一片片黃綠色的地衣。霧林帶水氣多，石縫積滿落葉，底下的土壤能一直保持潮濕。' },
+    deadlog: { name: '林下枯木', tag: '地景', rel: ['phalloides'], text: '倒下的枯木長出苔蘚，慢慢變回土壤。毒鵝膏不長在木頭上，它從旁邊的土裡冒出來，菌絲和活著的樹根相連。' },
     leafbed: { name: '厚落葉層', tag: '植物', rel: ['nitidum'], text: '一層層落葉被真菌慢慢分解。光澤粉褶菌就從葉堆裡冒出，藍灰色的菌傘在落葉間特別顯眼。' },
     slope: { name: '大樹土坡', tag: '地景', rel: ['nitidum'], text: '大樹根部隆起的土坡排水好又保濕，是許多菇類與樹根交換養分的地方。' },
     // 第 15 張：岩坡草甸
