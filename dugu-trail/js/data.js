@@ -112,7 +112,7 @@ window.TRAIL = (function () {
         { e: 'roadshrub', x: 73, y: 22 }
       ] },
     // 第 10–12 層：組員接好的兩張圖（10-11頁、11-12頁）由 _tools/split_10_12.py 切出
-    { src: 'img/art/art-10.webp', w: 2400, h: 922, stages: [10], blend: 0.0738,
+    { src: 'img/art/art-10.webp?v=0102', w: 2400, h: 923, stages: [10], blend: 0.0738,
       hot: [
         { m: 'russula', x: 32, y: 47 },
         { m: 'russula', x: 77, y: 55 },
@@ -121,7 +121,7 @@ window.TRAIL = (function () {
         { e: 'seedlings', x: 9, y: 24 },
         { e: 'mossbank', x: 73, y: 29 }
       ] },
-    { src: 'img/art/art-11.webp', w: 2400, h: 894, stages: [11], blend: 0.0761,
+    { src: 'img/art/art-11.webp?v=0102', w: 2400, h: 894, stages: [11], blend: 0.0761,
       hot: [
         { m: 'entoloma', x: 58, y: 37 },
         { m: 'entoloma', x: 22, y: 65 },
@@ -131,7 +131,7 @@ window.TRAIL = (function () {
         { e: 'gaptrack', x: 20, y: 26 },
         { e: 'gapshrub', x: 89, y: 29 }
       ] },
-    { src: 'img/art/art-12.webp?v=1230', w: 2400, h: 1111, stages: [12], blend: 0.0612,
+    { src: 'img/art/art-12.webp?v=0102', w: 2400, h: 1111, stages: [12], blend: 0.0612,
       hot: [
         { m: 'omphalotus', x: 52, y: 42 },
         { m: 'omphalotus', x: 84, y: 43 },
@@ -143,7 +143,7 @@ window.TRAIL = (function () {
         { e: 'beechlog', x: 91, y: 26 },
         { e: 'beechtwig', x: 60, y: 80 }
       ] },
-    { src: 'img/art/art-13.webp?v=1230', w: 2400, h: 1050, stages: [13], blend: 0.08,      // 2026-12-30 換成 12-13頁.png 的新畫
+    { src: 'img/art/art-13.webp?v=0102', w: 2400, h: 1050, stages: [13], blend: 0.0648,      // 2026-12-30 換成 12-13頁.png 的新畫
       trunkBottom: [0.375, 0.655],     // 圖片最下緣的樹幹左右邊界
       hot: [
         { m: 'phalloides', x: 37, y: 44 },
@@ -157,51 +157,51 @@ window.TRAIL = (function () {
         { e: 'mossrock', x: 80, y: 9 },
         { e: 'deadlog', x: 27, y: 72 }
       ] },
-    { src: 'img/art/art-14.webp', w: 2400, h: 984, stages: [14], blend: 0.1016,
+    { src: 'img/art/art-14.webp?v=0102', w: 2400, h: 838, stages: [14], blend: 0.0811,      // 2027-01-02 換成接好的新圖
       hot: [
-        { m: 'nitidum', x: 6, y: 64 },
-        { m: 'nitidum', x: 16, y: 52 },
-        { m: 'nitidum', x: 77, y: 62 },
-        { m: 'nitidum', x: 86, y: 66, small: 1 },
-        { m: 'nitidum', x: 24, y: 58, small: 1 },
-        { m: 'nitidum', x: 83, y: 24, small: 1 },
-        { m: 'nitidum', x: 95, y: 40, small: 1 },
-        { e: 'leafbed', x: 14, y: 86 },
-        { e: 'slope', x: 8, y: 22 }
+        { m: 'nitidum', x: 73, y: 39 },
+        { m: 'nitidum', x: 17, y: 35 },
+        { m: 'nitidum', x: 5, y: 33 },
+        { m: 'nitidum', x: 28, y: 57, small: 1 },
+        { m: 'nitidum', x: 87, y: 57, small: 1 },
+        { m: 'nitidum', x: 94, y: 53, small: 1 },
+        { e: 'leafbed', x: 33, y: 88 },
+        { e: 'slope', x: 80, y: 12 }
       ] },
-    { src: 'img/art/art-15.webp', w: 2400, h: 1016, stages: [15], blend: 0.0984,
+    { src: 'img/art/art-15.webp?v=0102', w: 2400, h: 948, stages: [15], blend: 0.0717,      // 2027-01-02 換成接好的新圖
       hot: [
-        { m: 'virosa', x: 14, y: 42 },
-        { m: 'virosa', x: 25, y: 66 },
-        { m: 'virosa', x: 87, y: 44 },
-        { m: 'virosa', x: 80, y: 64, small: 1 },
-        { m: 'virosa', x: 93, y: 74, small: 1 },
-        { m: 'virosa', x: 4, y: 14, small: 1 },
-        { e: 'weasel', x: 83, y: 30 },
-        { e: 'whitebloom', x: 20, y: 84 }
+        { m: 'virosa', x: 7, y: 50 },
+        { m: 'virosa', x: 15, y: 26 },
+        { m: 'virosa', x: 39, y: 69 },
+        { m: 'virosa', x: 69, y: 57 },
+        { m: 'virosa', x: 61, y: 40, small: 1 },
+        { m: 'virosa', x: 90, y: 35, small: 1 },
+        { m: 'virosa', x: 95, y: 60, small: 1 },
+        { m: 'virosa', x: 47, y: 11, small: 1 },
+        { e: 'whitebloom', x: 78, y: 83 }
       ] },
-    { src: 'img/art/art-16.webp', w: 2400, h: 944, stages: [16], blend: 0.1059,
+    { src: 'img/art/art-16.webp?v=0102', w: 2400, h: 1050, stages: [16], blend: 0.0648,      // 2027-01-02 換成接好的新圖
       hot: [
-        { m: 'verna', x: 25, y: 26 },
-        { m: 'verna', x: 11, y: 52 },
-        { m: 'verna', x: 80, y: 68 },
-        { m: 'verna', x: 5, y: 74, small: 1 },
-        { m: 'verna', x: 86, y: 85, small: 1 },
-        { e: 'mixedwood', x: 86, y: 28 },
-        { e: 'mossrock', x: 22, y: 82 }
+        { m: 'verna', x: 65, y: 19 },
+        { m: 'verna', x: 87, y: 48 },
+        { m: 'verna', x: 36, y: 53 },
+        { m: 'verna', x: 11, y: 48 },
+        { m: 'verna', x: 58, y: 16, small: 1 },
+        { e: 'weasel', x: 91, y: 9 },
+        { e: 'mixedwood', x: 17, y: 28 },
+        { e: 'whitebloom', x: 80, y: 79 }
       ] },
-    { src: 'img/art/art-17.webp', w: 2400, h: 848, stages: [17], blend: 0.0825,
+    { src: 'img/art/art-17.webp?v=0102', w: 2400, h: 1016, stages: [17], blend: 0.1969,      // 2027-01-02 換成接好的新圖
       hot: [
-        { m: 'inocybe', x: 21, y: 60 },
-        { m: 'inocybe', x: 83, y: 32 },
-        { m: 'inocybe', x: 69, y: 52 },
-        { m: 'inocybe', x: 8, y: 78, small: 1 },
-        { m: 'inocybe', x: 95, y: 42, small: 1 },
-        { m: 'inocybe', x: 91, y: 64, small: 1 },
-        { e: 'hemlock', x: 10, y: 22 },
-        { e: 'groundcover', x: 72, y: 85 }
+        { m: 'inocybe', x: 11, y: 35 },
+        { m: 'inocybe', x: 38, y: 42 },
+        { m: 'inocybe', x: 72, y: 22 },
+        { m: 'inocybe', x: 88, y: 54 },
+        { m: 'inocybe', x: 58, y: 72, small: 1 },
+        { e: 'bigbough', x: 34, y: 54 },
+        { e: 'groundcover', x: 81, y: 84 }
       ] },
-    { src: 'img/art/art-18.webp', w: 2400, h: 904, stages: [18], blend: 0.0996,
+    { src: 'img/art/art-18.webp?v=0102', w: 2400, h: 904, stages: [18], blend: 0.0996,
       hot: [
         { m: 'gyromitra', x: 77, y: 45 },
         { m: 'gyromitra', x: 6, y: 63 },
@@ -634,13 +634,12 @@ window.TRAIL = (function () {
     leafbed: { name: '厚落葉層', tag: '植物', rel: ['nitidum'], text: '一層層落葉被真菌慢慢分解。光澤粉褶菌就從葉堆裡冒出，藍灰色的菌傘在落葉間特別顯眼。' },
     slope: { name: '大樹土坡', tag: '地景', rel: ['nitidum'], text: '大樹根部隆起的土坡排水好又保濕，是許多菇類與樹根交換養分的地方。' },
     // 第 15 張：岩坡草甸
-    weasel: { name: '黃鼠狼', tag: '動物', rel: ['virosa'], text: '黃鼠狼在土坡與岩縫間穿梭覓食。動物走過時會帶著孢子移動，幫菇類把下一代散播到別處。' },
-    whitebloom: { name: '岩間草甸', tag: '植物', rel: ['virosa'], text: '岩塊之間長滿開白花的草叢，潔白的鱗柄白鵝膏從草叢間撐起白傘，外表乾淨，卻是劇毒。' },
+    weasel: { name: '黃鼠狼', tag: '動物', rel: ['verna'], text: '黃鼠狼在土坡與岩縫間穿梭覓食。動物走過時會帶著孢子移動，幫菇類把下一代散播到別處。' },
+    whitebloom: { name: '岩間草甸', tag: '植物', rel: ['virosa', 'verna'], text: '岩塊之間長滿開白花的草叢，潔白的鵝膏菌從草叢間撐起白傘，外表乾淨，卻是劇毒。' },
     // 第 16 張：針闊葉混合林
     mixedwood: { name: '針闊葉混合林', tag: '植物', rel: ['verna'], text: '針葉樹與闊葉樹混生，地面富含腐植質。白毒鵝膏與樹根形成菌根，彼此交換養分。' },
-    mossrock: { name: '苔蘚岩塊', tag: '地景', rel: ['verna'], text: '長滿苔蘚的岩塊保住了林地的濕氣，溫暖潮濕的季節，白色鵝膏就在岩邊冒出。' },
-    // 第 17 張：鐵杉林
-    hemlock: { name: '鐵杉林', tag: '植物', rel: ['inocybe'], text: '鐵杉林下的地面潮濕、富含腐植質，汙白絲蓋傘與樹木形成菌根共生。' },
+    // 第 17 張：大樹分枝
+    bigbough: { name: '大樹枝幹', tag: '植物', rel: ['inocybe'], text: '大樹在這裡分枝，枝葉替林下擋住陽光，落葉再回到土裡。汙白絲蓋傘的菌絲和樹根相連，彼此交換養分。' },
     groundcover: { name: '林下灌叢', tag: '植物', rel: ['inocybe'], text: '林下低矮的灌叢替小型菇類遮陽保濕，鐘形的白色小菇常一朵朵藏在葉叢間。' },
     // 第 18 張：冷杉林
     firs: { name: '冷杉林', tag: '植物', rel: ['gyromitra'], text: '海拔兩千五百公尺上下的冷杉林，春雪融化後土壤潮濕，鹿花菌就在林地邊緣出現。' },
