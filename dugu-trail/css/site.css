@@ -150,7 +150,7 @@ body.at-ground .panel, body.at-summit .panel { opacity: 0; transform: translateX
 .sm-mt-l { left: 0; width: min(46vw, 720px); }
 .sm-mt-r { right: 0; width: min(52vw, 860px); }
 /* 雁群：遠、中、近三層，大小與快慢不同；每隻在群裡各自慢慢漂動，沿弧線由左下飛入。
-   翅膀是 16 格連續圖（_tools/goose_flap.py，由組員手繪的雁彎曲而成），拍四下、滑翔一下。走到山頂才開始飛（#summit.fly） */
+   翅膀是 32 格 × 8 級力道的連續圖（_tools/goose_flap.py，由組員手繪的雁彎曲而成），節奏由 app.js 的 flyGeese 控制。走到山頂才開始飛（#summit.fly） */
 .sm-flock { position: absolute; inset: 0; overflow: hidden; }
 .sm-skein { --r: 1; position: absolute; left: 0; width: 11em; height: 4.5em; transform: translate(-14em, 0); }
 .summit.fly .sm-skein { animation: var(--kf) var(--dur) var(--dl) linear infinite backwards; will-change: transform; }
@@ -158,12 +158,12 @@ body.at-ground .panel, body.at-summit .panel { opacity: 0; transform: translateX
 .sm-skein.mid { top: 8%; font-size: 4.5vh; --kf: smMid; --dur: 41s; --dl: .2s; opacity: .94; }
 .sm-skein.near { top: 7%; font-size: 6.3vh; --kf: smNear; --dur: 31s; --dl: 5.5s; }
 .sm-skein i { position: absolute; width: 1.26em; aspect-ratio: 190 / 211; animation: smDriftG var(--t) ease-in-out infinite alternate; animation-delay: var(--bd); }
-.sm-skein b { position: absolute; inset: 0; transform: scale(var(--z)); background: url(../img/summit/goose-flap.webp) 26.6667% 0 / 1600% 100%; animation: smFlap var(--fl) infinite; animation-delay: var(--bd); }
+.sm-skein b { position: absolute; inset: 0; will-change: transform; }
+.summit.fly .sm-skein b { background: url(../img/summit/goose-flap.webp?v=3) 0 0 / 3200% 800% no-repeat; }
 @keyframes smFar { 0% { transform: translate(-12em, 7vh) rotate(-3deg); } 40% { transform: translate(38vw, 2vh) rotate(-1deg); } 70% { transform: translate(70vw, -1vh); } 100% { transform: translate(112vw, 1vh) rotate(2deg); } }
 @keyframes smMid { 0% { transform: translate(-12em, calc(24vh * var(--r))) rotate(calc(-9deg * var(--r))); } 22% { transform: translate(14vw, calc(11vh * var(--r))) rotate(calc(-8deg * var(--r))); } 48% { transform: translate(44vw, calc(1vh * var(--r))) rotate(calc(-3deg * var(--r))); } 74% { transform: translate(76vw, calc(-2vh * var(--r))) rotate(calc(1deg * var(--r))); } 100% { transform: translate(116vw, calc(3vh * var(--r))) rotate(calc(4deg * var(--r))); } }
 @keyframes smNear { 0% { transform: translate(-8em, calc(32vh * var(--r))) rotate(calc(-12deg * var(--r))); } 20% { transform: translate(9vw, calc(19vh * var(--r))) rotate(calc(-11deg * var(--r))); } 45% { transform: translate(40vw, calc(4vh * var(--r))) rotate(calc(-6deg * var(--r))); } 70% { transform: translate(76vw, calc(-1vh * var(--r))) rotate(calc(-1deg * var(--r))); } 90%, 100% { transform: translate(112vw, calc(-4vh * var(--r))) rotate(calc(-2deg * var(--r))); } }
 @keyframes smDriftG { from { transform: translate(calc(var(--dx) * -1), var(--dy)) rotate(-2deg); } to { transform: translate(var(--dx), calc(var(--dy) * -1)) rotate(2.5deg); } }
-@keyframes smFlap { 0% { background-position: 26.6667% 0; animation-timing-function: steps(64); } 74%, 100% { background-position: 453.3333% 0; } }
 .summit-in { position: relative; max-width: 720px; z-index: 3; }
 .summit-in, .sm-group { pointer-events: auto; }
 .summit .kicker { opacity: 1; color: #fffaf0; font-size: 14px; letter-spacing: .3em; }

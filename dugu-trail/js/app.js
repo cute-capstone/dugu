@@ -848,8 +848,32 @@
   }
   function openDex() { renderDex(); dex.hidden = false; dexOpen = true; requestAnimationFrame(() => dex.classList.add('on')); }
   function closeDex() { dex.classList.remove('on'); dexOpen = false; setTimeout(() => { if (!dexOpen) dex.hidden = true; }, 400); }
+  // 雁群拍翅：橫向 32 格＝拍一下，縱向 8 級＝力道（0 滑翔、7 用力拍）。
+  // 每隻各有節奏：拍幾下 → 慢慢收力滑翔 → 再加力；身體隨翅膀下壓而抬高
+  const geese = $$('.sm-skein b').map((el, i) => {
+    const sk = el.closest('.sm-skein').classList, R = (a, b) => a + Math.random() * (b - a);
+    return { el, z: el.style.getPropertyValue('--z') || 1, ph: R(0, 6.28), hz: (sk.contains('near') ? 1.2 : sk.contains('mid') ? 1.4 : 1.65) * R(.92, 1.08),
+      amp: R(.3, 1), to: R(.85, 1), left: R(.5, 5), R, key: '' };
+  });
+  let geeseRaf = 0, geeseT = 0;
+  function flyGeese(now) {
+    const dt = Math.min(.05, (now - (geeseT || now)) / 1000); geeseT = now;
+    geese.forEach(g => {
+      if ((g.left -= dt) < 0) { const glide = g.to > .3; g.to = glide ? g.R(0, .12) : g.R(.82, 1); g.left = glide ? g.R(1.1, 2.4) : g.R(3, 6.5); }
+      g.amp += (g.to - g.amp) * (1 - Math.exp(-dt * (g.to > g.amp ? 4.2 : 2.6)));
+      g.ph = (g.ph + dt * 6.283 * g.hz * (.5 + .5 * g.amp)) % 6.283;
+      const c = Math.floor(g.ph / 6.2832 * 32) % 32, r = Math.round(g.amp * 7), key = c + '/' + r;
+      if (key !== g.key) { g.key = key; g.el.style.backgroundPosition = `${(c / 31 * 100).toFixed(3)}% ${(r / 7 * 100).toFixed(3)}%`; }
+      g.el.style.transform = `translateY(${(Math.cos(g.ph - .5) * .055 * g.amp).toFixed(4)}em) rotate(${(Math.sin(g.ph - .5) * 1.6 * g.amp).toFixed(2)}deg) scale(${g.z})`;
+    });
+    geeseRaf = requestAnimationFrame(flyGeese);
+  }
   // 看得到山頂天空時雁群才起飛；離開後重來，每次登頂都會看到牠們飛進來
-  new IntersectionObserver(es => $('#summit').classList.toggle('fly', es[0].isIntersecting), { threshold: .3 }).observe($('.summit-in'));
+  new IntersectionObserver(es => {
+    const on = es[es.length - 1].isIntersecting;
+    $('#summit').classList.toggle('fly', on); cancelAnimationFrame(geeseRaf); geeseT = 0;
+    if (on && !reduce) geeseRaf = requestAnimationFrame(flyGeese);
+  }, { threshold: .3 }).observe($('.summit-in'));
   function renderSummit() {
     const got = ORDER.filter(m => found.has(m.id));
     const left = ORDER.length - got.length;
