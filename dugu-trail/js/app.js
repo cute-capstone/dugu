@@ -848,8 +848,9 @@
     $('#sumLine').innerHTML = !got.length ? `沿途的 ${ORDER.length} 種菇還是剪影，點一下就能走去找它` : left ? `你找到 <i>${got.length}</i> 種，還有 ${left} 種沒入鏡，點剪影走去找它` : `${ORDER.length} 種全部到齊`;
     // 兩排站位：大致依海拔由左到右，前後排交錯
     const one = m => { const ok = found.has(m.id), st = STAGES[m.stage - 1];
-      return `<button class="sm-m${ok ? '' : ' off'}" ${ok ? `data-open="${m.id}"` : `data-go="${m.stage}"`} aria-label="${ok ? m.name : `還沒發現的菇，在第 ${m.stage} 層${st.name}`}"><img src="img/mush/${m.id}.webp" alt=""><span>${ok ? m.name : `第 ${m.stage} 層`}</span></button>`; };
-    const row = k => ORDER.filter((m, i) => i % 2 === k).map(one).join('');
+      return `<button class="sm-m${ok ? '' : ' off'}" ${ok ? `data-open="${m.id}"` : `data-go="${m.stage}"`} style="--w:${(5 + (m.stage * 1.37) % 3).toFixed(1)}s;--wd:${(-(m.stage * .83) % 5).toFixed(1)}s" aria-label="${ok ? m.name : `還沒發現的菇，在第 ${m.stage} 層${st.name}`}"><img src="img/mush/${m.id}.webp" alt=""><span>${ok ? m.name : `第 ${m.stage} 層`}</span></button>`; };
+    // 每排再分兩段：電腦併成一排、手機各自一排；每一排前面都有雲遮住根部
+    const row = k => { const a = ORDER.filter((m, i) => i % 2 === k).map(one); return `<div class="sm-line">${a.slice(0, 5).join('')}</div><div class="sm-line">${a.slice(5).join('')}</div>`; };
     $('#summitDex').innerHTML = `<div class="sm-row back">${row(0)}</div><div class="sm-row front">${row(1)}</div>`;
   }
   let toastTimer;
