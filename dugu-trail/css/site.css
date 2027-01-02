@@ -149,16 +149,21 @@ body.at-ground .panel, body.at-summit .panel { opacity: 0; transform: translateX
 .sm-mt { position: absolute; bottom: 0; height: auto; -webkit-mask-image: linear-gradient(#000 76%, transparent 99%); mask-image: linear-gradient(#000 76%, transparent 99%); }
 .sm-mt-l { left: 0; width: min(46vw, 720px); }
 .sm-mt-r { right: 0; width: min(52vw, 860px); }
-/* 雁群：整群一起由左飛到右，隊形才不會散；翅膀是 16 格連續圖（_tools/goose_flap.py，由組員手繪的雁彎曲而成） */
+/* 雁群：遠、中、近三層，大小與快慢不同；每隻在群裡各自慢慢漂動，沿弧線由左下飛入。
+   翅膀是 16 格連續圖（_tools/goose_flap.py，由組員手繪的雁彎曲而成），拍四下、滑翔一下。走到山頂才開始飛（#summit.fly） */
 .sm-flock { position: absolute; inset: 0; overflow: hidden; }
-.sm-skein { position: absolute; left: 0; width: 9em; height: 5em; animation: smCross var(--dur) linear infinite; animation-delay: var(--dl); will-change: transform; }
-.sm-skein.k1 { top: 7.5%; font-size: 5.7vh; --dur: 44s; --dl: -11s; }
-.sm-skein.k2 { top: 15%; font-size: 3.9vh; --dur: 58s; --dl: -42s; opacity: .9; }
-.sm-skein i { position: absolute; width: 1.26em; aspect-ratio: 190 / 211; animation: smBob var(--bo) ease-in-out infinite alternate; animation-delay: var(--bd); }
-.sm-skein b { position: absolute; inset: 0; transform: scale(var(--z)); background: url(../img/summit/goose-flap.webp) 0 0 / 1600% 100%; animation: smFlap var(--fl) steps(16) infinite; animation-delay: var(--bd); }
-@keyframes smCross { 0% { transform: translate(-9em, 2vh); } 50% { transform: translate(calc(50vw - 4.5em), -2vh); } 100% { transform: translate(100vw, 1vh); } }
-@keyframes smBob { from { translate: -.1em -.08em; rotate: -1.5deg; } to { translate: .12em .1em; rotate: 1.5deg; } }
-@keyframes smFlap { to { background-position: 106.6667% 0; } }
+.sm-skein { --r: 1; position: absolute; left: 0; width: 11em; height: 4.5em; transform: translate(-14em, 0); }
+.summit.fly .sm-skein { animation: var(--kf) var(--dur) var(--dl) linear infinite backwards; will-change: transform; }
+.sm-skein.far { top: 13%; font-size: 2.7vh; --kf: smFar; --dur: 64s; --dl: -24s; opacity: .72; }
+.sm-skein.mid { top: 8%; font-size: 4.5vh; --kf: smMid; --dur: 41s; --dl: .2s; opacity: .94; }
+.sm-skein.near { top: 7%; font-size: 6.3vh; --kf: smNear; --dur: 31s; --dl: 5.5s; }
+.sm-skein i { position: absolute; width: 1.26em; aspect-ratio: 190 / 211; animation: smDriftG var(--t) ease-in-out infinite alternate; animation-delay: var(--bd); }
+.sm-skein b { position: absolute; inset: 0; transform: scale(var(--z)); background: url(../img/summit/goose-flap.webp) 26.6667% 0 / 1600% 100%; animation: smFlap var(--fl) infinite; animation-delay: var(--bd); }
+@keyframes smFar { 0% { transform: translate(-12em, 7vh) rotate(-3deg); } 40% { transform: translate(38vw, 2vh) rotate(-1deg); } 70% { transform: translate(70vw, -1vh); } 100% { transform: translate(112vw, 1vh) rotate(2deg); } }
+@keyframes smMid { 0% { transform: translate(-12em, calc(24vh * var(--r))) rotate(calc(-9deg * var(--r))); } 22% { transform: translate(14vw, calc(11vh * var(--r))) rotate(calc(-8deg * var(--r))); } 48% { transform: translate(44vw, calc(1vh * var(--r))) rotate(calc(-3deg * var(--r))); } 74% { transform: translate(76vw, calc(-2vh * var(--r))) rotate(calc(1deg * var(--r))); } 100% { transform: translate(116vw, calc(3vh * var(--r))) rotate(calc(4deg * var(--r))); } }
+@keyframes smNear { 0% { transform: translate(-8em, calc(32vh * var(--r))) rotate(calc(-12deg * var(--r))); } 20% { transform: translate(9vw, calc(19vh * var(--r))) rotate(calc(-11deg * var(--r))); } 45% { transform: translate(40vw, calc(4vh * var(--r))) rotate(calc(-6deg * var(--r))); } 70% { transform: translate(76vw, calc(-1vh * var(--r))) rotate(calc(-1deg * var(--r))); } 90%, 100% { transform: translate(112vw, calc(-4vh * var(--r))) rotate(calc(-2deg * var(--r))); } }
+@keyframes smDriftG { from { transform: translate(calc(var(--dx) * -1), var(--dy)) rotate(-2deg); } to { transform: translate(var(--dx), calc(var(--dy) * -1)) rotate(2.5deg); } }
+@keyframes smFlap { 0% { background-position: 26.6667% 0; animation-timing-function: steps(64); } 74%, 100% { background-position: 453.3333% 0; } }
 .summit-in { position: relative; max-width: 720px; z-index: 3; }
 .summit-in, .sm-group { pointer-events: auto; }
 .summit .kicker { opacity: 1; color: #fffaf0; font-size: 14px; letter-spacing: .3em; }
@@ -194,7 +199,7 @@ body.at-summit #frost { opacity: .12 !important; }
   body.at-summit .rail { opacity: 0; pointer-events: none; }
   .summit-in { padding-top: 14px; } .sm-photo { margin-top: 14px; padding-bottom: 76px; } .sm-sea-f { top: calc(100% - 140px); } .sm-photo .hand-note { bottom: 20px; font-size: 12.5px; }
   .sm-mt-l { width: 62vw; bottom: 12%; } .sm-mt-r { width: 78vw; bottom: 12%; }
-  .sm-skein.k1 { top: 7.5%; font-size: 3.7vh; } .sm-skein.k2 { top: 16%; font-size: 2.8vh; }
+  .sm-skein { --r: .3; } .sm-skein.far { top: 15%; font-size: 1.9vh; } .sm-skein.mid { top: 9%; font-size: 2.8vh; } .sm-skein.near { top: 7.5%; font-size: 3.9vh; }
   .summit-p { font-size: 15px; }
   .sm-row { flex-wrap: wrap; } .sm-row.front { margin-top: 0; }
   .sm-row { display: block; } .sm-row.back::after, .sm-row.front::after { content: none; }
@@ -206,7 +211,7 @@ body.at-summit #frost { opacity: .12 !important; }
   .sm-cap { font-size: 13.5px; gap: 2px 10px; border-radius: 18px; }
 }
 @media (min-width: 761px) and (max-height: 760px) { .summit { padding-top: 66px; } .summit-p { font-size: 15px; line-height: 1.65; } .summit-cta { margin-top: 12px; } .sm-photo { margin-top: 12px; padding-bottom: 62px; } .sm-photo .hand-note { bottom: 12px; } .sm-sea-f { top: calc(100% - 150px); } }
-@media (prefers-reduced-motion: reduce) { .sm-sea, .sm-skein, .sm-skein i, .sm-skein b, .sm-m img { animation: none; } .sm-skein.k1 { left: 8%; } .sm-skein.k2 { left: 72%; } }
+@media (prefers-reduced-motion: reduce) { .sm-sea, .summit.fly .sm-skein, .sm-skein i, .sm-skein b, .sm-m img { animation: none; } .sm-skein { transform: none; } .sm-skein.far { left: 70%; } .sm-skein.mid { left: 10%; } .sm-skein.near { display: none; } }
 
 .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; padding: 13px 24px; font-size: 15px; font-weight: 700; letter-spacing: .1em; border: 0; transition: transform .25s var(--ease), box-shadow .25s; }
 .btn:hover { transform: translateY(-2px); }

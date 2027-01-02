@@ -848,6 +848,8 @@
   }
   function openDex() { renderDex(); dex.hidden = false; dexOpen = true; requestAnimationFrame(() => dex.classList.add('on')); }
   function closeDex() { dex.classList.remove('on'); dexOpen = false; setTimeout(() => { if (!dexOpen) dex.hidden = true; }, 400); }
+  // 看得到山頂天空時雁群才起飛；離開後重來，每次登頂都會看到牠們飛進來
+  new IntersectionObserver(es => $('#summit').classList.toggle('fly', es[0].isIntersecting), { threshold: .3 }).observe($('.summit-in'));
   function renderSummit() {
     const got = ORDER.filter(m => found.has(m.id));
     const left = ORDER.length - got.length;
