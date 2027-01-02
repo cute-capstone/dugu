@@ -844,8 +844,13 @@
   function closeDex() { dex.classList.remove('on'); dexOpen = false; setTimeout(() => { if (!dexOpen) dex.hidden = true; }, 400); }
   function renderSummit() {
     const got = ORDER.filter(m => found.has(m.id));
-    $('#sumFound').textContent = got.length;
-    $('#summitDex').innerHTML = got.length ? got.map(m => `<button data-open="${m.id}" style="--c:${m.color}"><i></i>${m.name}</button>`).join('') : '<span class="none">還沒有點開任何菇——回到山腳再走一次吧。</span>';
+    const left = ORDER.length - got.length;
+    $('#sumLine').innerHTML = !got.length ? `沿途的 ${ORDER.length} 種菇還是剪影，點一下就能走去找它` : left ? `你找到 <i>${got.length}</i> 種，還有 ${left} 種沒入鏡，點剪影走去找它` : `${ORDER.length} 種全部到齊`;
+    // 兩排站位：大致依海拔由左到右，前後排交錯
+    const one = m => { const ok = found.has(m.id), st = STAGES[m.stage - 1];
+      return `<button class="sm-m${ok ? '' : ' off'}" ${ok ? `data-open="${m.id}"` : `data-go="${m.stage}"`} aria-label="${ok ? m.name : `還沒發現的菇，在第 ${m.stage} 層${st.name}`}"><img src="img/mush/${m.id}.webp" alt=""><span>${ok ? m.name : `第 ${m.stage} 層`}</span></button>`; };
+    const row = k => ORDER.filter((m, i) => i % 2 === k).map(one).join('');
+    $('#summitDex').innerHTML = `<div class="sm-row back">${row(0)}</div><div class="sm-row front">${row(1)}</div>`;
   }
   let toastTimer;
   function toast(html) { const t = $('#toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2400); }
