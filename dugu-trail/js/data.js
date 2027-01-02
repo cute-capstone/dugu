@@ -191,7 +191,7 @@ window.TRAIL = (function () {
         { e: 'mixedwood', x: 17, y: 28 },
         { e: 'whitebloom', x: 80, y: 79 }
       ] },
-    { src: 'img/art/art-17.webp?v=0102', w: 2400, h: 1016, stages: [17], blend: 0.1969,      // 2027-01-02 換成接好的新圖
+    { src: 'img/art/art-17.webp?v=0102b', w: 2400, h: 1016, stages: [17], blend: 0.1969,      // 2027-01-02 換成接好的新圖
       hot: [
         { m: 'inocybe', x: 11, y: 35 },
         { m: 'inocybe', x: 38, y: 42 },
@@ -201,17 +201,17 @@ window.TRAIL = (function () {
         { e: 'bigbough', x: 34, y: 54 },
         { e: 'groundcover', x: 81, y: 84 }
       ] },
-    { src: 'img/art/art-18.webp?v=0102', w: 2400, h: 904, stages: [18], blend: 0.0996,
+    { src: 'img/art/art-18.webp?v=0102b', w: 2400, h: 904, stages: [18], blend: 0.0996,
       hot: [
         { m: 'gyromitra', x: 77, y: 45 },
-        { m: 'gyromitra', x: 6, y: 63 },
-        { m: 'gyromitra', x: 21, y: 52, small: 1 },
-        { m: 'gyromitra', x: 11, y: 77, small: 1 },
-        { m: 'gyromitra', x: 95, y: 71, small: 1 },
+        { m: 'gyromitra', x: 3, y: 64 },
+        { m: 'gyromitra', x: 25, y: 54, small: 1 },
+        { m: 'gyromitra', x: 48, y: 74, small: 1 },
+        { m: 'gyromitra', x: 96, y: 66, small: 1 },
         { e: 'firs', x: 88, y: 20 },
         { e: 'twigs', x: 8, y: 32 }
       ] },
-    { src: 'img/art/art-19.webp', w: 2400, h: 888, stages: [19], blend: 0.1239,
+    { src: 'img/art/art-19.webp?v=0102b', w: 2400, h: 888, stages: [19], blend: 0.3378,
       hot: [
         { m: 'muscaria', x: 14, y: 42 },
         { m: 'muscaria', x: 93, y: 37 },
