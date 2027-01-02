@@ -176,13 +176,18 @@
       if (!b) { toast(`第 ${n} 層（${STAGES[n - 1].name}）插畫還在繪製中　可到「完整 21 層版」瀏覽`); return false; }
       y = (b.top + b.bottom) / 2 - innerHeight * .5;
     }
-    glideTo(clamp(y, 0, max), smooth && !reduce ? 700 : 0);
+    glideTo(clamp(y, 0, max), smooth && !reduce ? 700 : 0, '', true);
     return true;
   }
   // 自己做的平滑捲動：每一層移動的時間固定，移動中暫停觸控吸附，避免互相拉扯
-  let glideRaf = 0, gliding = false;
-  function glideTo(y, dur, ease) {
-    cancelAnimationFrame(glideRaf);
+  // hold＝點按鈕／點菇的跳躍：手勢滑動留下的餘力（觸控板慣性）不能把畫面拉回去
+  let wheelTarget = null, wheelRaf = 0;
+  let glideRaf = 0, gliding = false, hold = false, lastWheelT = 0;
+  const snapOff = v => { document.documentElement.style.scrollSnapType = v ? 'none' : ''; };   // 移動時關掉手機的自動吸附，下次碰螢幕才恢復
+  addEventListener('touchstart', () => { if (!gliding) snapOff(false); }, { passive: true });
+  function glideTo(y, dur, ease, jump) {
+    cancelAnimationFrame(glideRaf); hold = !!(jump && dur);
+    cancelAnimationFrame(wheelRaf); wheelTarget = null; snapOff(true);
     if (!dur) { scrollTo(0, y); return; }
     const y0 = scrollY, t0 = performance.now();
     gliding = true;
@@ -190,12 +195,13 @@
       const k = Math.min(1, (now - t0) / dur);
       const e = ease === 'out' ? 1 - Math.pow(1 - k, 3) : (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
       scrollTo(0, y0 + (y - y0) * e);
-      if (k < 1) glideRaf = requestAnimationFrame(tick); else gliding = false;
+      if (k < 1 || (hold && now - lastWheelT < 140 && now - t0 < dur + 1400)) glideRaf = requestAnimationFrame(tick); else gliding = hold = false;
     };
     glideRaf = requestAnimationFrame(tick);
   }
   // 使用者一動（滾輪、觸控、按鍵）就停止自動滑動，交還控制
-  ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { if (gliding && !wheelOn) { cancelAnimationFrame(glideRaf); gliding = false; } }, { passive: true }));
+  addEventListener('wheel', () => { lastWheelT = performance.now(); if (gliding && !hold && !wheelOn) { cancelAnimationFrame(glideRaf); gliding = false; } }, { passive: true });
+  addEventListener('touchstart', () => { if (gliding) { cancelAnimationFrame(glideRaf); gliding = hold = false; } }, { passive: true });
   // 往上／往下走一層（跳過沒有插畫的層）
   function step(dir) {
     const ps = present();
@@ -325,7 +331,6 @@
   const setWheel = v => { wheelOn = v; btnWheel.setAttribute('aria-pressed', v); store.set('dugu-wheel-inv', v); };
   setWheel(wheelOn);
   btnWheel.addEventListener('click', () => setWheel(!wheelOn));
-  let wheelTarget = null, wheelRaf = 0;
   const wheelFollow = () => {
     const d = wheelTarget - scrollY;
     if (Math.abs(d) < .5) { scrollTo(0, wheelTarget); wheelTarget = null; return; }
@@ -336,6 +341,7 @@
     if (!wheelOn || e.ctrlKey || drawerOpen || dexOpen || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     if (e.target.closest && e.target.closest('.panel')) return;
     e.preventDefault();
+    if (hold) return;
     cancelAnimationFrame(glideRaf); gliding = false;
     const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -500,7 +506,7 @@
     if (!el) {                                   // 不在畫面上：先捲到那個場景點
       const first = $(`[data-e="${id}"]`); if (!first) return;
       const r = first.getBoundingClientRect();
-      glideTo(scrollY + r.top - innerHeight * .5, reduce ? 0 : 850);
+      glideTo(scrollY + r.top - innerHeight * .5, reduce ? 0 : 850, '', true);
       setTimeout(() => openEco(id, first), reduce ? 50 : 900);
       return;
     }
